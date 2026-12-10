@@ -17,7 +17,7 @@
  *
  * Read first: boot/crt0.S (step 3 points mtvec here).
  * Try this:   type crash() at the console, then look up the ra address it prints:
- *             riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf <address>
+ *             riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf <address>
  */
 
         .section .text, "ax"

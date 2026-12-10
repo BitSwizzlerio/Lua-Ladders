@@ -1,10 +1,10 @@
-# CMakeLists.txt - how to build C3U-Metal.
+# CMakeLists.txt - how to build Lua-Ladders.
 #
 # From an ESP-IDF terminal (it puts the RISC-V toolchain, CMake, Ninja and
 # Python on the PATH), in this folder:
 #
 #   cmake --preset default              once: set up the build folder
-#   cmake --build build                 compile and link build/c3u-metal.elf and .bin
+#   cmake --build build                 compile and link build/lua-ladders.elf and .bin
 #   cmake --build build -t flash        build, then write the program to the board
 #   cmake --build build -t monitor      open the Lua console (Ctrl-] quits)
 #   cmake --build build -t selftest     flash, then check that the board answers correctly
@@ -18,7 +18,7 @@ if(NOT CMAKE_TOOLCHAIN_FILE)
     set(CMAKE_TOOLCHAIN_FILE ${CMAKE_CURRENT_SOURCE_DIR}/cmake/riscv32-esp-elf.cmake)
 endif()
 
-project(c3u-metal LANGUAGES C ASM)
+project(lua-ladders LANGUAGES C ASM)
 
 # The ESP32-C3's instruction set: RV32IMC plus the CSR and FENCE.I instructions.
 # It must match a variant of the toolchain's newlib and libgcc, and is used for
@@ -117,22 +117,22 @@ foreach(dir ${INCLUDE_DIRS})
     list(APPEND INCLUDE_PATHS ${CMAKE_CURRENT_SOURCE_DIR}/${dir})
 endforeach()
 
-add_executable(c3u-metal ${SOURCE_PATHS})
-set_target_properties(c3u-metal PROPERTIES SUFFIX .elf)
+add_executable(lua-ladders ${SOURCE_PATHS})
+set_target_properties(lua-ladders PROPERTIES SUFFIX .elf)
 
-target_include_directories(c3u-metal PRIVATE ${INCLUDE_PATHS})
-target_compile_options(c3u-metal PRIVATE
+target_include_directories(lua-ladders PRIVATE ${INCLUDE_PATHS})
+target_compile_options(lua-ladders PRIVATE
     ${ARCH_FLAGS} -g -Og -Wall -Wextra
     -fno-asynchronous-unwind-tables -fno-unwind-tables)    # no C++ exceptions, so no unwind tables
 
-pick_path(boot/c3u-metal.ld LINKER_SCRIPT)
-target_link_options(c3u-metal PRIVATE
+pick_path(boot/lua-ladders.ld LINKER_SCRIPT)
+target_link_options(lua-ladders PRIVATE
     ${ARCH_FLAGS}
     -nostdlib -nostartfiles                 # our own crt0.S; the libraries are listed below
     -T${LINKER_SCRIPT}
-    -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/c3u-metal.map)
-set_target_properties(c3u-metal PROPERTIES LINK_DEPENDS ${LINKER_SCRIPT})    # relink when it changes
-target_link_libraries(c3u-metal PRIVATE
+    -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/lua-ladders.map)
+set_target_properties(lua-ladders PROPERTIES LINK_DEPENDS ${LINKER_SCRIPT})    # relink when it changes
+target_link_libraries(lua-ladders PRIVATE
     lua
     -Wl,--start-group c m gcc -Wl,--end-group)   # newlib, its maths library, and compiler helpers
 
@@ -140,10 +140,10 @@ target_link_libraries(c3u-metal PRIVATE
 get_filename_component(TOOLCHAIN_BIN ${CMAKE_C_COMPILER} DIRECTORY)
 find_program(RISCV_OBJCOPY riscv32-esp-elf-objcopy HINTS ${TOOLCHAIN_BIN} REQUIRED)
 find_program(RISCV_SIZE riscv32-esp-elf-size HINTS ${TOOLCHAIN_BIN} REQUIRED)
-set(IMAGE ${CMAKE_CURRENT_BINARY_DIR}/c3u-metal.bin)
-add_custom_command(TARGET c3u-metal POST_BUILD
-    COMMAND ${RISCV_OBJCOPY} -O binary $<TARGET_FILE:c3u-metal> ${IMAGE}
-    COMMAND ${RISCV_SIZE} $<TARGET_FILE:c3u-metal>
+set(IMAGE ${CMAKE_CURRENT_BINARY_DIR}/lua-ladders.bin)
+add_custom_command(TARGET lua-ladders POST_BUILD
+    COMMAND ${RISCV_OBJCOPY} -O binary $<TARGET_FILE:lua-ladders> ${IMAGE}
+    COMMAND ${RISCV_SIZE} $<TARGET_FILE:lua-ladders>
     BYPRODUCTS ${IMAGE}
     VERBATIM)
 
@@ -157,7 +157,7 @@ set(TOOLS ${CMAKE_CURRENT_SOURCE_DIR}/tools)
 add_custom_target(flash
     COMMAND ${PYTHON} ${TOOLS}/flash.py ${IMAGE}
     USES_TERMINAL VERBATIM)
-add_dependencies(flash c3u-metal)
+add_dependencies(flash lua-ladders)
 
 add_custom_target(monitor
     COMMAND ${PYTHON} ${TOOLS}/monitor.py

@@ -41,9 +41,9 @@ Remember that `gpio.read()` returns 1 or 0, and in Lua 0 counts as true. Write `
 Type `crash()`. The board prints a report and stops. Using the report:
 
 1. `mepc`, the address of the instruction that trapped, is 0. How did the CPU end up at address 0?
-2. Look up the `ra` value: `riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf <ra>`. Which function made the jump?
+2. Look up the `ra` value: `riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf <ra>`. Which function made the jump?
 3. Show the instructions just before `ra`:
-   `riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=<ra minus 16> --stop-address=<ra>`
+   `riscv32-esp-elf-objdump -d build/lua-ladders.elf --start-address=<ra minus 16> --stop-address=<ra>`
    Find the `jalr`. Which register held the address it jumped to, and where did that value come from?
 
 Unplug and replug the board. Then **extend the report to print `mstatus`**, the CPU's status register. `chip/trap.S` reads the CSRs into `a0` to `a4` before calling `trap_report()`. A sixth argument goes in `a5`.

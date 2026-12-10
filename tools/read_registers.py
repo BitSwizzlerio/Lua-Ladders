@@ -24,7 +24,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_ELF = os.path.join(ROOT, "build", "c3u-metal.elf")
+DEFAULT_ELF = os.path.join(ROOT, "build", "lua-ladders.elf")
 
 CPU_REGISTERS = [
     ("pc", "program counter: the instruction about to run"),

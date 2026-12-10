@@ -1,9 +1,9 @@
 """
-board.py - the board's own numbers, from C3U-Metal's board_status.
+board.py - the board's own numbers, from Lua-Ladders' board_status.
 
 The firmware (app/status.c) keeps uptime, heap and stack use, the reason the
 CPU last started and its build date in one struct, board_status, at a fixed
-address (0x3FCBDF00, set in boot/c3u-metal.ld), and updates it four times a
+address (0x3FCBDF00, set in boot/lua-ladders.ld), and updates it four times a
 second. The offsets below follow struct board_status in app/status.h. The
 viewer reads it once a second, as part of a frame's read: 18 words, about 5 ms.
 Reading it changes nothing on the board.

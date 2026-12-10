@@ -6,7 +6,7 @@
 # without publishing, use "Run workflow" on the Actions page: the programs are then
 # kept as downloadable artifacts of that run.
 #
-# The viewer carries C3U-Metal's firmware, so that is built first, on Linux, with
+# The viewer carries Lua-Ladders' firmware, so that is built first, on Linux, with
 # Espressif's RISC-V toolchain. Each program has to be built on its own system.
 
 name: C3U Viewer release
@@ -25,7 +25,7 @@ env:
 
 jobs:
   firmware:
-    name: C3U-Metal firmware
+    name: Lua-Ladders firmware
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
@@ -53,7 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: firmware
-          path: build/c3u-metal.bin
+          path: build/lua-ladders.bin
           if-no-files-found: error
 
   viewer:
@@ -139,9 +139,9 @@ jobs:
 
           **Something to run first:** \`c3u-viewer-examples.zip\` has sixteen example Lua scripts, from a first blink to ladder logic, and five ladder programs in \`ladder/\` for the **Ladder Logic** card. Unzip it, then click **Run a .lua file…** in the viewer and pick one. [examples/README.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/examples/README.md) lists them.
 
-          **No board yet?** The viewer's **Simulate** button runs the board's own ladder engine in the browser, with the **Ladder Logic** card, the operator panel and the ladder challenges. It is on the web too, with nothing to download: [the C3U Simulator](https://bitswizzler.io/M5Stamp-C3U-Metal/).
+          **No board yet?** The viewer's **Simulate** button runs the board's own ladder engine in the browser, with the **Ladder Logic** card, the operator panel and the ladder challenges. It is on the web too, with nothing to download: [the C3U Simulator](https://bitswizzler.io/Lua-Ladders/).
 
-          Both programs carry C3U-Metal's firmware, so **Flash…** can put it back on a board. A board with an older C3U-Metal needs **Flash…** once for the **Ladder Logic** card and the **Board** tab. \`c3u-viewer-licenses.zip\` has the licences of everything they include, and where to get the source of OpenOCD.
+          Both programs carry Lua-Ladders' firmware, so **Flash…** can put it back on a board. A board with an older Lua-Ladders needs **Flash…** once for the **Ladder Logic** card and the **Board** tab. \`c3u-viewer-licenses.zip\` has the licences of everything they include, and where to get the source of OpenOCD.
 
           More: [viewer/README.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/viewer/README.md)
           EOF

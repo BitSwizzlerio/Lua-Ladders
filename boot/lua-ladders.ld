@@ -1,5 +1,5 @@
 /*
- * c3u-metal.ld - memory layout for a bare-metal ESP32-C3 program using direct boot.
+ * lua-ladders.ld - memory layout for a bare-metal ESP32-C3 program using direct boot.
  *
  * In direct boot the ROM checks that flash starts with a magic number, maps the
  * first 4 MB of flash to 0x42000000 (for code) and 0x3C000000 (for data), and
@@ -7,9 +7,9 @@
  * up to this file and crt0.S.
  *
  * Read first: nothing; start here. docs/memory-map.md draws the result.
- * Try this:   after a build, open build/c3u-metal.map to find the address of
+ * Try this:   after a build, open build/lua-ladders.map to find the address of
  *             every function and variable, or list the sections with
- *             riscv32-esp-elf-objdump -h build/c3u-metal.elf
+ *             riscv32-esp-elf-objdump -h build/lua-ladders.elf
  */
 OUTPUT_ARCH("riscv")
 ENTRY(_start)
@@ -146,8 +146,8 @@ SECTIONS
     {
         KEEP(*(.board_status))
     } > ram
-    ASSERT(STATUS_ADDRESS + STATUS_SIZE == PLC_IMAGE_ADDRESS, "c3u-metal.ld: board_status must end at plc_image")
-    ASSERT(SIZEOF(.board_status) <= STATUS_SIZE, "c3u-metal.ld: board_status is bigger than STATUS_SIZE")
+    ASSERT(STATUS_ADDRESS + STATUS_SIZE == PLC_IMAGE_ADDRESS, "lua-ladders.ld: board_status must end at plc_image")
+    ASSERT(SIZEOF(.board_status) <= STATUS_SIZE, "lua-ladders.ld: board_status is bigger than STATUS_SIZE")
 
     /*
      * Ladder logic's state, plc_image (app/plc.c), at a fixed address just below
@@ -159,13 +159,13 @@ SECTIONS
     {
         KEEP(*(.plc_image))
     } > ram
-    ASSERT(PLC_IMAGE_ADDRESS + PLC_IMAGE_SIZE == _stack_bottom, "c3u-metal.ld: plc_image must end at the stack")
-    ASSERT(SIZEOF(.plc_image) <= PLC_IMAGE_SIZE, "c3u-metal.ld: plc_image is bigger than PLC_IMAGE_SIZE")
+    ASSERT(PLC_IMAGE_ADDRESS + PLC_IMAGE_SIZE == _stack_bottom, "lua-ladders.ld: plc_image must end at the stack")
+    ASSERT(SIZEOF(.plc_image) <= PLC_IMAGE_SIZE, "lua-ladders.ld: plc_image is bigger than PLC_IMAGE_SIZE")
 
     /* Heap: everything between the variables and board_status, handed out by _sbrk() in syscalls.c. */
     _heap_start = ALIGN(_bss_end, 8);
     _heap_end   = STATUS_ADDRESS;
-    ASSERT(_heap_end >= _heap_start + 0x20000, "c3u-metal.ld: less than 128 KB left for the heap")
+    ASSERT(_heap_end >= _heap_start + 0x20000, "lua-ladders.ld: less than 128 KB left for the heap")
 
     /* Unwinding tables are only for C++ exceptions and debuggers that don't use DWARF. */
     /DISCARD/ : { *(.eh_frame .eh_frame_hdr) }

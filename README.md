@@ -1,4 +1,4 @@
-# C3U-Metal
+# Lua-Ladders
 
 Programming the ESP32-C3 on an **M5Stamp C3U** from the bare metal up. There is no operating system, no bootloader and no ESP-IDF framework: the chip's ROM jumps straight into our code. Everything after that is in this repository:
 
@@ -8,9 +8,9 @@ Programming the ESP32-C3 on an **M5Stamp C3U** from the bare metal up. There is 
 
 It is meant for learning. Every file explains itself, the git history builds the project up one step at a time, and there are exercises for when you want to go further.
 
-**[C3U Viewer](viewer/README.md)** shows the board's pins changing while your Lua program runs, beside the Lua console, in a web browser. It needs nothing but the USB cable and one program for [Windows or Linux](https://github.com/BitSwizzlerio/M5Stamp-C3U-Metal/releases), so a student with a board that is already flashed can start straight away. The [example Lua scripts](examples/README.md) give them something to run first.
+**[C3U Viewer](viewer/README.md)** shows the board's pins changing while your Lua program runs, beside the Lua console, in a web browser. It needs nothing but the USB cable and one program for [Windows or Linux](https://github.com/BitSwizzlerio/Lua-Ladders/releases), so a student with a board that is already flashed can start straight away. The [example Lua scripts](examples/README.md) give them something to run first.
 
-**No board yet?** The **[C3U Simulator](https://bitswizzler.io/M5Stamp-C3U-Metal/)** runs the board's own ladder engine in a web browser, with the viewer's Ladder Logic card, operator panel and ladder challenges, and nothing to install ([sim/](sim/README.md) says how).
+**No board yet?** The **[C3U Simulator](https://bitswizzler.io/Lua-Ladders/)** runs the board's own ladder engine in a web browser, with the viewer's Ladder Logic card, operator panel and ladder challenges, and nothing to install ([sim/](sim/README.md) says how).
 
 <img src="viewer/docs/screenshot.png" alt="C3U Viewer in a browser: the M5Stamp C3U's pins on the left, coloured by what they are doing, with the Lua console, the pins' history and the details of the selected pin" width="900">
 
@@ -18,7 +18,7 @@ It is meant for learning. Every file explains itself, the git history builds the
 
 ## For educators
 
-C3U-Metal gives you two courses on one inexpensive board: beginners learn programming in Lua, and advanced students learn how a computer really works by studying the bare-metal C firmware beneath it. Students with a pre-flashed board need only the free C3U Viewer for Windows or Linux. They don't need a compiler, admin-heavy setup or prior experience. The viewer shows every pin's state live, and it can reflash a board a student has broken, so a classroom recovers from mistakes in seconds. The project includes a detailed manual, graded exercises with tested solutions, a self-test, and example scripts ready to hand out on day one. Everything is open source, so you can adapt it to your own course.
+Lua-Ladders gives you two courses on one inexpensive board: beginners learn programming in Lua, and advanced students learn how a computer really works by studying the bare-metal C firmware beneath it. Students with a pre-flashed board need only the free C3U Viewer for Windows or Linux. They don't need a compiler, admin-heavy setup or prior experience. The viewer shows every pin's state live, and it can reflash a board a student has broken, so a classroom recovers from mistakes in seconds. The project includes a detailed manual, graded exercises with tested solutions, a self-test, and example scripts ready to hand out on day one. Everything is open source, so you can adapt it to your own course.
 
 ## What it does
 
@@ -37,7 +37,7 @@ When you're ready for it, the board also has a small PLC built in, programmed in
 
 ## Hardware
 
-- **M5Stack M5Stamp C3U** (SKU C122-B), an ESP32-C3 board. This project uses its button on **G9** and its SK6812 RGB LED on **G2**, which glows faint green whenever C3U-Metal is running, and red if it has crashed.
+- **M5Stack M5Stamp C3U** (SKU C122-B), an ESP32-C3 board. This project uses its button on **G9** and its SK6812 RGB LED on **G2**, which glows faint green whenever Lua-Ladders is running, and red if it has crashed.
   - [Documentation and pinout](https://docs.m5stack.com/en/core/stamp_c3u)
   - Buy one: [M5Stamp C3U Mate with Pin Headers](https://shop.m5stack.com/products/m5stamp-c3u-mate-with-pin-headers) (SKU K122)
   - Buy five: [M5Stamp C3U (5 pcs)](https://shop.m5stack.com/products/m5stamp-c3u-5pcs)
@@ -46,7 +46,7 @@ When you're ready for it, the board also has a small PLC built in, programmed in
 
 ## Software
 
-Everything comes with **ESP-IDF v6.0.1**, Espressif's development framework. C3U-Metal only uses its *tools*:
+Everything comes with **ESP-IDF v6.0.1**, Espressif's development framework. Lua-Ladders only uses its *tools*:
 
 - the RISC-V GCC toolchain
 - CMake and Ninja
@@ -84,7 +84,7 @@ The first build also compiles Lua, so it takes a little longer. After that, only
 
 | Command | What it does |
 |---|---|
-| `cmake --build build` | Build only. `build/c3u-metal.elf` is for the debugger, `build/c3u-metal.bin` for the flash. |
+| `cmake --build build` | Build only. `build/lua-ladders.elf` is for the debugger, `build/lua-ladders.bin` for the flash. |
 | `python tools/selftest.py` | Types 44 checks into the console and reports PASS or FAIL. Leave GPIO4 unconnected. |
 | `cmake --build build -t selftest` | Flash, then run the self-test. |
 | `python tools/read_registers.py` | Pauses the CPU for a moment over JTAG and shows its registers. |
@@ -94,7 +94,7 @@ Any serial terminal works instead of `monitor.py`, for example PuTTY, MobaXterm 
 
 ### Watching the pins: C3U Viewer
 
-[`viewer/`](viewer/README.md) is a separate program that shows the board's pins changing while a Lua program runs, with the Lua console beside them, in a web browser. It reads the pins over the USB cable's JTAG side without stopping the CPU, and can flash C3U-Metal back onto a board. It comes as a single program for Windows and for Linux, from the [Releases page](https://github.com/BitSwizzlerio/M5Stamp-C3U-Metal/releases), and needs none of the tools above, so a student can use a board that someone else flashed. Its **Simulate** button opens a simulated board, for ladder logic without one.
+[`viewer/`](viewer/README.md) is a separate program that shows the board's pins changing while a Lua program runs, with the Lua console beside them, in a web browser. It reads the pins over the USB cable's JTAG side without stopping the CPU, and can flash Lua-Ladders back onto a board. It comes as a single program for Windows and for Linux, from the [Releases page](https://github.com/BitSwizzlerio/Lua-Ladders/releases), and needs none of the tools above, so a student can use a board that someone else flashed. Its **Simulate** button opens a simulated board, for ladder logic without one.
 
 ### In VS Code
 
@@ -102,8 +102,8 @@ Install the **C/C++** and **CMake Tools** extensions. Espressif's **ESP-IDF** ex
 
 - **Terminal › Run Task** lists Configure, Build, Flash, Monitor, Self-test and Read registers. They need the tools on the PATH, so start VS Code from the ESP-IDF terminal (`code .`).
 - **Run › Start Debugging** (F5) flashes the board and stops at `main()`. From there you can step through the code, set breakpoints and look at variables. There are two configurations, chosen at the top of the **Run and Debug** view:
-  - **Debug C3U-Metal (C/C++ extension, tools on PATH)**, the default. It needs `openocd` and `riscv32-esp-elf-gdb` on the PATH: start VS Code from the ESP-IDF terminal, or add those two to your PATH.
-  - **Debug C3U-Metal (ESP-IDF extension)** uses the OpenOCD and GDB that Espressif's extension manages, so those needn't be on the PATH. If the extension asks which ESP-IDF installation to use, pick the one you installed. It gives up whenever OpenOCD prints an `Error:` line, for example about a breakpoint left over from an earlier session, so remove old breakpoints first if it won't start.
+  - **Debug Lua-Ladders (C/C++ extension, tools on PATH)**, the default. It needs `openocd` and `riscv32-esp-elf-gdb` on the PATH: start VS Code from the ESP-IDF terminal, or add those two to your PATH.
+  - **Debug Lua-Ladders (ESP-IDF extension)** uses the OpenOCD and GDB that Espressif's extension manages, so those needn't be on the PATH. If the extension asks which ESP-IDF installation to use, pick the one you installed. It gives up whenever OpenOCD prints an `Error:` line, for example about a breakpoint left over from an earlier session, so remove old breakpoints first if it won't start.
 - Flashing works while OpenOCD is still running from an earlier debug session. Stop that OpenOCD task before starting the next session, though, so that the new one can open port 3333.
 - If F5 starts something else, another extension has taken the key. Use the green ▶ button in the Run and Debug view, or look up F5 in **File › Preferences › Keyboard Shortcuts**.
 
@@ -111,20 +111,20 @@ Install the **C/C++** and **CMake Tools** extensions. Espressif's **ESP-IDF** ex
 
 - **"M5Stamp C3U not found"**: try another cable, since many are charge-only. If it still isn't found, unplug the board and hold its button while you plug it back in. That starts the chip's ROM download mode, which works whatever program is on the board. Then flash again.
 - **"Could not open port" or "port is busy"**: another program has the serial port open. Close the monitor or terminal.
-- **The RGB LED isn't faint green**: The board isn't running C3U-Metal. Either it has another program, or the chip started in its ROM download mode, which it does when G9 (the button) is low as it powers up: the button held, or a wire from G9 to GND. Free G9, then power the board off and on again. A circuit that feeds 3V3 or 5V into the board keeps it powered while the USB cable is out, so disconnect that too. If it still isn't green, flash C3U-Metal again.
+- **The RGB LED isn't faint green**: The board isn't running Lua-Ladders. Either it has another program, or the chip started in its ROM download mode, which it does when G9 (the button) is low as it powers up: the button held, or a wire from G9 to GND. Free G9, then power the board off and on again. A circuit that feeds 3V3 or 5V into the board keeps it powered while the USB cable is out, so disconnect that too. If it still isn't green, flash Lua-Ladders again.
 - **Nothing appears in the monitor**: press Enter. The board only prints its prompt once a terminal is listening.
 - **The board prints `*** CPU trap ...` and stops, and the LED is red**: that is the crash report (see `app/trap_report.c`). The ladder's outputs have been turned off. It repeats every 5 seconds, so you still see it if you open the monitor after the crash.
-  - `riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf <address>` turns an address from the report into a function and line.
+  - `riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf <address>` turns an address from the report into a function and line.
   - Unplug the board and plug it back in to restart it.
 - **A script saved with exercise 7 crashes the board every time it starts**: `python tools/flash.py --erase` erases the whole flash, the saved script included, and then writes the program again.
 - **Build errors after moving or copying the folder**: delete the `build` folder and run `cmake --preset default` again.
-- **Going back to ordinary ESP-IDF or Arduino programs**: just flash them. They put a bootloader back at the start of flash, replacing C3U-Metal.
+- **Going back to ordinary ESP-IDF or Arduino programs**: just flash them. They put a bootloader back at the start of flash, replacing Lua-Ladders.
 
 ## How to read it
 
 | Folder | What's in it |
 |---|---|
-| `boot/` | `c3u-metal.ld` (where everything goes in memory), `crt0.S` (the first code that runs), stack checking |
+| `boot/` | `lua-ladders.ld` (where everything goes in memory), `crt0.S` (the first code that runs), stack checking |
 | `chip/` | the ESP32-C3 itself: register addresses, `SystemInit()`, CPU helpers, the trap table |
 | `board/` | `board.h`: the M5Stamp C3U's pins and CPU speed |
 | `drivers/` | GPIO, the SK6812 LED, the USB console, uptime |
@@ -138,7 +138,7 @@ Install the **C/C++** and **CMake Tools** extensions. Espressif's **ESP-IDF** ex
 
 A good order to read the code in:
 
-1. `boot/c3u-metal.ld`: the memory map, and where each part of the program goes
+1. `boot/lua-ladders.ld`: the memory map, and where each part of the program goes
 2. `boot/crt0.S`: from the ROM's jump to `main()`
 3. `chip/system_esp32c3.c` and `chip/esp32c3-regs.h`: watchdogs and the clock
 4. `drivers/gpio.c`, then `drivers/sk6812.S`: pins, and LED pulses timed to 25 nanoseconds
@@ -154,11 +154,11 @@ The pictures are in `docs/`:
 - [the USB console](docs/usb-console.md)
 - [ladder logic](docs/ladder.md)
 
-[docs/C3U-Metal-Manual.pdf](docs/C3U-Metal-Manual.pdf) goes through all of it chapter by chapter.
+[docs/Lua-Ladders-Manual.pdf](docs/Lua-Ladders-Manual.pdf) goes through all of it chapter by chapter.
 
 ## The lessons in the history
 
-The git history builds the project up in steps, and each step has a tag. You can go back to one to read it or build it:
+The git history builds the project up in steps, and each step has a tag. You can go back to one to read it or build it. Until December 2026 the project was called C3U-Metal, and the older tags and commits use that name:
 
 | Tag | What it adds |
 |---|---|
@@ -196,6 +196,6 @@ Worked solutions are in [solutions](solutions/README.md). Have a go yourself fir
 
 ## Licences
 
-- C3U-Metal's own code and documentation: MIT licence, see [LICENSE](LICENSE).
+- Lua-Ladders' own code and documentation: MIT licence, see [LICENSE](LICENSE).
 - `third_party/lua`: Lua 5.5.1, copyright © 1994–2026 Lua.org, PUC-Rio, MIT licence; see [third_party/README.md](third_party/README.md).
 - `images/C122-B_02.jpg`: M5Stack's picture of the M5Stamp C3U, from their documentation. It belongs to M5Stack and is not covered by this project's licence.

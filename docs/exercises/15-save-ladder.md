@@ -1,6 +1,6 @@
 # Exercise 15: Save the ladder to flash
 
-A PLC runs its program from the moment it's switched on. C3U-Metal's ladder lives only in RAM: unplug the board, and the program is gone until someone types it in again.
+A PLC runs its program from the moment it's switched on. Lua-Ladders' ladder lives only in RAM: unplug the board, and the program is gone until someone types it in again.
 
 **Goal:** three new functions in the `plc` table, plus a change at start-up.
 

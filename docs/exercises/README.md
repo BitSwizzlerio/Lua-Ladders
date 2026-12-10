@@ -1,6 +1,6 @@
 # Exercises
 
-Each exercise changes C3U-Metal to do something new, and they get harder as they go. The first ones change a function or two. The later ones set up hardware that nothing in the project has touched yet.
+Each exercise changes Lua-Ladders to do something new, and they get harder as they go. The first ones change a function or two. The later ones set up hardware that nothing in the project has touched yet.
 
 | # | Exercise | What you'll learn | Where you'll work |
 |---|---|---|---|

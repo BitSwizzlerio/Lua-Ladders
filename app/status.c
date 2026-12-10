@@ -23,7 +23,7 @@
 
 #define UPDATE_EVERY_MS     250
 
-/* At STATUS_ADDRESS, set in boot/c3u-metal.ld, where the viewer finds it. */
+/* At STATUS_ADDRESS, set in boot/lua-ladders.ld, where the viewer finds it. */
 struct board_status board_status __attribute__((section(".board_status")));
 
 static void start(void)

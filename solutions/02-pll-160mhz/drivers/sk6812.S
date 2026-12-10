@@ -53,7 +53,7 @@
  * debugger. Those instructions are part of the loop that HIGH_LATENCY and
  * BIT_LATENCY were measured with, so taking them out would change the timing.
  *
- * Placed in .iram1, which c3u-metal.ld runs from RAM: code in flash can stall
+ * Placed in .iram1, which lua-ladders.ld runs from RAM: code in flash can stall
  * while the flash cache loads it, and a stall in the middle of a pulse would
  * corrupt the colour.
  */

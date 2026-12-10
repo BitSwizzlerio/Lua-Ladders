@@ -1,8 +1,8 @@
 """
 ladder.py - what to read of the board's ladder logic engine, and what it means.
 
-C3U-Metal's ladder engine (app/plc.c) keeps everything it knows in one struct,
-plc_image, at a fixed address (0x3FCBE000, set in boot/c3u-metal.ld). The
+Lua-Ladders' ladder engine (app/plc.c) keeps everything it knows in one struct,
+plc_image, at a fixed address (0x3FCBE000, set in boot/lua-ladders.ld). The
 offsets below follow struct plc_image in app/plc.h; PLC_LAYOUT there says which
 version of it this is, and a board whose image doesn't start with MAGIC and
 LAYOUT has no ladder engine this viewer understands.

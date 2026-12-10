@@ -1,6 +1,6 @@
 # Ladder logic
 
-C3U-Metal has a small PLC (programmable logic controller) built in, next to Lua. Factories use PLCs to run machines, and they are programmed in *ladder logic*: drawings of switches and relays that look like the rungs of a ladder. Here you write the program as text, and the board draws the rungs for you.
+Lua-Ladders has a small PLC (programmable logic controller) built in, next to Lua. Factories use PLCs to run machines, and they are programmed in *ladder logic*: drawings of switches and relays that look like the rungs of a ladder. Here you write the program as text, and the board draws the rungs for you.
 
 ```lua
 plc.load[[
@@ -220,7 +220,7 @@ The engine is four files in `app/`:
 - **`plc_show.c`**: the drawing. It turns each rung back into a tree of series and parallel groups (`AND` and `ANB` are series, `OR` and `ORB` parallel) and draws the tree into a grid of characters.
 - **`lua_plc.c`**: the `plc` table.
 
-There are no interrupts in C3U-Metal, so nothing interrupts Lua to run a scan. Instead the places that already check for Ctrl-C call `plc_poll()`: the prompt while it waits for a key, Lua's hook every 1000 instructions, and `delay()`. A scan runs whenever one is due. A long C function, or Lua's garbage collector, can make a scan late. `plc.status()` counts late scans, and a late scan is never caught up with a burst of scans.
+There are no interrupts in Lua-Ladders, so nothing interrupts Lua to run a scan. Instead the places that already check for Ctrl-C call `plc_poll()`: the prompt while it waits for a key, Lua's hook every 1000 instructions, and `delay()`. A scan runs whenever one is due. A long C function, or Lua's garbage collector, can make a scan late. `plc.status()` counts late scans, and a late scan is never caught up with a burst of scans.
 
 Everything the ladder knows is in one struct, `plc_image`, at the fixed address `0x3FCBE000` (see [memory-map.md](memory-map.md)). `hex(peek(0x3FCBE000))` shows its magic number, `0x5244414c` ("LADR"). It is at a fixed address so the C3U Viewer can find it over JTAG.
 
@@ -228,7 +228,7 @@ The viewer also writes one word of it, `command`, to start or stop the ladder, s
 
 ### Without a board
 
-The engine is plain C, so it also runs on a PC and in a web browser, unchanged, against a pretend chip ([sim/](../sim/README.md)). On a PC that is a set of tests, run in GitHub Actions on every change: every example drawn, every error message, the examples' behaviour, and thousands of mangled programs under AddressSanitizer, plus a fuzzer. In a browser it is the **[C3U Simulator](https://bitswizzler.io/M5Stamp-C3U-Metal/)**: the C3U Viewer's page, with the engine compiled to WebAssembly. Hold the board's BTN with the mouse, click an input pin to switch it, and try any program before there's a board to try it on. The viewer's **Simulate** button opens the same thing.
+The engine is plain C, so it also runs on a PC and in a web browser, unchanged, against a pretend chip ([sim/](../sim/README.md)). On a PC that is a set of tests, run in GitHub Actions on every change: every example drawn, every error message, the examples' behaviour, and thousands of mangled programs under AddressSanitizer, plus a fuzzer. In a browser it is the **[C3U Simulator](https://bitswizzler.io/Lua-Ladders/)**: the C3U Viewer's page, with the engine compiled to WebAssembly. Hold the board's BTN with the mouse, click an input pin to switch it, and try any program before there's a board to try it on. The viewer's **Simulate** button opens the same thing.
 
 ### The ladder exercises
 

@@ -1,5 +1,5 @@
 /*
- * main.c - C3U-Metal: start Lua and run an interactive prompt over USB.
+ * main.c - Lua-Ladders: start Lua and run an interactive prompt over USB.
  *
  * Open a terminal on the board's COM port and press Enter for a "> " prompt.
  *
@@ -27,7 +27,7 @@
 #include "tick.h"
 #include "usb_serial.h"
 
-/* The RGB LED glows faint green once C3U-Metal is running, so a programmed board
+/* The RGB LED glows faint green once Lua-Ladders is running, so a programmed board
    can be told at a glance. As 0x00GGRRBB: green 8 of 255. led() changes it. */
 #define LED_READY_GRB   0x080000u
 
@@ -93,7 +93,7 @@ int main(void)
     lua_State *L = lua_start();
 
     if (L == NULL) {
-        printf("C3U-Metal: not enough memory to start Lua\n");
+        printf("Lua-Ladders: not enough memory to start Lua\n");
         for (;;) {
         }
     }
@@ -106,7 +106,7 @@ int main(void)
     usb_serial_start_rx_interrupt();        /* received keys arrive by interrupt (exercise 5) */
     cpu_interrupts_on();                    /* last, once everything is ready for it */
 
-    printf("\n%s\nC3U-Metal: %d KB heap. Type help() to see what this board adds to Lua.\n"
+    printf("\n%s\nLua-Ladders: %d KB heap. Type help() to see what this board adds to Lua.\n"
            "Press Enter for a prompt.\n",
            LUA_COPYRIGHT, (int)((_heap_end - _heap_start) / 1024));
     sk6812_send_grb(LED_READY_GRB);         /* faint green: programmed, and ready for the console */

@@ -4,7 +4,7 @@
  * The viewer reads memory over JTAG while the program runs, but it has nothing
  * from the build, so it can't find Lua's heap or the stack's high-water mark by
  * name. Instead the firmware keeps the numbers in one struct, board_status, at a
- * fixed address (boot/c3u-metal.ld puts it there), and updates them a few times
+ * fixed address (boot/lua-ladders.ld puts it there), and updates them a few times
  * a second. The same idea as plc_image (app/plc.h), for the board itself.
  *
  * Try this:   hex(peek(0x3FCBDF00)) is the magic number, 0x54415453: "STAT".
@@ -17,7 +17,7 @@
 
 #define STATUS_MAGIC    0x54415453u     /* "STAT" in memory: the viewer looks for it */
 #define STATUS_LAYOUT   1               /* changes whenever struct board_status changes */
-#define STATUS_ADDRESS  0x3FCBDF00u     /* where board_status lives: boot/c3u-metal.ld puts it there */
+#define STATUS_ADDRESS  0x3FCBDF00u     /* where board_status lives: boot/lua-ladders.ld puts it there */
 
 /* The order of the fields is fixed by STATUS_LAYOUT: the viewer reads them by position. */
 struct board_status {

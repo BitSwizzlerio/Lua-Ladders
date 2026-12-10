@@ -5,7 +5,7 @@
 -- RGB LED, and in the console.
 --
 -- math.random gives different numbers every time the board starts, because
--- C3U-Metal seeds it from the chip's own random number generator.
+-- Lua-Ladders seeds it from the chip's own random number generator.
 --
 -- In the viewer: watch G4, G5 and G6 flicker while the dice tumbles, then
 -- settle. Click them to read the number in binary.

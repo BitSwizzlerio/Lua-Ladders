@@ -1,14 +1,14 @@
 # The memory map
 
-Where C3U-Metal's code and data live. The addresses below come from one build; yours move a little as the code changes. `build/c3u-metal.map` has the exact values.
+Where Lua-Ladders' code and data live. The addresses below come from one build; yours move a little as the code changes. `build/lua-ladders.map` has the exact values.
 
 ## One flash chip, two views
 
-The program is one file, `build/c3u-metal.bin`, written to flash from offset 0. In direct boot the ROM makes the first 4 MB of flash appear twice in the CPU's address space. Code is run through `0x42000000` (IROM) and data is read through `0x3C000000` (DROM). Sections that must be in RAM are stored in flash too, and `crt0.S` copies them across before `main()`.
+The program is one file, `build/lua-ladders.bin`, written to flash from offset 0. In direct boot the ROM makes the first 4 MB of flash appear twice in the CPU's address space. Code is run through `0x42000000` (IROM) and data is read through `0x3C000000` (DROM). Sections that must be in RAM are stored in flash too, and `crt0.S` copies them across before `main()`.
 
 ```mermaid
 flowchart LR
-    subgraph FLASH["c3u-metal.bin in flash (offsets)"]
+    subgraph FLASH["lua-ladders.bin in flash (offsets)"]
         direction TB
         F0["0x00000 header: 0xAEDB041D twice"]
         F1["0x00008 .text.entry: _start"]
@@ -34,7 +34,7 @@ flowchart LR
 
 ## RAM
 
-The ESP32-C3 has 400 KB of RAM. The ROM uses the top part, from `0x3FCD0000` up, so C3U-Metal takes the 320 KB below it:
+The ESP32-C3 has 400 KB of RAM. The ROM uses the top part, from `0x3FCD0000` up, so Lua-Ladders takes the 320 KB below it:
 
 ```
 0x3FCD0000  +--------------------------+  _stack_top
@@ -56,7 +56,7 @@ The ESP32-C3 has 400 KB of RAM. The ROM uses the top part, from `0x3FCD0000` up,
 0x3FC80000  +--------------------------+
 ```
 
-`plc_image` (in `app/plc.c`) holds everything the ladder logic engine knows: its program, its relays, timers, counters and number registers, which instructions passed power in the last scan, and the one word the viewer writes: a command to run, stop or switch a relay. It has a fixed address, set in `c3u-metal.ld`, so the C3U Viewer can read it over JTAG without needing anything from the build. At the console, `hex(peek(0x3FCBE000))` reads its magic number, `0x5244414c` ("LADR").
+`plc_image` (in `app/plc.c`) holds everything the ladder logic engine knows: its program, its relays, timers, counters and number registers, which instructions passed power in the last scan, and the one word the viewer writes: a command to run, stop or switch a relay. It has a fixed address, set in `lua-ladders.ld`, so the C3U Viewer can read it over JTAG without needing anything from the build. At the console, `hex(peek(0x3FCBE000))` reads its magic number, `0x5244414c` ("LADR").
 
 `board_status` (in `app/status.c`) holds a few numbers about the board itself: the time since start-up, the heap and stack in use, why the CPU last started and when the firmware was built. `status_poll()` updates them four times a second, and the C3U Viewer's **Board** tab shows them. `hex(peek(0x3FCBDF00))` reads its magic number, `0x54415453` ("STAT").
 
@@ -64,7 +64,7 @@ Nothing stops the stack growing down into plc_image and the heap. `boot/stack_ch
 
 ## Why RAM has two addresses
 
-The same RAM appears at `0x3FC80000` (the data bus) and at `0x40380000` (the instruction bus). They are exactly `0x700000` apart. The CPU can only run code from an instruction-bus address, but writes go through the data-bus address. So `crt0.S` copies `.iram.text` in through `0x3FC8xxxx`, and the code later runs at `0x4038xxxx`. In `c3u-metal.ld` this is `IRAM_TO_DRAM`.
+The same RAM appears at `0x3FC80000` (the data bus) and at `0x40380000` (the instruction bus). They are exactly `0x700000` apart. The CPU can only run code from an instruction-bus address, but writes go through the data-bus address. So `crt0.S` copies `.iram.text` in through `0x3FC8xxxx`, and the code later runs at `0x4038xxxx`. In `lua-ladders.ld` this is `IRAM_TO_DRAM`.
 
 `sk6812_send_grb` runs from RAM because code in flash can pause for a moment while the flash cache loads it. A pause in the middle of an LED pulse would change the colour.
 
@@ -75,8 +75,8 @@ The same RAM appears at `0x3FC80000` (the data bus) and at `0x40380000` (the ins
 ## Seeing it for yourself
 
 ```
-riscv32-esp-elf-objdump -h build/c3u-metal.elf         # every section: address, size, flash offset
-riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in address order
+riscv32-esp-elf-objdump -h build/lua-ladders.elf         # every section: address, size, flash offset
+riscv32-esp-elf-nm -n build/lua-ladders.elf | more       # every symbol, in address order
 ```
 
 At the console, `hex(peek(0x42000000))` reads the magic number back through the IROM view. `mem()` shows how the heap and stack are being used.

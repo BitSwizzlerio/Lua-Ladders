@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-selftest.py - check that the board runs C3U-Metal correctly.
+selftest.py - check that the board runs Lua-Ladders correctly.
 
     python tools/selftest.py [--port PORT]
 
@@ -68,12 +68,12 @@ def connect(port_arg):
             return port, console
         except (serial.SerialException, OSError, TimeoutError):
             if time.monotonic() > deadline:
-                sys.exit("The board did not answer. Is C3U-Metal flashed? (cmake --build build -t flash)")
+                sys.exit("The board did not answer. Is Lua-Ladders flashed? (cmake --build build -t flash)")
             time.sleep(0.5)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Check that the board runs C3U-Metal correctly.")
+    parser = argparse.ArgumentParser(description="Check that the board runs Lua-Ladders correctly.")
     parser.add_argument("--port", help="the board's serial port, if it isn't found automatically")
     args = parser.parse_args()
 
@@ -90,7 +90,7 @@ def main():
     con.type("if plc then plc.stop() end")      # a running ladder would own GPIO4, which the checks drive
 
     out, _ = con.type("print(type(gpio), type(help))")
-    check("C3U-Metal's Lua functions are there", out == "table\tfunction", out)
+    check("Lua-Ladders' Lua functions are there", out == "table\tfunction", out)
 
     out, _ = con.type("print(1 + 2)")
     check("print(1 + 2) prints 3", out == "3", out)

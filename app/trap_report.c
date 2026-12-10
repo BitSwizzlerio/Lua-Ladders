@@ -7,7 +7,7 @@
  * Before the report, two things that matter more than words: the ladder's
  * outputs go off, because nothing will scan the ladder again, and the RGB LED
  * turns red, so a crashed board shows it even with no terminal open. (While
- * C3U-Metal runs, the LED is faint green: see app/main.c.)
+ * Lua-Ladders runs, the LED is faint green: see app/main.c.)
  *
  * Read first: chip/trap.S.
  * Try this:   the crash-report warm-up in docs/exercises/01-warm-ups.md.
@@ -79,7 +79,7 @@ static void print_report(uint32_t mcause, uint32_t mepc, uint32_t mtval, uint32_
         put_str("sp is outside the stack: a stack overflow is likely\n");
 
     put_str("\nTo see which source line an address is in:\n"
-            "  riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf <address>\n"
+            "  riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf <address>\n"
             "The program has stopped. Unplug the board and plug it back in to restart.\n"
             "(This report repeats every 5 seconds, so a terminal opened later still sees it.)\n");
 }

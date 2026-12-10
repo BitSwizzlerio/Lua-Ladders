@@ -12,7 +12,7 @@ The same page is served two ways:
   - on the web, from GitHub Pages (sim/build.py site), with a link to get the viewer.
 """
 
-REPO = "https://github.com/BitSwizzlerio/M5Stamp-C3U-Metal"
+REPO = "https://github.com/BitSwizzlerio/Lua-Ladders"
 
 EXAMPLES = [("motor", "motor: start, stop and a fan"),
             ("flasher", "flasher: two timers"),
@@ -62,5 +62,5 @@ def page(html, version, web):
          'plc.step() and plc.status() work.</span></div>')
     swap('const TOKEN = "{{TOKEN}}";', 'const TOKEN = "";')
     swap('<script src="/static/app.js"></script>', '<script src="/static/sim.js"></script>\n<script src="/static/app.js"></script>')
-    # Relative, so it works under any folder: /sim in the viewer, /M5Stamp-C3U-Metal/ on GitHub Pages.
+    # Relative, so it works under any folder: /sim in the viewer, /Lua-Ladders/ on GitHub Pages.
     return html.replace('"/static/', '"static/')

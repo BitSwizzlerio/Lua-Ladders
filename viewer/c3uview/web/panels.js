@@ -335,7 +335,7 @@ window.Panels = (() => {
     const box = $("panel-board"), b = boardNow;
     if (!b) { box.innerHTML = '<p class="hint">Waiting for the board…</p>'; return; }
     if (!b.present) {
-      box.innerHTML = '<p class="hint">This board\'s firmware doesn\'t publish these numbers. <b>Flash…</b> writes the C3U-Metal that comes with this viewer, which does.</p>';
+      box.innerHTML = '<p class="hint">This board\'s firmware doesn\'t publish these numbers. <b>Flash…</b> writes the Lua-Ladders that comes with this viewer, which does.</p>';
       return;
     }
     const stuck = performance.now() - sameSince > 3000;

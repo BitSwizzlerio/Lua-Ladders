@@ -214,7 +214,7 @@ class Hub:
             writes, what, give_up = self.ladder_commands.queue[0]
             if time.monotonic() > give_up:
                 self.ladder_commands.get()
-                self.log(f"The board didn't take '{what}'. Is it running C3U-Metal, and not stopped by a crash?")
+                self.log(f"The board didn't take '{what}'. Is it running Lua-Ladders, and not stopped by a crash?")
                 continue
             busy = self.jtag.read([("plc_command", ladder.BASE + ladder.COMMAND, 1)])
             if not busy or busy["plc_command"][0] != 0:
@@ -289,7 +289,7 @@ class Hub:
         else:
             path, temporary = firmware_image(), False
             if not path:
-                return "no C3U-Metal image is bundled with this viewer"
+                return "no Lua-Ladders image is bundled with this viewer"
         self.busy = "flashing"
         self.publish_status()
 
@@ -453,7 +453,7 @@ def make_handler(hub):
             elif action == "/api/diagnostics":
                 result = hub.diagnostics()
             elif action == "/api/flash":
-                result = hub.flash(body.get("image"), body.get("name", "C3U-Metal"), bool(body.get("erase")))
+                result = hub.flash(body.get("image"), body.get("name", "Lua-Ladders"), bool(body.get("erase")))
             else:
                 return self._send(404, "not found")
             self._send(200, json.dumps({"result": result}), "application/json")

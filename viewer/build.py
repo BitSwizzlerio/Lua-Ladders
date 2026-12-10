@@ -10,8 +10,8 @@ built on its own kind of computer (Linux works under WSL).
 
 It needs:
 - the Python packages in requirements.txt, and PyInstaller;
-- build/c3u-metal.bin in the project, from "cmake --build build", which the
-  viewer carries so that it can put C3U-Metal back on a board.
+- build/lua-ladders.bin in the project, from "cmake --build build", which the
+  viewer carries so that it can put Lua-Ladders back on a board.
 
 It downloads Espressif's OpenOCD for this system, checks it against the release's
 published checksums, and puts it inside the program with its licence.
@@ -89,7 +89,7 @@ def licences():
     """The licences of everything the program carries, and where to get OpenOCD's source."""
     out = os.path.join(STAGE, "licenses")
     os.makedirs(out, exist_ok=True)
-    shutil.copy(os.path.join(PROJECT, "LICENSE"), os.path.join(out, "C3U-Metal-LICENSE.txt"))
+    shutil.copy(os.path.join(PROJECT, "LICENSE"), os.path.join(out, "Lua-Ladders-LICENSE.txt"))
     shutil.copy(fetch(OPENOCD_COPYING, f"openocd-{OPENOCD_VERSION}-COPYING"), os.path.join(out, "OpenOCD-COPYING.txt"))
     # COPYING points at these two for the licence itself.
     raw = OPENOCD_COPYING.rsplit("/", 1)[0]
@@ -118,16 +118,16 @@ def licences():
                 "- pyserial: BSD-3-Clause. Source: https://github.com/pyserial/pyserial\n"
                 "- xterm.js and its fit addon: MIT. Source: https://github.com/xtermjs/xterm.js\n"
                 "- Python and its standard library: PSF licence. Source: https://www.python.org\n\n"
-                "C3U Viewer itself is part of C3U-Metal, MIT licensed:\n"
-                "https://github.com/BitSwizzlerio/M5Stamp-C3U-Metal\n")
+                "C3U Viewer itself is part of Lua-Ladders, MIT licensed:\n"
+                "https://github.com/BitSwizzlerio/Lua-Ladders\n")
 
 
 def firmware():
-    image = os.path.join(PROJECT, "build", "c3u-metal.bin")
+    image = os.path.join(PROJECT, "build", "lua-ladders.bin")
     if not os.path.isfile(image):
-        sys.exit("build/c3u-metal.bin is missing: build C3U-Metal first (cmake --build build)")
+        sys.exit("build/lua-ladders.bin is missing: build Lua-Ladders first (cmake --build build)")
     os.makedirs(os.path.join(STAGE, "firmware"), exist_ok=True)
-    shutil.copy(image, os.path.join(STAGE, "firmware", "c3u-metal.bin"))
+    shutil.copy(image, os.path.join(STAGE, "firmware", "lua-ladders.bin"))
 
 
 def main():

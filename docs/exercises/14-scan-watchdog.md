@@ -69,6 +69,6 @@ Add `plc.watchdog(ms)` and `plc.watchdog()`, which returns the time, to `app/lua
 
 ## Going further
 
-- The tick interrupt keeps running while the main program is stuck, but what if interrupts are off? A loop that never turns them back on stops the watchdog too. The chip has its own watchdogs for that: `TIMG0`'s MWDT and the RTC watchdog, which C3U-Metal turns off at start-up (`chip/system_esp32c3.c`). Leave the MWDT on, feed it from each scan, and set it to reset the chip. Which is better for a machine: outputs off and a message, or a reset?
+- The tick interrupt keeps running while the main program is stuck, but what if interrupts are off? A loop that never turns them back on stops the watchdog too. The chip has its own watchdogs for that: `TIMG0`'s MWDT and the RTC watchdog, which Lua-Ladders turns off at start-up (`chip/system_esp32c3.c`). Leave the MWDT on, feed it from each scan, and set it to reset the chip. Which is better for a machine: outputs off and a message, or a reset?
 - How long should the watchdog wait? Too short and it trips when nothing is wrong; too long and a stuck output stays on longer. Measure the longest gap between scans while Lua works hard, and choose from that.
 - The C3U Viewer shows "Ladder: stopped" after a fault, but not why. Where could the viewer read the fault from?

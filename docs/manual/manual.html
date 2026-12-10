@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C3U-Metal Manual</title>
+<title>Lua-Ladders Manual</title>
 <style>
 :root {
   --ink: #1b2129;
@@ -27,7 +27,7 @@
     color: #6a7480;
   }
   @bottom-left {
-    content: "C3U-Metal manual";
+    content: "Lua-Ladders manual";
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 8pt;
     color: #9aa3ad;
@@ -198,7 +198,7 @@ dl.gloss div { break-inside: avoid; }
 <section class="titlepage">
   <div class="top">
     <div class="kicker">Instruction manual</div>
-    <h1 class="cover">C3U-Metal</h1>
+    <h1 class="cover">Lua-Ladders</h1>
     <p class="sub">Programming the ESP32-C3 from the bare metal up</p>
     <p class="sub2">A guided tour of a complete program for the M5Stack M5Stamp C3U: the start-up code, the drivers, the C library and an interactive Lua console, with no operating system underneath.</p>
   </div>
@@ -213,161 +213,161 @@ dl.gloss div { break-inside: avoid; }
 
 <section class="chapter">
 <h1 class="front">Contents</h1>
-<nav class="toc"><ol><li class="toc-ch"><a href="#intro"><span class="n">1</span><span class="t">What C3U-Metal is</span><span class="dots"></span><span class="p">5</span></a></li>
-<li class="toc-sec"><a href="#what-it-does"><span class="n">1.1</span><span class="t">What it does</span><span class="dots"></span><span class="p">5</span></a></li>
-<li class="toc-sec"><a href="#bare-metal"><span class="n">1.2</span><span class="t">Bare metal</span><span class="dots"></span><span class="p">5</span></a></li>
-<li class="toc-sec"><a href="#layers"><span class="n">1.3</span><span class="t">The layers of the project</span><span class="dots"></span><span class="p">6</span></a></li>
-<li class="toc-sec"><a href="#need"><span class="n">1.4</span><span class="t">What you need</span><span class="dots"></span><span class="p">6</span></a></li>
-<li class="toc-sec"><a href="#setup"><span class="n">1.5</span><span class="t">Setting up on Windows, macOS and Linux</span><span class="dots"></span><span class="p">6</span></a></li>
-<li class="toc-sec"><a href="#first-build"><span class="n">1.6</span><span class="t">Your first build</span><span class="dots"></span><span class="p">7</span></a></li>
-<li class="toc-ch"><a href="#board"><span class="n">2</span><span class="t">The board and the chip</span><span class="dots"></span><span class="p">8</span></a></li>
-<li class="toc-sec"><a href="#stamp"><span class="n">2.1</span><span class="t">The M5Stamp C3U</span><span class="dots"></span><span class="p">8</span></a></li>
-<li class="toc-sec"><a href="#hex"><span class="n">2.2</span><span class="t">Numbers, bits and hexadecimal</span><span class="dots"></span><span class="p">8</span></a></li>
-<li class="toc-sec"><a href="#riscv"><span class="n">2.3</span><span class="t">The ESP32-C3 and RISC-V</span><span class="dots"></span><span class="p">9</span></a></li>
-<li class="toc-sec"><a href="#cpu-registers"><span class="n">2.4</span><span class="t">The CPU's own registers</span><span class="dots"></span><span class="p">9</span></a></li>
-<li class="toc-sec"><a href="#memory"><span class="n">2.5</span><span class="t">Memory: ROM, flash and RAM</span><span class="dots"></span><span class="p">9</span></a></li>
-<li class="toc-sec"><a href="#mmio"><span class="n">2.6</span><span class="t">Hardware registers and memory-mapped I/O</span><span class="dots"></span><span class="p">10</span></a></li>
-<li class="toc-sec"><a href="#csr"><span class="n">2.7</span><span class="t">Control and status registers</span><span class="dots"></span><span class="p">11</span></a></li>
-<li class="toc-sec"><a href="#clock"><span class="n">2.8</span><span class="t">The clock and the CPU's speed</span><span class="dots"></span><span class="p">11</span></a></li>
-<li class="toc-ch"><a href="#build"><span class="n">3</span><span class="t">Building and flashing</span><span class="dots"></span><span class="p">12</span></a></li>
-<li class="toc-sec"><a href="#cross"><span class="n">3.1</span><span class="t">Cross-compiling</span><span class="dots"></span><span class="p">12</span></a></li>
-<li class="toc-sec"><a href="#toolchain-file"><span class="n">3.2</span><span class="t">The toolchain file and the preset</span><span class="dots"></span><span class="p">12</span></a></li>
-<li class="toc-sec"><a href="#cmakelists"><span class="n">3.3</span><span class="t">CMakeLists.txt, part by part</span><span class="dots"></span><span class="p">13</span></a></li>
-<li class="toc-sec"><a href="#commands"><span class="n">3.4</span><span class="t">Everyday commands</span><span class="dots"></span><span class="p">14</span></a></li>
-<li class="toc-sec"><a href="#python-tools"><span class="n">3.5</span><span class="t">The Python tools</span><span class="dots"></span><span class="p">14</span></a></li>
-<li class="toc-sec"><a href="#vscode-tasks"><span class="n">3.6</span><span class="t">VS Code</span><span class="dots"></span><span class="p">16</span></a></li>
-<li class="toc-ch"><a href="#boot"><span class="n">4</span><span class="t">How it boots</span><span class="dots"></span><span class="p">17</span></a></li>
-<li class="toc-sec"><a href="#rom"><span class="n">4.1</span><span class="t">After a reset, the ROM runs</span><span class="dots"></span><span class="p">17</span></a></li>
-<li class="toc-sec"><a href="#download-mode"><span class="n">4.2</span><span class="t">First check: download mode</span><span class="dots"></span><span class="p">17</span></a></li>
-<li class="toc-sec"><a href="#direct-boot"><span class="n">4.3</span><span class="t">Second check: the direct-boot magic number</span><span class="dots"></span><span class="p">17</span></a></li>
-<li class="toc-sec"><a href="#idf-boot"><span class="n">4.4</span><span class="t">How ESP-IDF boots instead</span><span class="dots"></span><span class="p">18</span></a></li>
-<li class="toc-sec"><a href="#boot-flow"><span class="n">4.5</span><span class="t">The whole boot, step by step</span><span class="dots"></span><span class="p">18</span></a></li>
-<li class="toc-sec"><a href="#leftovers"><span class="n">4.6</span><span class="t">What the ROM leaves behind</span><span class="dots"></span><span class="p">18</span></a></li>
-<li class="toc-sec"><a href="#watch-boot"><span class="n">4.7</span><span class="t">Watching the boot with a debugger</span><span class="dots"></span><span class="p">19</span></a></li>
-<li class="toc-ch"><a href="#linker"><span class="n">5</span><span class="t">The linker script and the memory map</span><span class="dots"></span><span class="p">20</span></a></li>
-<li class="toc-sec"><a href="#sections"><span class="n">5.1</span><span class="t">Sections: sorting a program into kinds of memory</span><span class="dots"></span><span class="p">20</span></a></li>
-<li class="toc-sec"><a href="#vma-lma"><span class="n">5.2</span><span class="t">Where it runs and where it is stored</span><span class="dots"></span><span class="p">20</span></a></li>
-<li class="toc-sec"><a href="#memory-block"><span class="n">5.3</span><span class="t">The MEMORY block</span><span class="dots"></span><span class="p">20</span></a></li>
-<li class="toc-sec"><a href="#flash-sections"><span class="n">5.4</span><span class="t">Code and constants in flash</span><span class="dots"></span><span class="p">21</span></a></li>
-<li class="toc-sec"><a href="#iram"><span class="n">5.5</span><span class="t">Code that runs from RAM</span><span class="dots"></span><span class="p">21</span></a></li>
-<li class="toc-sec"><a href="#data-bss"><span class="n">5.6</span><span class="t">Variables: .data and .bss</span><span class="dots"></span><span class="p">22</span></a></li>
-<li class="toc-sec"><a href="#gp"><span class="n">5.7</span><span class="t">The global pointer</span><span class="dots"></span><span class="p">23</span></a></li>
-<li class="toc-sec"><a href="#stack-heap"><span class="n">5.8</span><span class="t">Stack and heap</span><span class="dots"></span><span class="p">23</span></a></li>
-<li class="toc-sec"><a href="#memory-picture"><span class="n">5.9</span><span class="t">The whole picture</span><span class="dots"></span><span class="p">24</span></a></li>
-<li class="toc-sec"><a href="#linker-symbols"><span class="n">5.10</span><span class="t">Linker symbols in C</span><span class="dots"></span><span class="p">24</span></a></li>
-<li class="toc-ch"><a href="#crt0"><span class="n">6</span><span class="t">crt0.S, the C runtime</span><span class="dots"></span><span class="p">26</span></a></li>
-<li class="toc-sec"><a href="#c-needs"><span class="n">6.1</span><span class="t">What C needs before main()</span><span class="dots"></span><span class="p">26</span></a></li>
-<li class="toc-sec"><a href="#asm-primer"><span class="n">6.2</span><span class="t">Reading RISC-V assembly</span><span class="dots"></span><span class="p">26</span></a></li>
-<li class="toc-sec"><a href="#crt0-plan"><span class="n">6.3</span><span class="t">The plan</span><span class="dots"></span><span class="p">26</span></a></li>
-<li class="toc-sec"><a href="#crt0-sp"><span class="n">6.4</span><span class="t">Step 1: the stack pointer and the global pointer</span><span class="dots"></span><span class="p">27</span></a></li>
-<li class="toc-sec"><a href="#crt0-fill"><span class="n">6.5</span><span class="t">Step 2: painting the stack</span><span class="dots"></span><span class="p">27</span></a></li>
-<li class="toc-sec"><a href="#crt0-mtvec"><span class="n">6.6</span><span class="t">Step 3: where traps go</span><span class="dots"></span><span class="p">28</span></a></li>
-<li class="toc-sec"><a href="#crt0-systeminit"><span class="n">6.7</span><span class="t">Step 4: SystemInit()</span><span class="dots"></span><span class="p">28</span></a></li>
-<li class="toc-sec"><a href="#crt0-copy"><span class="n">6.8</span><span class="t">Step 5: copying and clearing memory</span><span class="dots"></span><span class="p">28</span></a></li>
-<li class="toc-sec"><a href="#crt0-main"><span class="n">6.9</span><span class="t">Steps 6 and 7: start-up functions and main()</span><span class="dots"></span><span class="p">29</span></a></li>
-<li class="toc-ch"><a href="#systeminit"><span class="n">7</span><span class="t">SystemInit(): watchdogs, clock and cycle counter</span><span class="dots"></span><span class="p">30</span></a></li>
-<li class="toc-sec"><a href="#cmsis"><span class="n">7.1</span><span class="t">Why a separate SystemInit()?</span><span class="dots"></span><span class="p">30</span></a></li>
-<li class="toc-sec"><a href="#watchdogs"><span class="n">7.2</span><span class="t">Stopping the watchdogs</span><span class="dots"></span><span class="p">30</span></a></li>
-<li class="toc-sec"><a href="#sysclk"><span class="n">7.3</span><span class="t">The CPU clock</span><span class="dots"></span><span class="p">31</span></a></li>
-<li class="toc-sec"><a href="#cycle-counter"><span class="n">7.4</span><span class="t">The cycle counter</span><span class="dots"></span><span class="p">31</span></a></li>
-<li class="toc-sec"><a href="#uptime"><span class="n">7.5</span><span class="t">Time since start-up</span><span class="dots"></span><span class="p">32</span></a></li>
-<li class="toc-ch"><a href="#gpio"><span class="n">8</span><span class="t">Registers and the GPIO driver</span><span class="dots"></span><span class="p">33</span></a></li>
-<li class="toc-sec"><a href="#gpio-path"><span class="n">8.1</span><span class="t">From a register bit to a pin</span><span class="dots"></span><span class="p">33</span></a></li>
-<li class="toc-sec"><a href="#gpio-registers"><span class="n">8.2</span><span class="t">The registers</span><span class="dots"></span><span class="p">33</span></a></li>
-<li class="toc-sec"><a href="#gpio-check"><span class="n">8.3</span><span class="t">Checking a pin number</span><span class="dots"></span><span class="p">34</span></a></li>
-<li class="toc-sec"><a href="#pad-config"><span class="n">8.4</span><span class="t">Configuring the pad</span><span class="dots"></span><span class="p">34</span></a></li>
-<li class="toc-sec"><a href="#gpio-output"><span class="n">8.5</span><span class="t">Outputs</span><span class="dots"></span><span class="p">34</span></a></li>
-<li class="toc-sec"><a href="#gpio-input"><span class="n">8.6</span><span class="t">Inputs and pull resistors</span><span class="dots"></span><span class="p">35</span></a></li>
-<li class="toc-sec"><a href="#gpio-rw"><span class="n">8.7</span><span class="t">Writing and reading</span><span class="dots"></span><span class="p">35</span></a></li>
-<li class="toc-ch"><a href="#led"><span class="n">9</span><span class="t">The SK6812 RGB LED</span><span class="dots"></span><span class="p">36</span></a></li>
-<li class="toc-sec"><a href="#led-protocol"><span class="n">9.1</span><span class="t">One wire, 24 bits</span><span class="dots"></span><span class="p">36</span></a></li>
-<li class="toc-sec"><a href="#led-timing"><span class="n">9.2</span><span class="t">Timing in CPU cycles</span><span class="dots"></span><span class="p">37</span></a></li>
-<li class="toc-sec"><a href="#led-why"><span class="n">9.3</span><span class="t">Why assembly, and why RAM</span><span class="dots"></span><span class="p">37</span></a></li>
-<li class="toc-sec"><a href="#led-walk"><span class="n">9.4</span><span class="t">Walking through sk6812_send_grb</span><span class="dots"></span><span class="p">37</span></a></li>
-<li class="toc-sec"><a href="#led-latency"><span class="n">9.5</span><span class="t">Calibrating the timing</span><span class="dots"></span><span class="p">38</span></a></li>
-<li class="toc-ch"><a href="#usb"><span class="n">10</span><span class="t">The USB console driver</span><span class="dots"></span><span class="p">40</span></a></li>
-<li class="toc-sec"><a href="#usb-jtag"><span class="n">10.1</span><span class="t">USB built into the chip</span><span class="dots"></span><span class="p">40</span></a></li>
-<li class="toc-sec"><a href="#usb-registers"><span class="n">10.2</span><span class="t">Three registers</span><span class="dots"></span><span class="p">40</span></a></li>
-<li class="toc-sec"><a href="#usb-send"><span class="n">10.3</span><span class="t">Sending bytes</span><span class="dots"></span><span class="p">40</span></a></li>
-<li class="toc-sec"><a href="#usb-wait"><span class="n">10.4</span><span class="t">Waiting for room, but not for ever</span><span class="dots"></span><span class="p">41</span></a></li>
-<li class="toc-sec"><a href="#usb-flush"><span class="n">10.5</span><span class="t">Ending a transfer</span><span class="dots"></span><span class="p">41</span></a></li>
-<li class="toc-sec"><a href="#usb-receive"><span class="n">10.6</span><span class="t">Receiving bytes</span><span class="dots"></span><span class="p">42</span></a></li>
-<li class="toc-sec"><a href="#usb-path"><span class="n">10.7</span><span class="t">The whole path</span><span class="dots"></span><span class="p">42</span></a></li>
-<li class="toc-sec"><a href="#dtr-rts"><span class="n">10.8</span><span class="t">DTR and RTS</span><span class="dots"></span><span class="p">42</span></a></li>
-<li class="toc-ch"><a href="#newlib"><span class="n">11</span><span class="t">newlib and syscalls.c</span><span class="dots"></span><span class="p">43</span></a></li>
-<li class="toc-sec"><a href="#libc-needs"><span class="n">11.1</span><span class="t">What a C library needs</span><span class="dots"></span><span class="p">43</span></a></li>
-<li class="toc-sec"><a href="#printf-path"><span class="n">11.2</span><span class="t">How printf reaches the screen</span><span class="dots"></span><span class="p">43</span></a></li>
-<li class="toc-sec"><a href="#libc-read"><span class="n">11.3</span><span class="t">Reading keys: _read()</span><span class="dots"></span><span class="p">44</span></a></li>
-<li class="toc-sec"><a href="#sbrk"><span class="n">11.4</span><span class="t">Where malloc gets memory: _sbrk()</span><span class="dots"></span><span class="p">44</span></a></li>
-<li class="toc-sec"><a href="#getreent"><span class="n">11.5</span><span class="t">Only one task: __getreent()</span><span class="dots"></span><span class="p">44</span></a></li>
-<li class="toc-sec"><a href="#stubs"><span class="n">11.6</span><span class="t">Things that don't exist here</span><span class="dots"></span><span class="p">45</span></a></li>
-<li class="toc-sec"><a href="#libc-time"><span class="n">11.7</span><span class="t">Time</span><span class="dots"></span><span class="p">45</span></a></li>
-<li class="toc-ch"><a href="#lua"><span class="n">12</span><span class="t">Lua and the REPL</span><span class="dots"></span><span class="p">46</span></a></li>
-<li class="toc-sec"><a href="#lua-build"><span class="n">12.1</span><span class="t">Lua on the board</span><span class="dots"></span><span class="p">46</span></a></li>
-<li class="toc-sec"><a href="#lua-main"><span class="n">12.2</span><span class="t">Starting Lua: main.c</span><span class="dots"></span><span class="p">46</span></a></li>
-<li class="toc-sec"><a href="#lua-api"><span class="n">12.3</span><span class="t">The Lua C API in five ideas</span><span class="dots"></span><span class="p">46</span></a></li>
-<li class="toc-sec"><a href="#repl-overview"><span class="n">12.4</span><span class="t">The REPL at a glance</span><span class="dots"></span><span class="p">47</span></a></li>
-<li class="toc-sec"><a href="#repl-read-line"><span class="n">12.5</span><span class="t">Reading a line</span><span class="dots"></span><span class="p">47</span></a></li>
-<li class="toc-sec"><a href="#repl-load"><span class="n">12.6</span><span class="t">Expression or statement?</span><span class="dots"></span><span class="p">48</span></a></li>
-<li class="toc-sec"><a href="#repl-ctrl-c"><span class="n">12.7</span><span class="t">Running a chunk, and Ctrl-C</span><span class="dots"></span><span class="p">49</span></a></li>
-<li class="toc-sec"><a href="#repl-loop"><span class="n">12.8</span><span class="t">Printing results and the main loop</span><span class="dots"></span><span class="p">50</span></a></li>
-<li class="toc-ch"><a href="#lua-functions"><span class="n">13</span><span class="t">The board's Lua functions</span><span class="dots"></span><span class="p">51</span></a></li>
-<li class="toc-sec"><a href="#lua-cfunction"><span class="n">13.1</span><span class="t">A C function that Lua can call</span><span class="dots"></span><span class="p">51</span></a></li>
-<li class="toc-sec"><a href="#lua-led"><span class="n">13.2</span><span class="t">Checking arguments: led()</span><span class="dots"></span><span class="p">51</span></a></li>
-<li class="toc-sec"><a href="#lua-delay"><span class="n">13.3</span><span class="t">delay() and millis()</span><span class="dots"></span><span class="p">51</span></a></li>
-<li class="toc-sec"><a href="#lua-gpio"><span class="n">13.4</span><span class="t">The gpio table</span><span class="dots"></span><span class="p">52</span></a></li>
-<li class="toc-sec"><a href="#lua-help"><span class="n">13.5</span><span class="t">help(): everything the board adds</span><span class="dots"></span><span class="p">53</span></a></li>
-<li class="toc-sec"><a href="#lua-mem"><span class="n">13.6</span><span class="t">mem(): the heap and the stack</span><span class="dots"></span><span class="p">53</span></a></li>
-<li class="toc-sec"><a href="#lua-peek"><span class="n">13.7</span><span class="t">peek(), poke() and hex()</span><span class="dots"></span><span class="p">54</span></a></li>
-<li class="toc-sec"><a href="#lua-crash"><span class="n">13.8</span><span class="t">crash() and reset()</span><span class="dots"></span><span class="p">55</span></a></li>
-<li class="toc-sec"><a href="#lua-own"><span class="n">13.9</span><span class="t">Adding a function of your own</span><span class="dots"></span><span class="p">56</span></a></li>
-<li class="toc-ch"><a href="#wrong"><span class="n">14</span><span class="t">When things go wrong</span><span class="dots"></span><span class="p">57</span></a></li>
-<li class="toc-sec"><a href="#traps"><span class="n">14.1</span><span class="t">Traps: exceptions and interrupts</span><span class="dots"></span><span class="p">57</span></a></li>
-<li class="toc-sec"><a href="#trap-table"><span class="n">14.2</span><span class="t">The trap vector table</span><span class="dots"></span><span class="p">57</span></a></li>
-<li class="toc-sec"><a href="#trap-entry"><span class="n">14.3</span><span class="t">The trap handler</span><span class="dots"></span><span class="p">57</span></a></li>
-<li class="toc-sec"><a href="#trap-report"><span class="n">14.4</span><span class="t">The crash report</span><span class="dots"></span><span class="p">58</span></a></li>
-<li class="toc-sec"><a href="#read-report"><span class="n">14.5</span><span class="t">Reading a report</span><span class="dots"></span><span class="p">59</span></a></li>
-<li class="toc-sec"><a href="#read-registers"><span class="n">14.6</span><span class="t">Looking inside a running board</span><span class="dots"></span><span class="p">59</span></a></li>
-<li class="toc-sec"><a href="#vscode-debug"><span class="n">14.7</span><span class="t">Debugging in VS Code</span><span class="dots"></span><span class="p">60</span></a></li>
-<li class="toc-sec"><a href="#overflow"><span class="n">14.8</span><span class="t">When the stack overflows</span><span class="dots"></span><span class="p">61</span></a></li>
-<li class="toc-sec"><a href="#recover"><span class="n">14.9</span><span class="t">When nothing appears, or the board is stuck</span><span class="dots"></span><span class="p">61</span></a></li>
-<li class="toc-ch"><a href="#lessons"><span class="n">15</span><span class="t">The lessons in the git history</span><span class="dots"></span><span class="p">62</span></a></li>
-<li class="toc-sec"><a href="#lessons-how"><span class="n">15.1</span><span class="t">Exploring the history</span><span class="dots"></span><span class="p">62</span></a></li>
-<li class="toc-sec"><a href="#step1"><span class="n">15.2</span><span class="t">Step 1: assembly only</span><span class="dots"></span><span class="p">62</span></a></li>
-<li class="toc-sec"><a href="#step2"><span class="n">15.3</span><span class="t">Step 2: a C runtime</span><span class="dots"></span><span class="p">63</span></a></li>
-<li class="toc-sec"><a href="#step3"><span class="n">15.4</span><span class="t">Step 3: the CMSIS-style split</span><span class="dots"></span><span class="p">64</span></a></li>
-<li class="toc-sec"><a href="#step4"><span class="n">15.5</span><span class="t">Step 4: newlib, the USB console and code in RAM</span><span class="dots"></span><span class="p">64</span></a></li>
-<li class="toc-sec"><a href="#step5"><span class="n">15.6</span><span class="t">Step 5: Lua</span><span class="dots"></span><span class="p">64</span></a></li>
-<li class="toc-sec"><a href="#after-step5"><span class="n">15.7</span><span class="t">After step 5</span><span class="dots"></span><span class="p">64</span></a></li>
-<li class="toc-ch"><a href="#exercises"><span class="n">16</span><span class="t">Exercises</span><span class="dots"></span><span class="p">65</span></a></li>
-<li class="toc-sec"><a href="#exercise-list"><span class="n">16.1</span><span class="t">The exercises</span><span class="dots"></span><span class="p">65</span></a></li>
-<li class="toc-sec"><a href="#exercise-workflow"><span class="n">16.2</span><span class="t">Working on an exercise</span><span class="dots"></span><span class="p">65</span></a></li>
-<li class="toc-sec"><a href="#ex-summaries"><span class="n">16.3</span><span class="t">What each exercise asks</span><span class="dots"></span><span class="p">66</span></a></li>
-<li class="toc-sec"><a href="#solutions"><span class="n">16.4</span><span class="t">Worked solutions and SOLUTION builds</span><span class="dots"></span><span class="p">67</span></a></li>
-<li class="toc-ch"><a href="#ladder"><span class="n">17</span><span class="t">Ladder logic</span><span class="dots"></span><span class="p">68</span></a></li>
-<li class="toc-sec"><a href="#ladder-intro"><span class="n">17.1</span><span class="t">A PLC beside Lua</span><span class="dots"></span><span class="p">68</span></a></li>
-<li class="toc-sec"><a href="#ladder-words"><span class="n">17.2</span><span class="t">Instruction List and the instruction word</span><span class="dots"></span><span class="p">69</span></a></li>
-<li class="toc-sec"><a href="#ladder-asm"><span class="n">17.3</span><span class="t">The assembler: the shape of a rung</span><span class="dots"></span><span class="p">69</span></a></li>
-<li class="toc-sec"><a href="#ladder-scan"><span class="n">17.4</span><span class="t">The scan</span><span class="dots"></span><span class="p">70</span></a></li>
-<li class="toc-sec"><a href="#ladder-timers"><span class="n">17.5</span><span class="t">Timers and counters</span><span class="dots"></span><span class="p">72</span></a></li>
-<li class="toc-sec"><a href="#ladder-poll"><span class="n">17.6</span><span class="t">Running beside Lua</span><span class="dots"></span><span class="p">73</span></a></li>
-<li class="toc-sec"><a href="#ladder-pins"><span class="n">17.7</span><span class="t">Who owns a pin</span><span class="dots"></span><span class="p">74</span></a></li>
-<li class="toc-sec"><a href="#ladder-show"><span class="n">17.8</span><span class="t">Drawing the rungs</span><span class="dots"></span><span class="p">74</span></a></li>
-<li class="toc-sec"><a href="#ladder-image"><span class="n">17.9</span><span class="t">plc_image and the C3U Viewer</span><span class="dots"></span><span class="p">75</span></a></li>
-<li class="toc-sec"><a href="#ladder-numbers"><span class="n">17.10</span><span class="t">Numbers</span><span class="dots"></span><span class="p">76</span></a></li>
-<li class="toc-sec"><a href="#ladder-panel"><span class="n">17.11</span><span class="t">An operator panel</span><span class="dots"></span><span class="p">77</span></a></li>
-<li class="toc-sec"><a href="#ladder-sim"><span class="n">17.12</span><span class="t">The engine without a board</span><span class="dots"></span><span class="p">78</span></a></li>
-<li class="toc-app"><a href="#regref"><span class="n">Appendix A</span><span class="t">Register quick reference</span><span class="dots"></span><span class="p">79</span></a></li>
-<li class="toc-sec"><a href="#ref-peripheral"><span class="n">A.1</span><span class="t">Peripheral registers</span><span class="dots"></span><span class="p">79</span></a></li>
-<li class="toc-sec"><a href="#ref-csr"><span class="n">A.2</span><span class="t">CSRs</span><span class="dots"></span><span class="p">79</span></a></li>
-<li class="toc-app"><a href="#glossary"><span class="n">Appendix B</span><span class="t">Glossary</span><span class="dots"></span><span class="p">80</span></a></li>
-<li class="toc-app"><a href="#troubleshooting"><span class="n">Appendix C</span><span class="t">Troubleshooting</span><span class="dots"></span><span class="p">82</span></a></li></ol></nav>
+<nav class="toc"><ol><li class="toc-ch"><a href="#intro"><span class="n">1</span><span class="t">What Lua-Ladders is</span><span class="dots"></span><span class="p">6</span></a></li>
+<li class="toc-sec"><a href="#what-it-does"><span class="n">1.1</span><span class="t">What it does</span><span class="dots"></span><span class="p">6</span></a></li>
+<li class="toc-sec"><a href="#bare-metal"><span class="n">1.2</span><span class="t">Bare metal</span><span class="dots"></span><span class="p">6</span></a></li>
+<li class="toc-sec"><a href="#layers"><span class="n">1.3</span><span class="t">The layers of the project</span><span class="dots"></span><span class="p">7</span></a></li>
+<li class="toc-sec"><a href="#need"><span class="n">1.4</span><span class="t">What you need</span><span class="dots"></span><span class="p">7</span></a></li>
+<li class="toc-sec"><a href="#setup"><span class="n">1.5</span><span class="t">Setting up on Windows, macOS and Linux</span><span class="dots"></span><span class="p">7</span></a></li>
+<li class="toc-sec"><a href="#first-build"><span class="n">1.6</span><span class="t">Your first build</span><span class="dots"></span><span class="p">8</span></a></li>
+<li class="toc-ch"><a href="#board"><span class="n">2</span><span class="t">The board and the chip</span><span class="dots"></span><span class="p">9</span></a></li>
+<li class="toc-sec"><a href="#stamp"><span class="n">2.1</span><span class="t">The M5Stamp C3U</span><span class="dots"></span><span class="p">9</span></a></li>
+<li class="toc-sec"><a href="#hex"><span class="n">2.2</span><span class="t">Numbers, bits and hexadecimal</span><span class="dots"></span><span class="p">9</span></a></li>
+<li class="toc-sec"><a href="#riscv"><span class="n">2.3</span><span class="t">The ESP32-C3 and RISC-V</span><span class="dots"></span><span class="p">10</span></a></li>
+<li class="toc-sec"><a href="#cpu-registers"><span class="n">2.4</span><span class="t">The CPU's own registers</span><span class="dots"></span><span class="p">10</span></a></li>
+<li class="toc-sec"><a href="#memory"><span class="n">2.5</span><span class="t">Memory: ROM, flash and RAM</span><span class="dots"></span><span class="p">10</span></a></li>
+<li class="toc-sec"><a href="#mmio"><span class="n">2.6</span><span class="t">Hardware registers and memory-mapped I/O</span><span class="dots"></span><span class="p">11</span></a></li>
+<li class="toc-sec"><a href="#csr"><span class="n">2.7</span><span class="t">Control and status registers</span><span class="dots"></span><span class="p">12</span></a></li>
+<li class="toc-sec"><a href="#clock"><span class="n">2.8</span><span class="t">The clock and the CPU's speed</span><span class="dots"></span><span class="p">12</span></a></li>
+<li class="toc-ch"><a href="#build"><span class="n">3</span><span class="t">Building and flashing</span><span class="dots"></span><span class="p">13</span></a></li>
+<li class="toc-sec"><a href="#cross"><span class="n">3.1</span><span class="t">Cross-compiling</span><span class="dots"></span><span class="p">13</span></a></li>
+<li class="toc-sec"><a href="#toolchain-file"><span class="n">3.2</span><span class="t">The toolchain file and the preset</span><span class="dots"></span><span class="p">13</span></a></li>
+<li class="toc-sec"><a href="#cmakelists"><span class="n">3.3</span><span class="t">CMakeLists.txt, part by part</span><span class="dots"></span><span class="p">14</span></a></li>
+<li class="toc-sec"><a href="#commands"><span class="n">3.4</span><span class="t">Everyday commands</span><span class="dots"></span><span class="p">15</span></a></li>
+<li class="toc-sec"><a href="#python-tools"><span class="n">3.5</span><span class="t">The Python tools</span><span class="dots"></span><span class="p">15</span></a></li>
+<li class="toc-sec"><a href="#vscode-tasks"><span class="n">3.6</span><span class="t">VS Code</span><span class="dots"></span><span class="p">17</span></a></li>
+<li class="toc-ch"><a href="#boot"><span class="n">4</span><span class="t">How it boots</span><span class="dots"></span><span class="p">18</span></a></li>
+<li class="toc-sec"><a href="#rom"><span class="n">4.1</span><span class="t">After a reset, the ROM runs</span><span class="dots"></span><span class="p">18</span></a></li>
+<li class="toc-sec"><a href="#download-mode"><span class="n">4.2</span><span class="t">First check: download mode</span><span class="dots"></span><span class="p">18</span></a></li>
+<li class="toc-sec"><a href="#direct-boot"><span class="n">4.3</span><span class="t">Second check: the direct-boot magic number</span><span class="dots"></span><span class="p">18</span></a></li>
+<li class="toc-sec"><a href="#idf-boot"><span class="n">4.4</span><span class="t">How ESP-IDF boots instead</span><span class="dots"></span><span class="p">19</span></a></li>
+<li class="toc-sec"><a href="#boot-flow"><span class="n">4.5</span><span class="t">The whole boot, step by step</span><span class="dots"></span><span class="p">19</span></a></li>
+<li class="toc-sec"><a href="#leftovers"><span class="n">4.6</span><span class="t">What the ROM leaves behind</span><span class="dots"></span><span class="p">19</span></a></li>
+<li class="toc-sec"><a href="#watch-boot"><span class="n">4.7</span><span class="t">Watching the boot with a debugger</span><span class="dots"></span><span class="p">20</span></a></li>
+<li class="toc-ch"><a href="#linker"><span class="n">5</span><span class="t">The linker script and the memory map</span><span class="dots"></span><span class="p">21</span></a></li>
+<li class="toc-sec"><a href="#sections"><span class="n">5.1</span><span class="t">Sections: sorting a program into kinds of memory</span><span class="dots"></span><span class="p">21</span></a></li>
+<li class="toc-sec"><a href="#vma-lma"><span class="n">5.2</span><span class="t">Where it runs and where it is stored</span><span class="dots"></span><span class="p">21</span></a></li>
+<li class="toc-sec"><a href="#memory-block"><span class="n">5.3</span><span class="t">The MEMORY block</span><span class="dots"></span><span class="p">21</span></a></li>
+<li class="toc-sec"><a href="#flash-sections"><span class="n">5.4</span><span class="t">Code and constants in flash</span><span class="dots"></span><span class="p">22</span></a></li>
+<li class="toc-sec"><a href="#iram"><span class="n">5.5</span><span class="t">Code that runs from RAM</span><span class="dots"></span><span class="p">22</span></a></li>
+<li class="toc-sec"><a href="#data-bss"><span class="n">5.6</span><span class="t">Variables: .data and .bss</span><span class="dots"></span><span class="p">23</span></a></li>
+<li class="toc-sec"><a href="#gp"><span class="n">5.7</span><span class="t">The global pointer</span><span class="dots"></span><span class="p">24</span></a></li>
+<li class="toc-sec"><a href="#stack-heap"><span class="n">5.8</span><span class="t">Stack and heap</span><span class="dots"></span><span class="p">24</span></a></li>
+<li class="toc-sec"><a href="#memory-picture"><span class="n">5.9</span><span class="t">The whole picture</span><span class="dots"></span><span class="p">25</span></a></li>
+<li class="toc-sec"><a href="#linker-symbols"><span class="n">5.10</span><span class="t">Linker symbols in C</span><span class="dots"></span><span class="p">25</span></a></li>
+<li class="toc-ch"><a href="#crt0"><span class="n">6</span><span class="t">crt0.S, the C runtime</span><span class="dots"></span><span class="p">27</span></a></li>
+<li class="toc-sec"><a href="#c-needs"><span class="n">6.1</span><span class="t">What C needs before main()</span><span class="dots"></span><span class="p">27</span></a></li>
+<li class="toc-sec"><a href="#asm-primer"><span class="n">6.2</span><span class="t">Reading RISC-V assembly</span><span class="dots"></span><span class="p">27</span></a></li>
+<li class="toc-sec"><a href="#crt0-plan"><span class="n">6.3</span><span class="t">The plan</span><span class="dots"></span><span class="p">27</span></a></li>
+<li class="toc-sec"><a href="#crt0-sp"><span class="n">6.4</span><span class="t">Step 1: the stack pointer and the global pointer</span><span class="dots"></span><span class="p">28</span></a></li>
+<li class="toc-sec"><a href="#crt0-fill"><span class="n">6.5</span><span class="t">Step 2: painting the stack</span><span class="dots"></span><span class="p">28</span></a></li>
+<li class="toc-sec"><a href="#crt0-mtvec"><span class="n">6.6</span><span class="t">Step 3: where traps go</span><span class="dots"></span><span class="p">29</span></a></li>
+<li class="toc-sec"><a href="#crt0-systeminit"><span class="n">6.7</span><span class="t">Step 4: SystemInit()</span><span class="dots"></span><span class="p">29</span></a></li>
+<li class="toc-sec"><a href="#crt0-copy"><span class="n">6.8</span><span class="t">Step 5: copying and clearing memory</span><span class="dots"></span><span class="p">29</span></a></li>
+<li class="toc-sec"><a href="#crt0-main"><span class="n">6.9</span><span class="t">Steps 6 and 7: start-up functions and main()</span><span class="dots"></span><span class="p">30</span></a></li>
+<li class="toc-ch"><a href="#systeminit"><span class="n">7</span><span class="t">SystemInit(): watchdogs, clock and cycle counter</span><span class="dots"></span><span class="p">31</span></a></li>
+<li class="toc-sec"><a href="#cmsis"><span class="n">7.1</span><span class="t">Why a separate SystemInit()?</span><span class="dots"></span><span class="p">31</span></a></li>
+<li class="toc-sec"><a href="#watchdogs"><span class="n">7.2</span><span class="t">Stopping the watchdogs</span><span class="dots"></span><span class="p">31</span></a></li>
+<li class="toc-sec"><a href="#sysclk"><span class="n">7.3</span><span class="t">The CPU clock</span><span class="dots"></span><span class="p">32</span></a></li>
+<li class="toc-sec"><a href="#cycle-counter"><span class="n">7.4</span><span class="t">The cycle counter</span><span class="dots"></span><span class="p">32</span></a></li>
+<li class="toc-sec"><a href="#uptime"><span class="n">7.5</span><span class="t">Time since start-up</span><span class="dots"></span><span class="p">33</span></a></li>
+<li class="toc-ch"><a href="#gpio"><span class="n">8</span><span class="t">Registers and the GPIO driver</span><span class="dots"></span><span class="p">34</span></a></li>
+<li class="toc-sec"><a href="#gpio-path"><span class="n">8.1</span><span class="t">From a register bit to a pin</span><span class="dots"></span><span class="p">34</span></a></li>
+<li class="toc-sec"><a href="#gpio-registers"><span class="n">8.2</span><span class="t">The registers</span><span class="dots"></span><span class="p">34</span></a></li>
+<li class="toc-sec"><a href="#gpio-check"><span class="n">8.3</span><span class="t">Checking a pin number</span><span class="dots"></span><span class="p">35</span></a></li>
+<li class="toc-sec"><a href="#pad-config"><span class="n">8.4</span><span class="t">Configuring the pad</span><span class="dots"></span><span class="p">35</span></a></li>
+<li class="toc-sec"><a href="#gpio-output"><span class="n">8.5</span><span class="t">Outputs</span><span class="dots"></span><span class="p">35</span></a></li>
+<li class="toc-sec"><a href="#gpio-input"><span class="n">8.6</span><span class="t">Inputs and pull resistors</span><span class="dots"></span><span class="p">36</span></a></li>
+<li class="toc-sec"><a href="#gpio-rw"><span class="n">8.7</span><span class="t">Writing and reading</span><span class="dots"></span><span class="p">36</span></a></li>
+<li class="toc-ch"><a href="#led"><span class="n">9</span><span class="t">The SK6812 RGB LED</span><span class="dots"></span><span class="p">9</span></a></li>
+<li class="toc-sec"><a href="#led-protocol"><span class="n">9.1</span><span class="t">One wire, 24 bits</span><span class="dots"></span><span class="p">37</span></a></li>
+<li class="toc-sec"><a href="#led-timing"><span class="n">9.2</span><span class="t">Timing in CPU cycles</span><span class="dots"></span><span class="p">38</span></a></li>
+<li class="toc-sec"><a href="#led-why"><span class="n">9.3</span><span class="t">Why assembly, and why RAM</span><span class="dots"></span><span class="p">38</span></a></li>
+<li class="toc-sec"><a href="#led-walk"><span class="n">9.4</span><span class="t">Walking through sk6812_send_grb</span><span class="dots"></span><span class="p">38</span></a></li>
+<li class="toc-sec"><a href="#led-latency"><span class="n">9.5</span><span class="t">Calibrating the timing</span><span class="dots"></span><span class="p">39</span></a></li>
+<li class="toc-ch"><a href="#usb"><span class="n">10</span><span class="t">The USB console driver</span><span class="dots"></span><span class="p">41</span></a></li>
+<li class="toc-sec"><a href="#usb-jtag"><span class="n">10.1</span><span class="t">USB built into the chip</span><span class="dots"></span><span class="p">41</span></a></li>
+<li class="toc-sec"><a href="#usb-registers"><span class="n">10.2</span><span class="t">Three registers</span><span class="dots"></span><span class="p">41</span></a></li>
+<li class="toc-sec"><a href="#usb-send"><span class="n">10.3</span><span class="t">Sending bytes</span><span class="dots"></span><span class="p">41</span></a></li>
+<li class="toc-sec"><a href="#usb-wait"><span class="n">10.4</span><span class="t">Waiting for room, but not for ever</span><span class="dots"></span><span class="p">42</span></a></li>
+<li class="toc-sec"><a href="#usb-flush"><span class="n">10.5</span><span class="t">Ending a transfer</span><span class="dots"></span><span class="p">42</span></a></li>
+<li class="toc-sec"><a href="#usb-receive"><span class="n">10.6</span><span class="t">Receiving bytes</span><span class="dots"></span><span class="p">43</span></a></li>
+<li class="toc-sec"><a href="#usb-path"><span class="n">10.7</span><span class="t">The whole path</span><span class="dots"></span><span class="p">43</span></a></li>
+<li class="toc-sec"><a href="#dtr-rts"><span class="n">10.8</span><span class="t">DTR and RTS</span><span class="dots"></span><span class="p">43</span></a></li>
+<li class="toc-ch"><a href="#newlib"><span class="n">11</span><span class="t">newlib and syscalls.c</span><span class="dots"></span><span class="p">44</span></a></li>
+<li class="toc-sec"><a href="#libc-needs"><span class="n">11.1</span><span class="t">What a C library needs</span><span class="dots"></span><span class="p">44</span></a></li>
+<li class="toc-sec"><a href="#printf-path"><span class="n">11.2</span><span class="t">How printf reaches the screen</span><span class="dots"></span><span class="p">44</span></a></li>
+<li class="toc-sec"><a href="#libc-read"><span class="n">11.3</span><span class="t">Reading keys: _read()</span><span class="dots"></span><span class="p">45</span></a></li>
+<li class="toc-sec"><a href="#sbrk"><span class="n">11.4</span><span class="t">Where malloc gets memory: _sbrk()</span><span class="dots"></span><span class="p">45</span></a></li>
+<li class="toc-sec"><a href="#getreent"><span class="n">11.5</span><span class="t">Only one task: __getreent()</span><span class="dots"></span><span class="p">45</span></a></li>
+<li class="toc-sec"><a href="#stubs"><span class="n">11.6</span><span class="t">Things that don't exist here</span><span class="dots"></span><span class="p">46</span></a></li>
+<li class="toc-sec"><a href="#libc-time"><span class="n">11.7</span><span class="t">Time</span><span class="dots"></span><span class="p">46</span></a></li>
+<li class="toc-ch"><a href="#lua"><span class="n">12</span><span class="t">Lua and the REPL</span><span class="dots"></span><span class="p">47</span></a></li>
+<li class="toc-sec"><a href="#lua-build"><span class="n">12.1</span><span class="t">Lua on the board</span><span class="dots"></span><span class="p">47</span></a></li>
+<li class="toc-sec"><a href="#lua-main"><span class="n">12.2</span><span class="t">Starting Lua: main.c</span><span class="dots"></span><span class="p">47</span></a></li>
+<li class="toc-sec"><a href="#lua-api"><span class="n">12.3</span><span class="t">The Lua C API in five ideas</span><span class="dots"></span><span class="p">47</span></a></li>
+<li class="toc-sec"><a href="#repl-overview"><span class="n">12.4</span><span class="t">The REPL at a glance</span><span class="dots"></span><span class="p">48</span></a></li>
+<li class="toc-sec"><a href="#repl-read-line"><span class="n">12.5</span><span class="t">Reading a line</span><span class="dots"></span><span class="p">48</span></a></li>
+<li class="toc-sec"><a href="#repl-load"><span class="n">12.6</span><span class="t">Expression or statement?</span><span class="dots"></span><span class="p">49</span></a></li>
+<li class="toc-sec"><a href="#repl-ctrl-c"><span class="n">12.7</span><span class="t">Running a chunk, and Ctrl-C</span><span class="dots"></span><span class="p">50</span></a></li>
+<li class="toc-sec"><a href="#repl-loop"><span class="n">12.8</span><span class="t">Printing results and the main loop</span><span class="dots"></span><span class="p">51</span></a></li>
+<li class="toc-ch"><a href="#lua-functions"><span class="n">13</span><span class="t">The board's Lua functions</span><span class="dots"></span><span class="p">52</span></a></li>
+<li class="toc-sec"><a href="#lua-cfunction"><span class="n">13.1</span><span class="t">A C function that Lua can call</span><span class="dots"></span><span class="p">52</span></a></li>
+<li class="toc-sec"><a href="#lua-led"><span class="n">13.2</span><span class="t">Checking arguments: led()</span><span class="dots"></span><span class="p">52</span></a></li>
+<li class="toc-sec"><a href="#lua-delay"><span class="n">13.3</span><span class="t">delay() and millis()</span><span class="dots"></span><span class="p">52</span></a></li>
+<li class="toc-sec"><a href="#lua-gpio"><span class="n">13.4</span><span class="t">The gpio table</span><span class="dots"></span><span class="p">53</span></a></li>
+<li class="toc-sec"><a href="#lua-help"><span class="n">13.5</span><span class="t">help(): everything the board adds</span><span class="dots"></span><span class="p">54</span></a></li>
+<li class="toc-sec"><a href="#lua-mem"><span class="n">13.6</span><span class="t">mem(): the heap and the stack</span><span class="dots"></span><span class="p">54</span></a></li>
+<li class="toc-sec"><a href="#lua-peek"><span class="n">13.7</span><span class="t">peek(), poke() and hex()</span><span class="dots"></span><span class="p">55</span></a></li>
+<li class="toc-sec"><a href="#lua-crash"><span class="n">13.8</span><span class="t">crash() and reset()</span><span class="dots"></span><span class="p">56</span></a></li>
+<li class="toc-sec"><a href="#lua-own"><span class="n">13.9</span><span class="t">Adding a function of your own</span><span class="dots"></span><span class="p">57</span></a></li>
+<li class="toc-ch"><a href="#wrong"><span class="n">14</span><span class="t">When things go wrong</span><span class="dots"></span><span class="p">58</span></a></li>
+<li class="toc-sec"><a href="#traps"><span class="n">14.1</span><span class="t">Traps: exceptions and interrupts</span><span class="dots"></span><span class="p">58</span></a></li>
+<li class="toc-sec"><a href="#trap-table"><span class="n">14.2</span><span class="t">The trap vector table</span><span class="dots"></span><span class="p">58</span></a></li>
+<li class="toc-sec"><a href="#trap-entry"><span class="n">14.3</span><span class="t">The trap handler</span><span class="dots"></span><span class="p">58</span></a></li>
+<li class="toc-sec"><a href="#trap-report"><span class="n">14.4</span><span class="t">The crash report</span><span class="dots"></span><span class="p">59</span></a></li>
+<li class="toc-sec"><a href="#read-report"><span class="n">14.5</span><span class="t">Reading a report</span><span class="dots"></span><span class="p">60</span></a></li>
+<li class="toc-sec"><a href="#read-registers"><span class="n">14.6</span><span class="t">Looking inside a running board</span><span class="dots"></span><span class="p">60</span></a></li>
+<li class="toc-sec"><a href="#vscode-debug"><span class="n">14.7</span><span class="t">Debugging in VS Code</span><span class="dots"></span><span class="p">61</span></a></li>
+<li class="toc-sec"><a href="#overflow"><span class="n">14.8</span><span class="t">When the stack overflows</span><span class="dots"></span><span class="p">62</span></a></li>
+<li class="toc-sec"><a href="#recover"><span class="n">14.9</span><span class="t">When nothing appears, or the board is stuck</span><span class="dots"></span><span class="p">62</span></a></li>
+<li class="toc-ch"><a href="#lessons"><span class="n">15</span><span class="t">The lessons in the git history</span><span class="dots"></span><span class="p">63</span></a></li>
+<li class="toc-sec"><a href="#lessons-how"><span class="n">15.1</span><span class="t">Exploring the history</span><span class="dots"></span><span class="p">63</span></a></li>
+<li class="toc-sec"><a href="#step1"><span class="n">15.2</span><span class="t">Step 1: assembly only</span><span class="dots"></span><span class="p">63</span></a></li>
+<li class="toc-sec"><a href="#step2"><span class="n">15.3</span><span class="t">Step 2: a C runtime</span><span class="dots"></span><span class="p">64</span></a></li>
+<li class="toc-sec"><a href="#step3"><span class="n">15.4</span><span class="t">Step 3: the CMSIS-style split</span><span class="dots"></span><span class="p">65</span></a></li>
+<li class="toc-sec"><a href="#step4"><span class="n">15.5</span><span class="t">Step 4: newlib, the USB console and code in RAM</span><span class="dots"></span><span class="p">65</span></a></li>
+<li class="toc-sec"><a href="#step5"><span class="n">15.6</span><span class="t">Step 5: Lua</span><span class="dots"></span><span class="p">65</span></a></li>
+<li class="toc-sec"><a href="#after-step5"><span class="n">15.7</span><span class="t">After step 5</span><span class="dots"></span><span class="p">65</span></a></li>
+<li class="toc-ch"><a href="#exercises"><span class="n">16</span><span class="t">Exercises</span><span class="dots"></span><span class="p">66</span></a></li>
+<li class="toc-sec"><a href="#exercise-list"><span class="n">16.1</span><span class="t">The exercises</span><span class="dots"></span><span class="p">66</span></a></li>
+<li class="toc-sec"><a href="#exercise-workflow"><span class="n">16.2</span><span class="t">Working on an exercise</span><span class="dots"></span><span class="p">66</span></a></li>
+<li class="toc-sec"><a href="#ex-summaries"><span class="n">16.3</span><span class="t">What each exercise asks</span><span class="dots"></span><span class="p">67</span></a></li>
+<li class="toc-sec"><a href="#solutions"><span class="n">16.4</span><span class="t">Worked solutions and SOLUTION builds</span><span class="dots"></span><span class="p">68</span></a></li>
+<li class="toc-ch"><a href="#ladder"><span class="n">17</span><span class="t">Ladder logic</span><span class="dots"></span><span class="p">5</span></a></li>
+<li class="toc-sec"><a href="#ladder-intro"><span class="n">17.1</span><span class="t">A PLC beside Lua</span><span class="dots"></span><span class="p">69</span></a></li>
+<li class="toc-sec"><a href="#ladder-words"><span class="n">17.2</span><span class="t">Instruction List and the instruction word</span><span class="dots"></span><span class="p">70</span></a></li>
+<li class="toc-sec"><a href="#ladder-asm"><span class="n">17.3</span><span class="t">The assembler: the shape of a rung</span><span class="dots"></span><span class="p">70</span></a></li>
+<li class="toc-sec"><a href="#ladder-scan"><span class="n">17.4</span><span class="t">The scan</span><span class="dots"></span><span class="p">71</span></a></li>
+<li class="toc-sec"><a href="#ladder-timers"><span class="n">17.5</span><span class="t">Timers and counters</span><span class="dots"></span><span class="p">73</span></a></li>
+<li class="toc-sec"><a href="#ladder-poll"><span class="n">17.6</span><span class="t">Running beside Lua</span><span class="dots"></span><span class="p">74</span></a></li>
+<li class="toc-sec"><a href="#ladder-pins"><span class="n">17.7</span><span class="t">Who owns a pin</span><span class="dots"></span><span class="p">75</span></a></li>
+<li class="toc-sec"><a href="#ladder-show"><span class="n">17.8</span><span class="t">Drawing the rungs</span><span class="dots"></span><span class="p">75</span></a></li>
+<li class="toc-sec"><a href="#ladder-image"><span class="n">17.9</span><span class="t">plc_image and the C3U Viewer</span><span class="dots"></span><span class="p">76</span></a></li>
+<li class="toc-sec"><a href="#ladder-numbers"><span class="n">17.10</span><span class="t">Numbers</span><span class="dots"></span><span class="p">77</span></a></li>
+<li class="toc-sec"><a href="#ladder-panel"><span class="n">17.11</span><span class="t">An operator panel</span><span class="dots"></span><span class="p">78</span></a></li>
+<li class="toc-sec"><a href="#ladder-sim"><span class="n">17.12</span><span class="t">The engine without a board</span><span class="dots"></span><span class="p">79</span></a></li>
+<li class="toc-app"><a href="#regref"><span class="n">Appendix A</span><span class="t">Register quick reference</span><span class="dots"></span><span class="p">80</span></a></li>
+<li class="toc-sec"><a href="#ref-peripheral"><span class="n">A.1</span><span class="t">Peripheral registers</span><span class="dots"></span><span class="p">80</span></a></li>
+<li class="toc-sec"><a href="#ref-csr"><span class="n">A.2</span><span class="t">CSRs</span><span class="dots"></span><span class="p">80</span></a></li>
+<li class="toc-app"><a href="#glossary"><span class="n">Appendix B</span><span class="t">Glossary</span><span class="dots"></span><span class="p">81</span></a></li>
+<li class="toc-app"><a href="#troubleshooting"><span class="n">Appendix C</span><span class="t">Troubleshooting</span><span class="dots"></span><span class="p">83</span></a></li></ol></nav>
 </section>
 
 <section class="chapter">
 <h1 class="front">About this manual</h1>
 
-<p class="lead">C3U-Metal is a program for the ESP32-C3 chip on the M5Stamp C3U board. It does everything itself, from the first instruction after power-on to a prompt where you can type Lua, and it is small enough to read from start to finish. This manual goes through it in the order the board runs it.</p>
+<p class="lead">Lua-Ladders is a program for the ESP32-C3 chip on the M5Stamp C3U board. It does everything itself, from the first instruction after power-on to a prompt where you can type Lua, and it is small enough to read from start to finish. This manual goes through it in the order the board runs it.</p>
 
 <h3>Who it is for</h3>
 <p>It is written for members of a school engineering club: students and their teacher. You should have written a little code before, in C or Python for example. You don't need to know anything about electronics, assembly language or linkers. Each idea is explained the first time it appears, and Appendix B is a glossary you can come back to.</p>
@@ -390,7 +390,8 @@ dl.gloss div { break-inside: avoid; }
 <h3>Conventions</h3>
 <ul>
 <li><strong>Code excerpts are copied exactly from the repository.</strong> The bar above each one names the file, the function or part it comes from, and its line numbers, so you can open the file and find it. Comments are shown in green. Long lines wrap onto the next row.</li>
-<li>File paths such as <code>boot/crt0.S</code> are relative to the <code>C3U-Metal</code> folder.</li>
+<li>File paths such as <code>boot/crt0.S</code> are relative to the <code>Lua-Ladders</code> folder.</li>
+<li>Until December 2026 the project was called C3U-Metal. Excerpts from its early git tags show that name, as the files did then.</li>
 <li>Green boxes headed <em>Run in a terminal</em> hold commands for the ESP-IDF terminal on your computer. Boxes headed <em>Type at the console</em> hold Lua to type at the board's <code>&gt;</code> prompt.</li>
 <li>Numbers starting with <code>0x</code> are hexadecimal. Section 2.2 explains them.</li>
 <li>Notes in blue explain <em>why</em> something is done. Green notes suggest something to try. Amber notes warn about a mistake that is easy to make.</li>
@@ -413,20 +414,20 @@ dl.gloss div { break-inside: avoid; }
 </section>
 
 <section class="chapter">
-<h1 id="intro" class="ch"><span class="num">Chapter 1</span><span class="title">What C3U-Metal is</span></h1>
+<h1 id="intro" class="ch"><span class="num">Chapter 1</span><span class="title">What Lua-Ladders is</span></h1>
 
-<p class="lead">C3U-Metal is a program for the ESP32-C3 chip that does everything itself. There is no bootloader, no operating system and no framework. The chip's built-in start-up code jumps straight into our code, and every line that runs after that is in the repository.</p>
+<p class="lead">Lua-Ladders is a program for the ESP32-C3 chip that does everything itself. There is no bootloader, no operating system and no framework. The chip's built-in start-up code jumps straight into our code, and every line that runs after that is in the repository.</p>
 
 <h2 id="what-it-does"><span class="num">1.1</span>What it does</h2>
 <p>Plug the board into a computer and open its console, and you get a prompt where you can type <em>Lua</em>, a small programming language. Each line runs on the board as soon as you press Enter. These examples come from the project's <code>README.md</code>:</p>
 <figure class="code short"><figcaption><span class="file">README.md</span><span class="what">examples at the Lua console</span><span class="lines">lines 28&ndash;33</span></figcaption><pre><span class="l" data-n="28">&gt; led(0, 0, 40)                               -- the RGB LED turns blue</span><span class="l" data-n="29">&gt; for i = 1, 5 do led(40, 0, 0) delay(200) led(0, 0, 0) delay(200) end</span><span class="l" data-n="30">&gt; gpio.output(4) gpio.write(4, 1)             -- GPIO4 goes high</span><span class="l" data-n="31">&gt; gpio.output(8) while true do gpio.write(8, button()) delay(10) end  -- GPIO8 follows the button; Ctrl-C stops it</span><span class="l" data-n="32">&gt; mem()                                       -- how the RAM is being used</span><span class="l" data-n="33">&gt; help()                                      -- everything the board adds to Lua</span></pre></figure>
-<p>Text after <code>--</code> is a Lua comment. The functions <code>led()</code>, <code>delay()</code>, <code>gpio.output()</code>, <code>mem()</code> and <code>help()</code> are not part of Lua. C3U-Metal adds them, and this manual shows how, all the way down to the bits written into the chip.</p>
+<p>Text after <code>--</code> is a Lua comment. The functions <code>led()</code>, <code>delay()</code>, <code>gpio.output()</code>, <code>mem()</code> and <code>help()</code> are not part of Lua. Lua-Ladders adds them, and this manual shows how, all the way down to the bits written into the chip.</p>
 
 <h2 id="bare-metal"><span class="num">1.2</span>Bare metal</h2>
-<p>Most programs run on top of other software. A program on a laptop runs on an operating system, which loads it, gives it memory, and handles the screen, the keyboard and the files for it. Programs for small chips usually have helpers too. Code that runs with nothing at all underneath it is called <strong>bare metal</strong>, and that is where C3U-Metal gets its name.</p>
+<p>Most programs run on top of other software. A program on a laptop runs on an operating system, which loads it, gives it memory, and handles the screen, the keyboard and the files for it. Programs for small chips usually have helpers too. Code that runs with nothing at all underneath it is called <strong>bare metal</strong>. Lua-Ladders is bare metal: its name is for what you program it with, Lua and ladder logic.</p>
 <p>Here is how it compares with the two usual ways of programming an ESP32-C3:</p>
 <table class="keep">
-<thead><tr><th></th><th>Arduino</th><th>ESP-IDF</th><th>C3U-Metal</th></tr></thead>
+<thead><tr><th></th><th>Arduino</th><th>ESP-IDF</th><th>Lua-Ladders</th></tr></thead>
 <tbody>
 <tr><td><strong>What you write</strong></td><td><code>setup()</code> and <code>loop()</code>, using Arduino libraries</td><td>a program that uses ESP-IDF's libraries</td><td>everything, from the first instruction</td></tr>
 <tr><td><strong>How your code is started</strong></td><td>built on ESP-IDF, so it starts the same way</td><td>the chip's ROM loads a <em>bootloader</em> from flash; the bootloader loads the program and starts FreeRTOS</td><td>the ROM jumps straight to <code>_start</code> in <code>boot/crt0.S</code></td></tr>
@@ -436,17 +437,17 @@ dl.gloss div { break-inside: avoid; }
 </tbody>
 </table>
 <p><strong>FreeRTOS</strong> is a small real-time operating system. It lets a program run several <em>tasks</em> that take turns on the CPU, and gives them timers and ways to pass messages to each other. A <strong>bootloader</strong> is a small program whose only job is to get the real program into memory and start it.</p>
-<p>So why do without all of that? Because it hides the interesting parts. With C3U-Metal you can see how the chip starts, where each part of the program lives in memory, what a driver writes to the hardware, how <code>printf</code> gets its text to your screen, and what happens in a crash. The price is that C3U-Metal does far less than ESP-IDF: it runs no tasks, handles no interrupts and has no networking.</p>
+<p>So why do without all of that? Because it hides the interesting parts. With Lua-Ladders you can see how the chip starts, where each part of the program lives in memory, what a driver writes to the hardware, how <code>printf</code> gets its text to your screen, and what happens in a crash. The price is that Lua-Ladders does far less than ESP-IDF: it runs no tasks, handles no interrupts and has no networking.</p>
 
 <div class="note"><span class="t">Only the tools come from ESP-IDF</span>
-<p>C3U-Metal uses the compiler, CMake, Python and the debugging tools that are installed with ESP-IDF. None of ESP-IDF's own code ends up on the board.</p></div>
+<p>Lua-Ladders uses the compiler, CMake, Python and the debugging tools that are installed with ESP-IDF. None of ESP-IDF's own code ends up on the board.</p></div>
 
 <h2 id="layers"><span class="num">1.3</span>The layers of the project</h2>
 <p>The source is sorted into folders, one for each layer. Lower layers know nothing about the layers above them.</p>
 <figure class="diagram">
-<svg style="width: 86%" viewBox="0 0 680 348" role="img" aria-label="Software layers of an ESP-IDF program compared with C3U-Metal">
+<svg style="width: 86%" viewBox="0 0 680 348" role="img" aria-label="Software layers of an ESP-IDF program compared with Lua-Ladders">
   <text x="170" y="20" text-anchor="middle" class="b">An ESP-IDF or Arduino program</text>
-  <text x="510" y="20" text-anchor="middle" class="b">C3U-Metal</text>
+  <text x="510" y="20" text-anchor="middle" class="b">Lua-Ladders</text>
   <rect class="box" x="20" y="34" width="300" height="34" rx="4"/><text x="170" y="56" text-anchor="middle">Your program</text>
   <rect class="box" x="20" y="76" width="300" height="34" rx="4"/><text x="170" y="98" text-anchor="middle">Arduino core (Arduino programs only)</text>
   <rect class="box" x="20" y="118" width="300" height="76" rx="4"/><text x="170" y="150" text-anchor="middle">ESP-IDF components</text><text x="170" y="168" text-anchor="middle" class="s">drivers, networking, file systems and more</text>
@@ -465,7 +466,7 @@ dl.gloss div { break-inside: avoid; }
   <text x="170" y="340" text-anchor="middle" class="lab">the ROM starts the bootloader, which starts the rest</text>
   <text x="510" y="340" text-anchor="middle" class="lab">the ROM jumps straight into boot/crt0.S</text>
 </svg>
-<figcaption>Left: what sits between the chip and your code in a usual program. Right: C3U-Metal's folders. Everything in blue is in the repository.</figcaption>
+<figcaption>Left: what sits between the chip and your code in a usual program. Right: Lua-Ladders' folders. Everything in blue is in the repository.</figcaption>
 </figure>
 <p>Three more folders don't end up on the board: <code>tools/</code> holds Python scripts that flash, monitor and test the board; <code>docs/</code> holds diagrams, this manual and the exercises; <code>solutions/</code> holds worked solutions to the exercises.</p>
 
@@ -491,7 +492,7 @@ python -c "import serial, esptool; print('ok')"</pre></figure></li>
 <li><strong>Windows, and only for debugging:</strong> if OpenOCD can't find the board, use Zadig (<span class="mono">zadig.akeo.ie</span>) to install the WinUSB driver on the <em>USB JTAG/serial debug unit</em> interface. The serial port itself needs no driver.</li>
 </ol>
 <div class="note warn"><span class="t">Always use the ESP-IDF terminal</span>
-<p>Run every command in this manual in that terminal, in the <code>C3U-Metal</code> folder. In an ordinary terminal the compiler and Python packages won't be found. If you use VS Code, start it from the ESP-IDF terminal with <code>code .</code> for the same reason.</p></div>
+<p>Run every command in this manual in that terminal, in the <code>Lua-Ladders</code> folder. In an ordinary terminal the compiler and Python packages won't be found. If you use VS Code, start it from the ESP-IDF terminal with <code>code .</code> for the same reason.</p></div>
 
 <h2 id="first-build"><span class="num">1.6</span>Your first build</h2>
 <figure class="cmd"><figcaption>Run in a terminal</figcaption><pre>cmake --preset default            # once: sets up the build folder
@@ -507,7 +508,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <p class="lead">Before looking at the code, it helps to know what the code talks to: a small board, one chip with a RISC-V CPU inside, a few kinds of memory, and a large number of hardware registers.</p>
 
 <h2 id="stamp"><span class="num">2.1</span>The M5Stamp C3U</h2>
-<p>The M5Stamp C3U is a small board built around Espressif's ESP32-C3 chip. C3U-Metal uses only a few of its parts. The picture on the cover labels pins G2, G9 and so on; in the code they are GPIO2, GPIO9. <strong>GPIO</strong> means <em>general-purpose input/output</em>: a pin the program can switch high or low, or read.</p>
+<p>The M5Stamp C3U is a small board built around Espressif's ESP32-C3 chip. Lua-Ladders uses only a few of its parts. The picture on the cover labels pins G2, G9 and so on; in the code they are GPIO2, GPIO9. <strong>GPIO</strong> means <em>general-purpose input/output</em>: a pin the program can switch high or low, or read.</p>
 <table>
 <thead><tr><th>Part</th><th>Pin</th><th>Used for</th></tr></thead>
 <tbody>
@@ -518,7 +519,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 </tbody>
 </table>
 <p>The pins are defined once, in <code>board/board.h</code>, so no other file has to repeat the numbers:</p>
-<figure class="code short"><figcaption><span class="file">board/board.h</span><span class="what">the pins C3U-Metal uses</span><span class="lines">lines 19&ndash;22</span></figcaption><pre><span class="l" data-n="19"><span class="c">/* Pins */</span></span><span class="l" data-n="20">#define LED_PIN             2       <span class="c">/* data line of the SK6812 RGB LED */</span></span><span class="l" data-n="21">#define BTN_PIN             9       <span class="c">/* the button pulls the pin to ground: reads 0 while pressed.</span></span><span class="l" data-n="22"><span class="c">                                       Held while plugging in, it starts the chip's download mode. */</span></span></pre></figure>
+<figure class="code short"><figcaption><span class="file">board/board.h</span><span class="what">the pins Lua-Ladders uses</span><span class="lines">lines 19&ndash;22</span></figcaption><pre><span class="l" data-n="19"><span class="c">/* Pins */</span></span><span class="l" data-n="20">#define LED_PIN             2       <span class="c">/* data line of the SK6812 RGB LED */</span></span><span class="l" data-n="21">#define BTN_PIN             9       <span class="c">/* the button pulls the pin to ground: reads 0 while pressed.</span></span><span class="l" data-n="22"><span class="c">                                       Held while plugging in, it starts the chip's download mode. */</span></span></pre></figure>
 <p>Pulling a pin <em>to ground</em> means connecting it to 0 volts, so the pin reads as 0. Chapter 8 explains why the button reads 1 when it is not pressed.</p>
 
 <h2 id="hex"><span class="num">2.2</span>Numbers, bits and hexadecimal</h2>
@@ -569,15 +570,15 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <p>The chip uses three kinds of memory:</p>
 <ul>
 <li><strong>ROM</strong> (read-only memory) holds a program Espressif built into the chip, at address <code>0x40000000</code>. It can't be changed. It runs first after every reset (chapter 4).</li>
-<li><strong>Flash</strong> is where our program is stored. It keeps its contents without power and can be rewritten by esptool. In C3U-Metal's start-up mode the first 4 MB of flash appear twice: at <code>0x42000000</code> for running code and at <code>0x3C000000</code> for reading data.</li>
-<li><strong>RAM</strong> is fast memory that can be written at any time but forgets everything when the power goes. The ESP32-C3 has 400 KB of it. The ROM keeps the top part for itself, from <code>0x3FCD0000</code> up, so C3U-Metal uses the 320 KB below that, from <code>0x3FC80000</code>. The same RAM also appears at <code>0x40380000</code>, and code in RAM has to be run from that address.</li>
+<li><strong>Flash</strong> is where our program is stored. It keeps its contents without power and can be rewritten by esptool. In Lua-Ladders' start-up mode the first 4 MB of flash appear twice: at <code>0x42000000</code> for running code and at <code>0x3C000000</code> for reading data.</li>
+<li><strong>RAM</strong> is fast memory that can be written at any time but forgets everything when the power goes. The ESP32-C3 has 400 KB of it. The ROM keeps the top part for itself, from <code>0x3FCD0000</code> up, so Lua-Ladders uses the 320 KB below that, from <code>0x3FC80000</code>. The same RAM also appears at <code>0x40380000</code>, and code in RAM has to be run from that address.</li>
 </ul>
 <p>The CPU sees all of these, and the hardware registers too, as one long row of numbered bytes from <code>0x00000000</code> to <code>0xFFFFFFFF</code>. This is the <strong>address space</strong>, and each part of the chip is given a range in it:</p>
 <figure class="diagram">
-<svg style="width: 90%" viewBox="0 0 680 382" role="img" aria-label="Address space regions used by C3U-Metal">
+<svg style="width: 90%" viewBox="0 0 680 382" role="img" aria-label="Address space regions used by Lua-Ladders">
   <text x="20" y="15" class="s b">Address</text>
   <text x="130" y="15" class="s b">What is there</text>
-  <text x="400" y="15" class="s b">What C3U-Metal uses it for</text>
+  <text x="400" y="15" class="s b">What Lua-Ladders uses it for</text>
 
   <text x="20" y="49" class="m">0x3C000000</text>
   <rect class="hw" x="130" y="24" width="255" height="40" rx="4"/>
@@ -588,7 +589,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 
   <text x="20" y="97" class="m">0x3FC80000</text>
   <rect class="ours" x="130" y="72" width="255" height="40" rx="4"/>
-  <text x="142" y="89" class="b">RAM for C3U-Metal (320 KB)</text>
+  <text x="142" y="89" class="b">RAM for Lua-Ladders (320 KB)</text>
   <text x="142" y="105" class="s">up to 0x3FCD0000; the data address</text>
   <text x="400" y="89" class="s">global variables, the heap and the stack;</text>
   <text x="400" y="105" class="s">code for RAM is copied in through here</text>
@@ -597,7 +598,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
   <rect class="rom" x="130" y="120" width="255" height="40" rx="4"/>
   <text x="142" y="137" class="b">RAM the ROM keeps for itself</text>
   <text x="142" y="153" class="s">the top part of the RAM</text>
-  <text x="400" y="137" class="s">not used by C3U-Metal</text>
+  <text x="400" y="137" class="s">not used by Lua-Ladders</text>
 
   <text x="20" y="193" class="m">0x40000000</text>
   <rect class="rom" x="130" y="168" width="255" height="40" rx="4"/>
@@ -627,12 +628,12 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
   <text x="400" y="346" class="s">IO_MUX 0x60009000, TIMG0 0x6001F000,</text>
   <text x="400" y="362" class="s">USB 0x60043000, SYSTEM 0x600C0000</text>
 </svg>
-<figcaption>The parts of the address space C3U-Metal uses. Addresses increase down the page. Sizes are not to scale.</figcaption>
+<figcaption>The parts of the address space Lua-Ladders uses. Addresses increase down the page. Sizes are not to scale.</figcaption>
 </figure>
 
 <h2 id="mmio"><span class="num">2.6</span>Hardware registers and memory-mapped I/O</h2>
 <p>A <strong>peripheral</strong> is a part of the chip that isn't the CPU: the GPIO pins, the USB port, timers, watchdogs. Each is controlled through its own <strong>hardware registers</strong>. Writing a value to a register changes what the hardware does, and reading one tells you what the hardware is doing.</p>
-<p>On the ESP32-C3, hardware registers have addresses, just like memory. To switch a pin on, the program writes a number to an address. This is called <strong>memory-mapped I/O</strong> (I/O means input and output). C3U-Metal's C code reaches every register through one macro:</p>
+<p>On the ESP32-C3, hardware registers have addresses, just like memory. To switch a pin on, the program writes a number to an address. This is called <strong>memory-mapped I/O</strong> (I/O means input and output). Lua-Ladders' C code reaches every register through one macro:</p>
 <figure class="code short"><figcaption><span class="file">chip/esp32c3-regs.h</span><span class="what">REG()</span><span class="lines">lines 20&ndash;23</span></figcaption><pre><span class="l" data-n="20">#ifndef __ASSEMBLER__</span><span class="l" data-n="21">#include &lt;stdint.h&gt;</span><span class="l" data-n="22">#define REG(addr)   (*(volatile uint32_t *)(addr))  <span class="c">/* read or write a 32-bit hardware register */</span></span><span class="l" data-n="23">#endif</span></pre></figure>
 <ul>
 <li><code>(addr)</code> is a plain number, such as <code>0x6000403C</code>.</li>
@@ -646,12 +647,12 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 
 <h2 id="csr"><span class="num">2.7</span>Control and status registers</h2>
 <p>Some registers belong to the CPU itself and have no memory address. RISC-V calls them <strong>control and status registers</strong>, or <strong>CSRs</strong>. Each has a number instead, and two special instructions use them: <code>csrr</code> reads a CSR into an ordinary register, and <code>csrw</code> writes one. C has no way to produce those instructions, which is why a few small functions are written in assembly.</p>
-<p>C3U-Metal uses the standard trap CSRs, <code>mtvec</code>, <code>mcause</code>, <code>mepc</code>, <code>mtval</code> and <code>mscratch</code>, which chapter 14 explains. It also uses three CSRs that Espressif added to count CPU cycles, numbered <code>0x7E0</code> to <code>0x7E2</code> (<a href="#cycle-counter">section 7.4</a>).</p>
+<p>Lua-Ladders uses the standard trap CSRs, <code>mtvec</code>, <code>mcause</code>, <code>mepc</code>, <code>mtval</code> and <code>mscratch</code>, which chapter 14 explains. It also uses three CSRs that Espressif added to count CPU cycles, numbered <code>0x7E0</code> to <code>0x7E2</code> (<a href="#cycle-counter">section 7.4</a>).</p>
 
 <h2 id="clock"><span class="num">2.8</span>The clock and the CPU's speed</h2>
 <p>A CPU does its work in steps timed by a <strong>clock</strong> signal. The board has a 40&nbsp;MHz crystal, which makes 40 million clock cycles a second. After a reset the chip divides that by 2 and runs the CPU at 20&nbsp;MHz. <code>SystemInit()</code> switches it to the full 40&nbsp;MHz (chapter 7), and <code>board.h</code> records that speed for the rest of the code:</p>
 <figure class="code short"><figcaption><span class="file">board/board.h</span><span class="what">CPU speed</span><span class="lines">lines 9&ndash;17</span></figcaption><pre><span class="l" data-n="9"><span class="c">/*</span></span><span class="l" data-n="10"><span class="c"> * CPU speed. SystemInit() (chip/system_esp32c3.c) runs the CPU straight from</span></span><span class="l" data-n="11"><span class="c"> * the board's 40 MHz crystal, so the cycle counter counts CPU_MHZ million</span></span><span class="l" data-n="12"><span class="c"> * cycles a second. Delays, uptime and the LED's pulses are all timed with it.</span></span><span class="l" data-n="13"><span class="c"> * Files that only work at 40 MHz stop the build with #error if this changes.</span></span><span class="l" data-n="14"><span class="c"> */</span></span><span class="l" data-n="15">#define CPU_MHZ             40</span><span class="l" data-n="16">#define CPU_CYCLES_PER_MS   (CPU_MHZ * 1000)</span><span class="l" data-n="17">#define CPU_CYCLES_PER_US   CPU_MHZ</span></pre></figure>
-<p>At 40&nbsp;MHz one cycle lasts 25 nanoseconds (a nanosecond is a billionth of a second). The cycle counter counts these cycles, so C3U-Metal uses it as its clock: 40&nbsp;000 cycles make a millisecond and 40 make a microsecond. That is exactly what <code>CPU_CYCLES_PER_MS</code> and <code>CPU_CYCLES_PER_US</code> say.</p>
+<p>At 40&nbsp;MHz one cycle lasts 25 nanoseconds (a nanosecond is a billionth of a second). The cycle counter counts these cycles, so Lua-Ladders uses it as its clock: 40&nbsp;000 cycles make a millisecond and 40 make a microsecond. That is exactly what <code>CPU_CYCLES_PER_MS</code> and <code>CPU_CYCLES_PER_US</code> say.</p>
 </section>
 
 <section class="chapter">
@@ -663,9 +664,9 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <ol>
 <li><strong>Compile</strong>: each <code>.c</code> file becomes an <em>object file</em>, machine code sorted into named sections (chapter 5).</li>
 <li><strong>Assemble</strong>: each <code>.S</code> file goes through the C preprocessor, so <code>#include</code> and <code>#define</code> work, and then becomes an object file too.</li>
-<li><strong>Link</strong>: the <em>linker</em> joins the object files and libraries into one program and gives every function and variable an address, following the <em>linker script</em> <code>boot/c3u-metal.ld</code>.</li>
+<li><strong>Link</strong>: the <em>linker</em> joins the object files and libraries into one program and gives every function and variable an address, following the <em>linker script</em> <code>boot/lua-ladders.ld</code>.</li>
 </ol>
-<p>The results go in the <code>build</code> folder. <code>c3u-metal.elf</code> is the program with its addresses, names and debugging information, for the debugger. <code>c3u-metal.bin</code> holds only the bytes that go into flash. <code>c3u-metal.map</code> reports where every section, function and variable went. <strong>CMake</strong> reads <code>CMakeLists.txt</code> and writes instructions for <strong>Ninja</strong>, which runs the compiler and only rebuilds what has changed.</p>
+<p>The results go in the <code>build</code> folder. <code>lua-ladders.elf</code> is the program with its addresses, names and debugging information, for the debugger. <code>lua-ladders.bin</code> holds only the bytes that go into flash. <code>lua-ladders.map</code> reports where every section, function and variable went. <strong>CMake</strong> reads <code>CMakeLists.txt</code> and writes instructions for <strong>Ninja</strong>, which runs the compiler and only rebuilds what has changed.</p>
 
 <h2 id="toolchain-file"><span class="num">3.2</span>The toolchain file and the preset</h2>
 <p>CMake normally builds for the computer it runs on. A <em>toolchain file</em> tells it to build for somewhere else:</p>
@@ -682,15 +683,15 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <figure class="code short"><figcaption><span class="file">CMakeLists.txt</span><span class="what">Lua as a static library</span><span class="lines">lines 42&ndash;47</span></figcaption><pre><span class="l" data-n="42">add_library(lua STATIC ${LUA_FILES})</span><span class="l" data-n="43">target_compile_options(lua PRIVATE ${ARCH_FLAGS} -O2 -g -Wall -Wextra)</span><span class="l" data-n="44">target_include_directories(lua PUBLIC ${LUA_DIR})</span><span class="l" data-n="45"><span class="c"># 32-bit integers and floats. PUBLIC, because our C code must use the same</span></span><span class="l" data-n="46"><span class="c"># setting, or it and Lua would disagree about what a Lua number is.</span></span><span class="l" data-n="47">target_compile_definitions(lua PUBLIC LUA_32BITS)</span></pre></figure>
 <p>Lua is built once as a <em>static library</em>, a bundle of object files the linker takes pieces from. The list above these lines names the files: the core of Lua, and the standard libraries that make sense without files or an operating system, so no <code>io</code>, <code>os</code>, <code>package</code> or <code>debug</code>. <code>LUA_32BITS</code> is explained in <a href="#lua-build">section 12.1</a>.</p>
 <figure class="code long"><figcaption><span class="file">CMakeLists.txt</span><span class="what">the program's source files</span><span class="lines">lines 52&ndash;74</span></figcaption><pre><span class="l" data-n="52">set(SOURCES</span><span class="l" data-n="53">    boot/crt0.S                 <span class="c"># the C runtime: the chip starts running here</span></span><span class="l" data-n="54">    boot/stack_check.c</span><span class="l" data-n="55">    chip/system_esp32c3.c       <span class="c"># chip setup</span></span><span class="l" data-n="56">    chip/cpu.S</span><span class="l" data-n="57">    chip/trap.S</span><span class="l" data-n="58">    drivers/gpio.c</span><span class="l" data-n="59">    drivers/sk6812.c</span><span class="l" data-n="60">    drivers/sk6812.S</span><span class="l" data-n="61">    drivers/usb_serial.c</span><span class="l" data-n="62">    drivers/uptime.c</span><span class="l" data-n="63">    libc/syscalls.c             <span class="c"># what newlib needs from an "operating system"</span></span><span class="l" data-n="64">    app/main.c</span><span class="l" data-n="65">    app/repl.c</span><span class="l" data-n="66">    app/lua_hw.c</span><span class="l" data-n="67">    app/lua_sys.c</span><span class="l" data-n="68">    app/lua_plc.c               <span class="c"># the plc table: ladder logic from Lua</span></span><span class="l" data-n="69">    app/plc.c                   <span class="c"># ladder logic: the scan</span></span><span class="l" data-n="70">    app/plc_asm.c               <span class="c"># ladder logic: IL text to instructions</span></span><span class="l" data-n="71">    app/plc_show.c              <span class="c"># ladder logic: the program drawn as ASCII rungs</span></span><span class="l" data-n="72">    app/status.c                <span class="c"># numbers about the board, at a fixed address for the viewer</span></span><span class="l" data-n="73">    app/trap_report.c)</span><span class="l" data-n="74">set(INCLUDE_DIRS boot chip board drivers libc app)</span></pre></figure>
-<p>That list is the whole of C3U-Metal's own code. The lines after it let the build take some files from a worked solution instead (<a href="#solutions">section 16.4</a>); in a normal build they change nothing.</p>
-<figure class="code long"><figcaption><span class="file">CMakeLists.txt</span><span class="what">compiling and linking</span><span class="lines">lines 120&ndash;137</span></figcaption><pre><span class="l" data-n="120">add_executable(c3u-metal ${SOURCE_PATHS})</span><span class="l" data-n="121">set_target_properties(c3u-metal PROPERTIES SUFFIX .elf)</span><span class="l" data-n="122"></span><span class="l" data-n="123">target_include_directories(c3u-metal PRIVATE ${INCLUDE_PATHS})</span><span class="l" data-n="124">target_compile_options(c3u-metal PRIVATE</span><span class="l" data-n="125">    ${ARCH_FLAGS} -g -Og -Wall -Wextra</span><span class="l" data-n="126">    -fno-asynchronous-unwind-tables -fno-unwind-tables)    <span class="c"># no C++ exceptions, so no unwind tables</span></span><span class="l" data-n="127"></span><span class="l" data-n="128">pick_path(boot/c3u-metal.ld LINKER_SCRIPT)</span><span class="l" data-n="129">target_link_options(c3u-metal PRIVATE</span><span class="l" data-n="130">    ${ARCH_FLAGS}</span><span class="l" data-n="131">    -nostdlib -nostartfiles                 <span class="c"># our own crt0.S; the libraries are listed below</span></span><span class="l" data-n="132">    -T${LINKER_SCRIPT}</span><span class="l" data-n="133">    -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/c3u-metal.map)</span><span class="l" data-n="134">set_target_properties(c3u-metal PROPERTIES LINK_DEPENDS ${LINKER_SCRIPT})    <span class="c"># relink when it changes</span></span><span class="l" data-n="135">target_link_libraries(c3u-metal PRIVATE</span><span class="l" data-n="136">    lua</span><span class="l" data-n="137">    -Wl,--start-group c m gcc -Wl,--end-group)   <span class="c"># newlib, its maths library, and compiler helpers</span></span></pre></figure>
+<p>That list is the whole of Lua-Ladders' own code. The lines after it let the build take some files from a worked solution instead (<a href="#solutions">section 16.4</a>); in a normal build they change nothing.</p>
+<figure class="code long"><figcaption><span class="file">CMakeLists.txt</span><span class="what">compiling and linking</span><span class="lines">lines 120&ndash;137</span></figcaption><pre><span class="l" data-n="120">add_executable(lua-ladders ${SOURCE_PATHS})</span><span class="l" data-n="121">set_target_properties(lua-ladders PROPERTIES SUFFIX .elf)</span><span class="l" data-n="122"></span><span class="l" data-n="123">target_include_directories(lua-ladders PRIVATE ${INCLUDE_PATHS})</span><span class="l" data-n="124">target_compile_options(lua-ladders PRIVATE</span><span class="l" data-n="125">    ${ARCH_FLAGS} -g -Og -Wall -Wextra</span><span class="l" data-n="126">    -fno-asynchronous-unwind-tables -fno-unwind-tables)    <span class="c"># no C++ exceptions, so no unwind tables</span></span><span class="l" data-n="127"></span><span class="l" data-n="128">pick_path(boot/lua-ladders.ld LINKER_SCRIPT)</span><span class="l" data-n="129">target_link_options(lua-ladders PRIVATE</span><span class="l" data-n="130">    ${ARCH_FLAGS}</span><span class="l" data-n="131">    -nostdlib -nostartfiles                 <span class="c"># our own crt0.S; the libraries are listed below</span></span><span class="l" data-n="132">    -T${LINKER_SCRIPT}</span><span class="l" data-n="133">    -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/lua-ladders.map)</span><span class="l" data-n="134">set_target_properties(lua-ladders PROPERTIES LINK_DEPENDS ${LINKER_SCRIPT})    <span class="c"># relink when it changes</span></span><span class="l" data-n="135">target_link_libraries(lua-ladders PRIVATE</span><span class="l" data-n="136">    lua</span><span class="l" data-n="137">    -Wl,--start-group c m gcc -Wl,--end-group)   <span class="c"># newlib, its maths library, and compiler helpers</span></span></pre></figure>
 <ul>
 <li><code>-g</code> keeps debugging information, <code>-Og</code> optimises without confusing the debugger, and <code>-Wall -Wextra</code> turn on most warnings.</li>
-<li><code>-nostdlib -nostartfiles</code> stop the compiler adding its own start-up code and default libraries. C3U-Metal has its own start-up code, <code>crt0.S</code>, and names the libraries it wants.</li>
+<li><code>-nostdlib -nostartfiles</code> stop the compiler adding its own start-up code and default libraries. Lua-Ladders has its own start-up code, <code>crt0.S</code>, and names the libraries it wants.</li>
 <li><code>-T</code> gives the linker script, and <code>-Map</code> asks for the map file.</li>
 <li>The libraries are Lua, then <code>c</code> (newlib, the C library), <code>m</code> (its maths functions) and <code>gcc</code> (compiler helpers). The group lets them use each other's functions in any order.</li>
 </ul>
-<figure class="code short"><figcaption><span class="file">CMakeLists.txt</span><span class="what">making the flash image</span><span class="lines">lines 139&ndash;148</span></figcaption><pre><span class="l" data-n="139"><span class="c"># The raw flash image. It starts with the direct-boot magic number from the linker script.</span></span><span class="l" data-n="140">get_filename_component(TOOLCHAIN_BIN ${CMAKE_C_COMPILER} DIRECTORY)</span><span class="l" data-n="141">find_program(RISCV_OBJCOPY riscv32-esp-elf-objcopy HINTS ${TOOLCHAIN_BIN} REQUIRED)</span><span class="l" data-n="142">find_program(RISCV_SIZE riscv32-esp-elf-size HINTS ${TOOLCHAIN_BIN} REQUIRED)</span><span class="l" data-n="143">set(IMAGE ${CMAKE_CURRENT_BINARY_DIR}/c3u-metal.bin)</span><span class="l" data-n="144">add_custom_command(TARGET c3u-metal POST_BUILD</span><span class="l" data-n="145">    COMMAND ${RISCV_OBJCOPY} -O binary $&lt;TARGET_FILE:c3u-metal&gt; ${IMAGE}</span><span class="l" data-n="146">    COMMAND ${RISCV_SIZE} $&lt;TARGET_FILE:c3u-metal&gt;</span><span class="l" data-n="147">    BYPRODUCTS ${IMAGE}</span><span class="l" data-n="148">    VERBATIM)</span></pre></figure>
+<figure class="code short"><figcaption><span class="file">CMakeLists.txt</span><span class="what">making the flash image</span><span class="lines">lines 139&ndash;148</span></figcaption><pre><span class="l" data-n="139"><span class="c"># The raw flash image. It starts with the direct-boot magic number from the linker script.</span></span><span class="l" data-n="140">get_filename_component(TOOLCHAIN_BIN ${CMAKE_C_COMPILER} DIRECTORY)</span><span class="l" data-n="141">find_program(RISCV_OBJCOPY riscv32-esp-elf-objcopy HINTS ${TOOLCHAIN_BIN} REQUIRED)</span><span class="l" data-n="142">find_program(RISCV_SIZE riscv32-esp-elf-size HINTS ${TOOLCHAIN_BIN} REQUIRED)</span><span class="l" data-n="143">set(IMAGE ${CMAKE_CURRENT_BINARY_DIR}/lua-ladders.bin)</span><span class="l" data-n="144">add_custom_command(TARGET lua-ladders POST_BUILD</span><span class="l" data-n="145">    COMMAND ${RISCV_OBJCOPY} -O binary $&lt;TARGET_FILE:lua-ladders&gt; ${IMAGE}</span><span class="l" data-n="146">    COMMAND ${RISCV_SIZE} $&lt;TARGET_FILE:lua-ladders&gt;</span><span class="l" data-n="147">    BYPRODUCTS ${IMAGE}</span><span class="l" data-n="148">    VERBATIM)</span></pre></figure>
 <p><code>objcopy -O binary</code> keeps only the bytes that belong in flash, and <code>size</code> prints how big each part of the program is. The end of the file adds <em>targets</em> that run the Python tools. You name a target with <code>-t</code>: <code>flash</code> builds first, and <code>selftest</code> flashes first.</p>
 
 <h2 id="commands"><span class="num">3.4</span>Everyday commands</h2>
@@ -698,7 +699,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td class="mono">cmake --preset default</td><td>Once, and after changing <code>CMakeLists.txt</code>: set up the build folder.</td></tr>
-<tr><td class="mono">cmake --build build</td><td>Compile and link: <code>c3u-metal.elf</code>, <code>.bin</code> and <code>.map</code>.</td></tr>
+<tr><td class="mono">cmake --build build</td><td>Compile and link: <code>lua-ladders.elf</code>, <code>.bin</code> and <code>.map</code>.</td></tr>
 <tr><td class="mono">cmake --build build -t flash</td><td>Build, then write the program to the board.</td></tr>
 <tr><td class="mono">python tools/monitor.py</td><td>The Lua console; <kbd>Ctrl</kbd>+<kbd>]</kbd> quits. Also <code>-t monitor</code>.</td></tr>
 <tr><td class="mono">python tools/selftest.py</td><td>Type 44 checks into the console and report PASS or FAIL.</td></tr>
@@ -721,7 +722,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <h3>selftest.py</h3>
 <p>The self-test types Lua into the console and checks each answer, printing PASS or FAIL. Its exit status is 1 if anything failed. Leave GPIO4 unconnected (the test drives it), don't press the button, and close any monitor first. The 44 checks are:</p>
 <ol class="cols2 small">
-<li>C3U-Metal's Lua functions are there</li>
+<li>Lua-Ladders' Lua functions are there</li>
 <li><code>print(1 + 2)</code> prints 3</li>
 <li>32-bit integers and floats</li>
 <li>a statement over several lines</li>
@@ -773,7 +774,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 
 <section class="chapter">
 <h1 id="boot" class="ch"><span class="num">Chapter 4</span><span class="title">How it boots</span></h1>
-<p class="lead">Booting is everything that happens between power-on and the program doing its real work. For C3U-Metal it is short: the chip's ROM makes two checks and then jumps straight into our code.</p>
+<p class="lead">Booting is everything that happens between power-on and the program doing its real work. For Lua-Ladders it is short: the chip's ROM makes two checks and then jumps straight into our code.</p>
 
 <h2 id="rom"><span class="num">4.1</span>After a reset, the ROM runs</h2>
 <p>When the board gets power, or is reset, the CPU starts running the <strong>ROM</strong>: code that Espressif built into the chip at address <code>0x40000000</code>. Nobody can change it, so it always works, whatever is in flash. At this moment it is the only code the chip knows about. It checks two things.</p>
@@ -789,7 +790,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <li>It jumps to <code>0x42000008</code>, which is flash offset 8, just past the two magic numbers.</li>
 </ol>
 <p>Our linker script puts the magic number and our first instruction exactly there:</p>
-<figure class="code short"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">the header and the entry point</span><span class="lines">lines 34&ndash;45</span></figcaption><pre><span class="l" data-n="34">    <span class="c">/* Flash offset 0: the ROM only runs our code if it finds this value twice. */</span></span><span class="l" data-n="35">    .header : AT(0)</span><span class="l" data-n="36">    {</span><span class="l" data-n="37">        LONG(0xAEDB041D)</span><span class="l" data-n="38">        LONG(0xAEDB041D)</span><span class="l" data-n="39">    } &gt; irom</span><span class="l" data-n="40"></span><span class="l" data-n="41">    <span class="c">/* The ROM jumps to 0x42000008, so _start (section .text.entry) must be exactly here. */</span></span><span class="l" data-n="42">    .text.entry ORIGIN(irom) + 8 :</span><span class="l" data-n="43">    {</span><span class="l" data-n="44">        KEEP(*(.text.entry))</span><span class="l" data-n="45">    } &gt; irom</span></pre></figure>
+<figure class="code short"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">the header and the entry point</span><span class="lines">lines 34&ndash;45</span></figcaption><pre><span class="l" data-n="34">    <span class="c">/* Flash offset 0: the ROM only runs our code if it finds this value twice. */</span></span><span class="l" data-n="35">    .header : AT(0)</span><span class="l" data-n="36">    {</span><span class="l" data-n="37">        LONG(0xAEDB041D)</span><span class="l" data-n="38">        LONG(0xAEDB041D)</span><span class="l" data-n="39">    } &gt; irom</span><span class="l" data-n="40"></span><span class="l" data-n="41">    <span class="c">/* The ROM jumps to 0x42000008, so _start (section .text.entry) must be exactly here. */</span></span><span class="l" data-n="42">    .text.entry ORIGIN(irom) + 8 :</span><span class="l" data-n="43">    {</span><span class="l" data-n="44">        KEEP(*(.text.entry))</span><span class="l" data-n="45">    } &gt; irom</span></pre></figure>
 <ul>
 <li><code>.header : AT(0)</code> makes a section called <code>.header</code>, stored at offset 0 of the image.</li>
 <li><code>LONG(0xAEDB041D)</code> puts four bytes holding that value into it, and the second line does it again.</li>
@@ -797,13 +798,13 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <li><code>.text.entry ORIGIN(irom) + 8</code> places the next section at exactly <code>0x42000008</code>.</li>
 <li><code>KEEP(*(.text.entry))</code> collects the <code>.text.entry</code> section from every object file. <code>crt0.S</code> is the only file with one, and it holds <code>_start</code>. <code>KEEP</code> stops the linker throwing the section away, even though nothing in the program calls it.</li>
 </ul>
-<p>Because <code>tools/flash.py</code> writes <code>c3u-metal.bin</code> at flash offset 0, the magic number ends up exactly where the ROM looks.</p>
+<p>Because <code>tools/flash.py</code> writes <code>lua-ladders.bin</code> at flash offset 0, the magic number ends up exactly where the ROM looks.</p>
 <div class="note try"><span class="t">Try this</span>
 <p>At the console, type <code>hex(peek(0x42000000))</code>. It reads the first word of flash through the code view and prints <code>0xaedb041d</code>, the magic number.</p></div>
 
 <h2 id="idf-boot"><span class="num">4.4</span>How ESP-IDF boots instead</h2>
 <p>If the magic number isn't there, the ROM boots the normal way. It loads a <em>second-stage bootloader</em> from flash. The bootloader sets up more of the chip, loads the application and starts FreeRTOS. Arduino programs for this chip start the same way.</p>
-<p>C3U-Metal skips all of that. Nothing is lost by trying it: flashing an ordinary ESP-IDF or Arduino program writes a bootloader back to the start of flash, replacing C3U-Metal.</p>
+<p>Lua-Ladders skips all of that. Nothing is lost by trying it: flashing an ordinary ESP-IDF or Arduino program writes a bootloader back to the start of flash, replacing Lua-Ladders.</p>
 
 <h2 id="boot-flow"><span class="num">4.5</span>The whole boot, step by step</h2>
 <figure class="diagram">
@@ -846,7 +847,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
   <line class="ln" x1="340" y1="316" x2="340" y2="360" marker-end="url(#m4a)"/>
 
   <rect class="band" x="10" y="334" width="660" height="268" rx="8"/>
-  <text x="24" y="356" class="b">In C3U-Metal</text>
+  <text x="24" y="356" class="b">In Lua-Ladders</text>
   <line class="ln" x1="340" y1="316" x2="340" y2="360" marker-end="url(#m4a)"/>
 
   <rect class="ours" x="90" y="362" width="500" height="36" rx="4"/>
@@ -888,7 +889,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <tr><td>RAM</td><td>leftovers: <code>.data</code> has no starting values and <code>.bss</code> isn't zero</td><td><code>crt0.S</code> step 5</td></tr>
 </tbody>
 </table>
-<p>A <strong>watchdog</strong> is a timer that resets the chip if the program doesn't reset the timer, or "feed" it, often enough. It rescues a program that has got stuck. Chapter 7 shows how C3U-Metal deals with all three.</p>
+<p>A <strong>watchdog</strong> is a timer that resets the chip if the program doesn't reset the timer, or "feed" it, often enough. It rescues a program that has got stuck. Chapter 7 shows how Lua-Ladders deals with all three.</p>
 <div class="note"><span class="t">Why the order matters</span>
 <ul>
 <li><code>SystemInit()</code> is written in C, so it needs a stack first.</li>
@@ -906,7 +907,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 
 <section class="chapter">
 <h1 id="linker" class="ch"><span class="num">Chapter 5</span><span class="title">The linker script and the memory map</span></h1>
-<p class="lead">The linker script <code>boot/c3u-metal.ld</code> decides where every part of the program lives: which bytes go in flash, which are copied into RAM, and where the stack and heap are. It is the first file the README suggests reading.</p>
+<p class="lead">The linker script <code>boot/lua-ladders.ld</code> decides where every part of the program lives: which bytes go in flash, which are copied into RAM, and where the stack and heap are. It is the first file the README suggests reading.</p>
 
 <h2 id="sections"><span class="num">5.1</span>Sections: sorting a program into kinds of memory</h2>
 <p>A compiler doesn't decide where things go in memory. It sorts what it produces into named <strong>sections</strong>, and the linker places each section at an address. The main sections have standard names:</p>
@@ -918,7 +919,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <tr><td><code>.data</code></td><td>global and <code>static</code> variables with a starting value</td><td>in RAM, because they change; but their starting values must survive power-off, so they are stored in flash and copied at start-up</td></tr>
 <tr><td><code>.bss</code></td><td>global and <code>static</code> variables that start at zero</td><td>in RAM; nothing is stored, the RAM is cleared at start-up</td></tr>
 <tr><td><code>.sdata</code>, <code>.sbss</code></td><td>small variables from <code>.data</code> and <code>.bss</code></td><td>the same, but near <code>gp</code> (5.7)</td></tr>
-<tr><td><code>.iram1</code></td><td>C3U-Metal's own name for code that must run from RAM</td><td>in RAM; stored in flash and copied at start-up</td></tr>
+<tr><td><code>.iram1</code></td><td>Lua-Ladders' own name for code that must run from RAM</td><td>in RAM; stored in flash and copied at start-up</td></tr>
 </tbody>
 </table>
 <p>Step 2 of the lessons in the git history had one variable of each kind, to check that its start-up code worked:</p>
@@ -929,7 +930,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <p>Look again at <code>.data</code>: its bytes are <em>stored</em> in one place (flash) but <em>used</em> in another (RAM). So a section can have two addresses. Linkers call them the <strong>load address</strong>, where the bytes are stored in the image, and the <strong>run address</strong>, where the program expects to find them while it runs. In a linker script, <code>AT(...)</code> sets the load address. The address written before the colon, or the memory region after <code>&gt;</code>, sets the run address. For most sections the two are the same.</p>
 
 <h2 id="memory-block"><span class="num">5.3</span>The MEMORY block</h2>
-<figure class="code long"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">memory regions and constants</span><span class="lines">lines 14&ndash;26</span></figcaption><pre><span class="l" data-n="14">OUTPUT_ARCH("riscv")</span><span class="l" data-n="15">ENTRY(_start)</span><span class="l" data-n="16"></span><span class="l" data-n="17">MEMORY</span><span class="l" data-n="18">{</span><span class="l" data-n="19">    irom (rx)  : ORIGIN = 0x42000000, LENGTH = 4M       <span class="c">/* flash, mapped for running code           */</span></span><span class="l" data-n="20">    drom (r)   : ORIGIN = 0x3C000000, LENGTH = 4M       <span class="c">/* the same flash, mapped for reading data  */</span></span><span class="l" data-n="21">    ram  (rw)  : ORIGIN = 0x3FC80000, LENGTH = 0x50000  <span class="c">/* SRAM for us; the ROM uses the area above */</span></span><span class="l" data-n="22">    iram (rwx) : ORIGIN = 0x40380000, LENGTH = 0x50000  <span class="c">/* the same SRAM, at the address it can run code from */</span></span><span class="l" data-n="23">}</span><span class="l" data-n="24"></span><span class="l" data-n="25">STACK_SIZE = 0x10000;                                   <span class="c">/* 64 KB: Lua's parser recurses on the C stack */</span></span><span class="l" data-n="26">IRAM_TO_DRAM = 0x40380000 - 0x3FC80000;                 <span class="c">/* 0x700000: same RAM byte, code address minus data address */</span></span></pre></figure>
+<figure class="code long"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">memory regions and constants</span><span class="lines">lines 14&ndash;26</span></figcaption><pre><span class="l" data-n="14">OUTPUT_ARCH("riscv")</span><span class="l" data-n="15">ENTRY(_start)</span><span class="l" data-n="16"></span><span class="l" data-n="17">MEMORY</span><span class="l" data-n="18">{</span><span class="l" data-n="19">    irom (rx)  : ORIGIN = 0x42000000, LENGTH = 4M       <span class="c">/* flash, mapped for running code           */</span></span><span class="l" data-n="20">    drom (r)   : ORIGIN = 0x3C000000, LENGTH = 4M       <span class="c">/* the same flash, mapped for reading data  */</span></span><span class="l" data-n="21">    ram  (rw)  : ORIGIN = 0x3FC80000, LENGTH = 0x50000  <span class="c">/* SRAM for us; the ROM uses the area above */</span></span><span class="l" data-n="22">    iram (rwx) : ORIGIN = 0x40380000, LENGTH = 0x50000  <span class="c">/* the same SRAM, at the address it can run code from */</span></span><span class="l" data-n="23">}</span><span class="l" data-n="24"></span><span class="l" data-n="25">STACK_SIZE = 0x10000;                                   <span class="c">/* 64 KB: Lua's parser recurses on the C stack */</span></span><span class="l" data-n="26">IRAM_TO_DRAM = 0x40380000 - 0x3FC80000;                 <span class="c">/* 0x700000: same RAM byte, code address minus data address */</span></span></pre></figure>
 <ul>
 <li><code>OUTPUT_ARCH</code> and <code>ENTRY(_start)</code> record the CPU type and the first instruction in the <code>.elf</code> file, for tools such as the debugger. The raw <code>.bin</code> image has no room for either; what the ROM relies on is the address <code>0x42000008</code>.</li>
 <li><code>MEMORY</code> names four regions. The letters say what each allows: <code>r</code> read, <code>w</code> write, <code>x</code> execute (run code). <code>irom</code> and <code>drom</code> are the two views of the same flash. <code>ram</code> and <code>iram</code> are the two views of the same 320 KB of RAM (<code>0x50000</code> bytes).</li>
@@ -938,17 +939,17 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 </ul>
 
 <h2 id="flash-sections"><span class="num">5.4</span>Code and constants in flash</h2>
-<figure class="code long"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">.text and .rodata</span><span class="lines">lines 47&ndash;66</span></figcaption><pre><span class="l" data-n="47">    <span class="c">/* All other code that runs straight from flash. */</span></span><span class="l" data-n="48">    .text :</span><span class="l" data-n="49">    {</span><span class="l" data-n="50">        *(.text .text.*)</span><span class="l" data-n="51">        . = ALIGN(4);</span><span class="l" data-n="52">    } &gt; irom</span><span class="l" data-n="53"></span><span class="l" data-n="54">    <span class="c">/* How much flash the code uses: also the flash offset where .rodata starts. */</span></span><span class="l" data-n="55">    _flash_used = . - ORIGIN(irom);</span><span class="l" data-n="56"></span><span class="l" data-n="57">    <span class="c">/*</span></span><span class="l" data-n="58"><span class="c">     * .rodata: constants and strings. The CPU reads data through the DROM mapping,</span></span><span class="l" data-n="59"><span class="c">     * so the address is DROM + the flash offset, and AT() stores the bytes at that</span></span><span class="l" data-n="60"><span class="c">     * same flash offset in the image. The sections after it follow the same way.</span></span><span class="l" data-n="61"><span class="c">     */</span></span><span class="l" data-n="62">    .rodata ORIGIN(drom) + _flash_used : AT(_flash_used)</span><span class="l" data-n="63">    {</span><span class="l" data-n="64">        *(.rodata .rodata.* .srodata .srodata.*)</span><span class="l" data-n="65">        . = ALIGN(4);</span><span class="l" data-n="66">    } &gt; drom</span></pre></figure>
+<figure class="code long"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">.text and .rodata</span><span class="lines">lines 47&ndash;66</span></figcaption><pre><span class="l" data-n="47">    <span class="c">/* All other code that runs straight from flash. */</span></span><span class="l" data-n="48">    .text :</span><span class="l" data-n="49">    {</span><span class="l" data-n="50">        *(.text .text.*)</span><span class="l" data-n="51">        . = ALIGN(4);</span><span class="l" data-n="52">    } &gt; irom</span><span class="l" data-n="53"></span><span class="l" data-n="54">    <span class="c">/* How much flash the code uses: also the flash offset where .rodata starts. */</span></span><span class="l" data-n="55">    _flash_used = . - ORIGIN(irom);</span><span class="l" data-n="56"></span><span class="l" data-n="57">    <span class="c">/*</span></span><span class="l" data-n="58"><span class="c">     * .rodata: constants and strings. The CPU reads data through the DROM mapping,</span></span><span class="l" data-n="59"><span class="c">     * so the address is DROM + the flash offset, and AT() stores the bytes at that</span></span><span class="l" data-n="60"><span class="c">     * same flash offset in the image. The sections after it follow the same way.</span></span><span class="l" data-n="61"><span class="c">     */</span></span><span class="l" data-n="62">    .rodata ORIGIN(drom) + _flash_used : AT(_flash_used)</span><span class="l" data-n="63">    {</span><span class="l" data-n="64">        *(.rodata .rodata.* .srodata .srodata.*)</span><span class="l" data-n="65">        . = ALIGN(4);</span><span class="l" data-n="66">    } &gt; drom</span></pre></figure>
 <ul>
 <li><code>*(.text .text.*)</code> collects every <code>.text</code> section from every object file and library.</li>
 <li><code>.</code> is the <em>location counter</em>, the address the linker has reached. <code>. = ALIGN(4)</code> moves it up to a multiple of 4.</li>
 <li><code>_flash_used = . - ORIGIN(irom)</code> is how many bytes of flash the code takes, which is also the flash offset where the next section will be stored.</li>
 </ul>
 <p>Now the trick. The byte at flash offset <em>N</em> can be read at <code>0x3C000000 + N</code>. So <code>.rodata</code> gets the run address <code>ORIGIN(drom) + _flash_used</code> and the load address <code>AT(_flash_used)</code>. Stored right after the code, it is read in place through the DROM view, and nothing needs copying.</p>
-<p>After <code>.rodata</code> the script adds three small sections, <code>.preinit_array</code>, <code>.init_array</code> and <code>.fini_array</code>, which hold lists of functions. newlib's <code>__libc_init_array()</code> runs the functions listed in the first two before <code>main()</code>. C3U-Metal has none, but C++ constructors would go here. <code>PROVIDE_HIDDEN</code> defines the start and end symbols newlib looks for. <code>_drom_used</code> is the flash offset just past all the read-only data.</p>
+<p>After <code>.rodata</code> the script adds three small sections, <code>.preinit_array</code>, <code>.init_array</code> and <code>.fini_array</code>, which hold lists of functions. newlib's <code>__libc_init_array()</code> runs the functions listed in the first two before <code>main()</code>. Lua-Ladders has none, but C++ constructors would go here. <code>PROVIDE_HIDDEN</code> defines the start and end symbols newlib looks for. <code>_drom_used</code> is the flash offset just past all the read-only data.</p>
 
 <h2 id="iram"><span class="num">5.5</span>Code that runs from RAM</h2>
-<figure class="code long"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">.iram.text</span><span class="lines">lines 93&ndash;106</span></figcaption><pre><span class="l" data-n="93">    <span class="c">/*</span></span><span class="l" data-n="94"><span class="c">     * .iram.text: code that must never wait on the flash cache (the LED's timed</span></span><span class="l" data-n="95"><span class="c">     * pulses in sk6812.S). It runs from RAM at the start of our area, is stored in flash after</span></span><span class="l" data-n="96"><span class="c">     * the read-only data, and crt0.S copies it into RAM before main().</span></span><span class="l" data-n="97"><span class="c">     */</span></span><span class="l" data-n="98">    .iram.text ORIGIN(iram) : AT(_drom_used)</span><span class="l" data-n="99">    {</span><span class="l" data-n="100">        _iram_text_start = .;</span><span class="l" data-n="101">        *(.iram1 .iram1.*)</span><span class="l" data-n="102">        . = ALIGN(4);</span><span class="l" data-n="103">        _iram_text_end = .;</span><span class="l" data-n="104">    } &gt; iram</span><span class="l" data-n="105">    _iram_text_lma  = ORIGIN(drom) + LOADADDR(.iram.text);     <span class="c">/* crt0.S reads the code from here ...   */</span></span><span class="l" data-n="106">    _iram_text_dram = _iram_text_start - IRAM_TO_DRAM;          <span class="c">/* ... and writes it to the same RAM here */</span></span></pre></figure>
+<figure class="code long"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">.iram.text</span><span class="lines">lines 93&ndash;106</span></figcaption><pre><span class="l" data-n="93">    <span class="c">/*</span></span><span class="l" data-n="94"><span class="c">     * .iram.text: code that must never wait on the flash cache (the LED's timed</span></span><span class="l" data-n="95"><span class="c">     * pulses in sk6812.S). It runs from RAM at the start of our area, is stored in flash after</span></span><span class="l" data-n="96"><span class="c">     * the read-only data, and crt0.S copies it into RAM before main().</span></span><span class="l" data-n="97"><span class="c">     */</span></span><span class="l" data-n="98">    .iram.text ORIGIN(iram) : AT(_drom_used)</span><span class="l" data-n="99">    {</span><span class="l" data-n="100">        _iram_text_start = .;</span><span class="l" data-n="101">        *(.iram1 .iram1.*)</span><span class="l" data-n="102">        . = ALIGN(4);</span><span class="l" data-n="103">        _iram_text_end = .;</span><span class="l" data-n="104">    } &gt; iram</span><span class="l" data-n="105">    _iram_text_lma  = ORIGIN(drom) + LOADADDR(.iram.text);     <span class="c">/* crt0.S reads the code from here ...   */</span></span><span class="l" data-n="106">    _iram_text_dram = _iram_text_start - IRAM_TO_DRAM;          <span class="c">/* ... and writes it to the same RAM here */</span></span></pre></figure>
 <p><code>.iram.text</code> runs at <code>ORIGIN(iram)</code>, <code>0x40380000</code>, and is stored in flash at <code>_drom_used</code>. It collects sections named <code>.iram1</code>, which <code>drivers/sk6812.S</code> uses for <code>sk6812_send_grb</code>. Three addresses matter to the start-up code:</p>
 <ul>
 <li><code>_iram_text_start</code> and <code>_iram_text_end</code>: the run addresses of the code.</li>
@@ -959,7 +960,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <p>Code in flash can pause for a moment while the chip's <em>flash cache</em> loads it. A pause in the middle of an LED pulse would change the colour. Code in RAM never waits (chapter 9).</p></div>
 
 <h2 id="data-bss"><span class="num">5.6</span>Variables: .data and .bss</h2>
-<figure class="code long"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">.data and .bss</span><span class="lines">lines 108&ndash;132</span></figcaption><pre><span class="l" data-n="108">    <span class="c">/*</span></span><span class="l" data-n="109"><span class="c">     * .data: variables with a starting value. They live in RAM just after the</span></span><span class="l" data-n="110"><span class="c">     * RAM code, and their starting values are stored in flash after it too;</span></span><span class="l" data-n="111"><span class="c">     * crt0.S copies them across.</span></span><span class="l" data-n="112"><span class="c">     */</span></span><span class="l" data-n="113">    .data ORIGIN(ram) + SIZEOF(.iram.text) : AT(LOADADDR(.iram.text) + SIZEOF(.iram.text))</span><span class="l" data-n="114">    {</span><span class="l" data-n="115">        _data_start = .;</span><span class="l" data-n="116">        *(.data .data.*)</span><span class="l" data-n="117">        __SDATA_BEGIN__ = .;</span><span class="l" data-n="118">        *(.sdata .sdata.*)                  <span class="c">/* small variables, reachable through gp */</span></span><span class="l" data-n="119">        . = ALIGN(4);</span><span class="l" data-n="120">        _data_end = .;</span><span class="l" data-n="121">    } &gt; ram</span><span class="l" data-n="122">    _data_lma = ORIGIN(drom) + LOADADDR(.data);     <span class="c">/* where crt0.S reads the starting values */</span></span><span class="l" data-n="123"></span><span class="l" data-n="124">    <span class="c">/* .bss: variables that start at zero. Nothing is stored in flash; crt0.S clears it. */</span></span><span class="l" data-n="125">    .bss (NOLOAD) :</span><span class="l" data-n="126">    {</span><span class="l" data-n="127">        _bss_start = .;</span><span class="l" data-n="128">        *(.sbss .sbss.*)                    <span class="c">/* small ones first, near gp */</span></span><span class="l" data-n="129">        *(.bss .bss.* COMMON)</span><span class="l" data-n="130">        . = ALIGN(4);</span><span class="l" data-n="131">        _bss_end = .;</span><span class="l" data-n="132">    } &gt; ram</span></pre></figure>
+<figure class="code long"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">.data and .bss</span><span class="lines">lines 108&ndash;132</span></figcaption><pre><span class="l" data-n="108">    <span class="c">/*</span></span><span class="l" data-n="109"><span class="c">     * .data: variables with a starting value. They live in RAM just after the</span></span><span class="l" data-n="110"><span class="c">     * RAM code, and their starting values are stored in flash after it too;</span></span><span class="l" data-n="111"><span class="c">     * crt0.S copies them across.</span></span><span class="l" data-n="112"><span class="c">     */</span></span><span class="l" data-n="113">    .data ORIGIN(ram) + SIZEOF(.iram.text) : AT(LOADADDR(.iram.text) + SIZEOF(.iram.text))</span><span class="l" data-n="114">    {</span><span class="l" data-n="115">        _data_start = .;</span><span class="l" data-n="116">        *(.data .data.*)</span><span class="l" data-n="117">        __SDATA_BEGIN__ = .;</span><span class="l" data-n="118">        *(.sdata .sdata.*)                  <span class="c">/* small variables, reachable through gp */</span></span><span class="l" data-n="119">        . = ALIGN(4);</span><span class="l" data-n="120">        _data_end = .;</span><span class="l" data-n="121">    } &gt; ram</span><span class="l" data-n="122">    _data_lma = ORIGIN(drom) + LOADADDR(.data);     <span class="c">/* where crt0.S reads the starting values */</span></span><span class="l" data-n="123"></span><span class="l" data-n="124">    <span class="c">/* .bss: variables that start at zero. Nothing is stored in flash; crt0.S clears it. */</span></span><span class="l" data-n="125">    .bss (NOLOAD) :</span><span class="l" data-n="126">    {</span><span class="l" data-n="127">        _bss_start = .;</span><span class="l" data-n="128">        *(.sbss .sbss.*)                    <span class="c">/* small ones first, near gp */</span></span><span class="l" data-n="129">        *(.bss .bss.* COMMON)</span><span class="l" data-n="130">        . = ALIGN(4);</span><span class="l" data-n="131">        _bss_end = .;</span><span class="l" data-n="132">    } &gt; ram</span></pre></figure>
 <ul>
 <li><code>.data</code> runs in RAM straight after the RAM code, at <code>ORIGIN(ram) + SIZEOF(.iram.text)</code>. Its starting values are stored in flash straight after the RAM code's stored copy.</li>
 <li><code>__SDATA_BEGIN__</code> marks where the small variables start. <code>_data_lma</code> is where <code>crt0.S</code> reads the starting values, through the DROM view.</li>
@@ -967,11 +968,11 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 </ul>
 
 <h2 id="gp"><span class="num">5.7</span>The global pointer</h2>
-<figure class="code short"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">__global_pointer$</span><span class="lines">lines 134&ndash;138</span></figcaption><pre><span class="l" data-n="134">    <span class="c">/*</span></span><span class="l" data-n="135"><span class="c">     * gp points into the small-variable area so GCC can reach variables within</span></span><span class="l" data-n="136"><span class="c">     * 2 KB of it in one instruction. This is the formula GNU ld uses by default.</span></span><span class="l" data-n="137"><span class="c">     */</span></span><span class="l" data-n="138">    __global_pointer$ = MIN(__SDATA_BEGIN__ + 0x800, MAX(_data_start + 0x800, _bss_end - 0x800));</span></pre></figure>
+<figure class="code short"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">__global_pointer$</span><span class="lines">lines 134&ndash;138</span></figcaption><pre><span class="l" data-n="134">    <span class="c">/*</span></span><span class="l" data-n="135"><span class="c">     * gp points into the small-variable area so GCC can reach variables within</span></span><span class="l" data-n="136"><span class="c">     * 2 KB of it in one instruction. This is the formula GNU ld uses by default.</span></span><span class="l" data-n="137"><span class="c">     */</span></span><span class="l" data-n="138">    __global_pointer$ = MIN(__SDATA_BEGIN__ + 0x800, MAX(_data_start + 0x800, _bss_end - 0x800));</span></pre></figure>
 <p>Reading a global variable normally takes two instructions: one to load its 32-bit address, one to read from it. But if the variable is within 2 KB (<code>0x800</code> bytes) either side of the address in <code>gp</code>, one instruction can reach it by an offset from <code>gp</code>. So <code>gp</code> is set once at start-up and never changes, and the linker puts the small variables near it. This formula is GNU ld's usual way of choosing <code>gp</code> so the small variables fit in that 4 KB window. In the example build below, <code>gp</code> is <code>0x3FC8086C</code>.</p>
 
 <h2 id="stack-heap"><span class="num">5.8</span>Stack and heap</h2>
-<figure class="code short"><figcaption><span class="file">boot/c3u-metal.ld</span><span class="what">stack, plc_image, board_status, heap and discarded sections</span><span class="lines">lines 140&ndash;168</span></figcaption><pre><span class="l" data-n="140">    <span class="c">/* Stack: the top STACK_SIZE bytes of our RAM, growing down. */</span></span><span class="l" data-n="141">    _stack_top    = ORIGIN(ram) + LENGTH(ram);</span><span class="l" data-n="142">    _stack_bottom = _stack_top - STACK_SIZE;</span><span class="l" data-n="143"></span><span class="l" data-n="144">    <span class="c">/* board_status (app/status.c): numbers about the board, just below plc_image, for the viewer too. */</span></span><span class="l" data-n="145">    .board_status STATUS_ADDRESS (NOLOAD) :</span><span class="l" data-n="146">    {</span><span class="l" data-n="147">        KEEP(*(.board_status))</span><span class="l" data-n="148">    } &gt; ram</span><span class="l" data-n="149">    ASSERT(STATUS_ADDRESS + STATUS_SIZE == PLC_IMAGE_ADDRESS, "c3u-metal.ld: board_status must end at plc_image")</span><span class="l" data-n="150">    ASSERT(SIZEOF(.board_status) &lt;= STATUS_SIZE, "c3u-metal.ld: board_status is bigger than STATUS_SIZE")</span><span class="l" data-n="151"></span><span class="l" data-n="152">    <span class="c">/*</span></span><span class="l" data-n="153"><span class="c">     * Ladder logic's state, plc_image (app/plc.c), at a fixed address just below</span></span><span class="l" data-n="154"><span class="c">     * the stack. The C3U Viewer reads it over JTAG while the program runs, and a</span></span><span class="l" data-n="155"><span class="c">     * fixed address means the viewer needs nothing from this build to find it.</span></span><span class="l" data-n="156"><span class="c">     * NOLOAD: crt0.S doesn't clear it; plc_init() does.</span></span><span class="l" data-n="157"><span class="c">     */</span></span><span class="l" data-n="158">    .plc_image PLC_IMAGE_ADDRESS (NOLOAD) :</span><span class="l" data-n="159">    {</span><span class="l" data-n="160">        KEEP(*(.plc_image))</span><span class="l" data-n="161">    } &gt; ram</span><span class="l" data-n="162">    ASSERT(PLC_IMAGE_ADDRESS + PLC_IMAGE_SIZE == _stack_bottom, "c3u-metal.ld: plc_image must end at the stack")</span><span class="l" data-n="163">    ASSERT(SIZEOF(.plc_image) &lt;= PLC_IMAGE_SIZE, "c3u-metal.ld: plc_image is bigger than PLC_IMAGE_SIZE")</span><span class="l" data-n="164"></span><span class="l" data-n="165">    <span class="c">/* Heap: everything between the variables and board_status, handed out by _sbrk() in syscalls.c. */</span></span><span class="l" data-n="166">    _heap_start = ALIGN(_bss_end, 8);</span><span class="l" data-n="167">    _heap_end   = STATUS_ADDRESS;</span><span class="l" data-n="168">    ASSERT(_heap_end &gt;= _heap_start + 0x20000, "c3u-metal.ld: less than 128 KB left for the heap")</span></pre></figure>
+<figure class="code short"><figcaption><span class="file">boot/lua-ladders.ld</span><span class="what">stack, plc_image, board_status, heap and discarded sections</span><span class="lines">lines 140&ndash;168</span></figcaption><pre><span class="l" data-n="140">    <span class="c">/* Stack: the top STACK_SIZE bytes of our RAM, growing down. */</span></span><span class="l" data-n="141">    _stack_top    = ORIGIN(ram) + LENGTH(ram);</span><span class="l" data-n="142">    _stack_bottom = _stack_top - STACK_SIZE;</span><span class="l" data-n="143"></span><span class="l" data-n="144">    <span class="c">/* board_status (app/status.c): numbers about the board, just below plc_image, for the viewer too. */</span></span><span class="l" data-n="145">    .board_status STATUS_ADDRESS (NOLOAD) :</span><span class="l" data-n="146">    {</span><span class="l" data-n="147">        KEEP(*(.board_status))</span><span class="l" data-n="148">    } &gt; ram</span><span class="l" data-n="149">    ASSERT(STATUS_ADDRESS + STATUS_SIZE == PLC_IMAGE_ADDRESS, "lua-ladders.ld: board_status must end at plc_image")</span><span class="l" data-n="150">    ASSERT(SIZEOF(.board_status) &lt;= STATUS_SIZE, "lua-ladders.ld: board_status is bigger than STATUS_SIZE")</span><span class="l" data-n="151"></span><span class="l" data-n="152">    <span class="c">/*</span></span><span class="l" data-n="153"><span class="c">     * Ladder logic's state, plc_image (app/plc.c), at a fixed address just below</span></span><span class="l" data-n="154"><span class="c">     * the stack. The C3U Viewer reads it over JTAG while the program runs, and a</span></span><span class="l" data-n="155"><span class="c">     * fixed address means the viewer needs nothing from this build to find it.</span></span><span class="l" data-n="156"><span class="c">     * NOLOAD: crt0.S doesn't clear it; plc_init() does.</span></span><span class="l" data-n="157"><span class="c">     */</span></span><span class="l" data-n="158">    .plc_image PLC_IMAGE_ADDRESS (NOLOAD) :</span><span class="l" data-n="159">    {</span><span class="l" data-n="160">        KEEP(*(.plc_image))</span><span class="l" data-n="161">    } &gt; ram</span><span class="l" data-n="162">    ASSERT(PLC_IMAGE_ADDRESS + PLC_IMAGE_SIZE == _stack_bottom, "lua-ladders.ld: plc_image must end at the stack")</span><span class="l" data-n="163">    ASSERT(SIZEOF(.plc_image) &lt;= PLC_IMAGE_SIZE, "lua-ladders.ld: plc_image is bigger than PLC_IMAGE_SIZE")</span><span class="l" data-n="164"></span><span class="l" data-n="165">    <span class="c">/* Heap: everything between the variables and board_status, handed out by _sbrk() in syscalls.c. */</span></span><span class="l" data-n="166">    _heap_start = ALIGN(_bss_end, 8);</span><span class="l" data-n="167">    _heap_end   = STATUS_ADDRESS;</span><span class="l" data-n="168">    ASSERT(_heap_end &gt;= _heap_start + 0x20000, "lua-ladders.ld: less than 128 KB left for the heap")</span></pre></figure>
 <ul>
 <li>The stack is the top 64 KB of our RAM. <code>_stack_top</code> is <code>0x3FCD0000</code>, and the stack grows down from there.</li>
 <li>The <strong>heap</strong> is the memory <code>malloc()</code> hands out. It is everything between the end of <code>.bss</code> and <code>board_status</code>. <code>ALIGN(_bss_end, 8)</code> starts it on a multiple of 8.</li>
@@ -982,11 +983,11 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 </ul>
 
 <h2 id="memory-picture"><span class="num">5.9</span>The whole picture</h2>
-<p>These addresses come from one build, recorded in <code>docs/memory-map.md</code>. Yours will move a little as the code changes; <code>build/c3u-metal.map</code> has the exact values for your build.</p>
+<p>These addresses come from one build, recorded in <code>docs/memory-map.md</code>. Yours will move a little as the code changes; <code>build/lua-ladders.map</code> has the exact values for your build.</p>
 <figure class="diagram">
 <svg style="width: 90%" viewBox="0 0 680 312" role="img" aria-label="Flash image sections and the addresses the CPU uses them at">
   <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#545e69"/></marker></defs>
-  <text x="145" y="18" text-anchor="middle" class="b">c3u-metal.bin in flash (offset)</text>
+  <text x="145" y="18" text-anchor="middle" class="b">lua-ladders.bin in flash (offset)</text>
   <text x="540" y="18" text-anchor="middle" class="b">Where the CPU uses it</text>
 
   <rect class="hw" x="20" y="32" width="250" height="38" rx="4"/><text x="30" y="56" class="m">0x00000</text><text x="96" y="56" class="s">header: 0xAEDB041D twice</text>
@@ -1045,7 +1046,7 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
   <text x="442" y="272" class="ms">_data_start</text>
   <text x="442" y="296" class="ms">ORIGIN(ram)</text>
 </svg>
-<figcaption>C3U-Metal's 320 KB of RAM in the same build, bottom address at the bottom. Not to scale. The <code>.iram.text</code> bytes are also the code at <code>0x40380000</code>.</figcaption>
+<figcaption>Lua-Ladders' 320 KB of RAM in the same build, bottom address at the bottom. Not to scale. The <code>.iram.text</code> bytes are also the code at <code>0x40380000</code>.</figcaption>
 </figure>
 <p>Nothing stops the stack growing down into the heap if a program uses more than 64 KB of stack. <code>boot/stack_check.c</code> can only tell afterwards (<a href="#lua-mem">section 13.6</a>).</p>
 
@@ -1055,9 +1056,9 @@ python tools/monitor.py           # the Lua console; Ctrl-] quits</pre></figure>
 <p>There is no variable stored at those addresses. Declaring the symbol as an array of <code>char</code> lets C use its name as an address without ever reading from it. Subtracting two of them gives a size in bytes: <code>main.c</code> prints the heap size as <code>(_heap_end - _heap_start) / 1024</code> KB.</p>
 
 <p>To see the real addresses after a build:</p>
-<figure class="cmd"><figcaption>Run in a terminal, after a build</figcaption><pre>riscv32-esp-elf-objdump -h build/c3u-metal.elf         # every section: address, size, flash offset
-riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in address order</pre></figure>
-<p>In <code>objdump -h</code>, <em>VMA</em> is the run address and <em>LMA</em> the load address. You can also search <code>build/c3u-metal.map</code> for any function or variable name, and at the console <code>mem()</code> shows how the heap and stack are being used.</p>
+<figure class="cmd"><figcaption>Run in a terminal, after a build</figcaption><pre>riscv32-esp-elf-objdump -h build/lua-ladders.elf         # every section: address, size, flash offset
+riscv32-esp-elf-nm -n build/lua-ladders.elf | more       # every symbol, in address order</pre></figure>
+<p>In <code>objdump -h</code>, <em>VMA</em> is the run address and <em>LMA</em> the load address. You can also search <code>build/lua-ladders.map</code> for any function or variable name, and at the console <code>mem()</code> shows how the heap and stack are being used.</p>
 </section>
 
 <section class="chapter">
@@ -1180,12 +1181,12 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 <p class="lead"><code>chip/system_esp32c3.c</code> holds everything specific to the ESP32-C3 that must happen before the program proper. It is the only file that knows about watchdogs and clock settings.</p>
 
 <h2 id="cmsis"><span class="num">7.1</span>Why a separate SystemInit()?</h2>
-<p>Arm's CMSIS is a common way of organising start-up code for Arm microcontrollers. It keeps the start-up code generic: it prepares memory for C and calls a function named <code>SystemInit()</code>, in a file named <code>system_&lt;device&gt;.c</code>, for anything specific to the chip. C3U-Metal follows the same pattern on RISC-V, which is step 3 of the lessons (chapter 15). The benefit is a clean split: <code>crt0.S</code> would work on another RISC-V chip, and all the ESP32-C3 details are in one C file.</p>
+<p>Arm's CMSIS is a common way of organising start-up code for Arm microcontrollers. It keeps the start-up code generic: it prepares memory for C and calls a function named <code>SystemInit()</code>, in a file named <code>system_&lt;device&gt;.c</code>, for anything specific to the chip. Lua-Ladders follows the same pattern on RISC-V, which is step 3 of the lessons (chapter 15). The benefit is a clean split: <code>crt0.S</code> would work on another RISC-V chip, and all the ESP32-C3 details are in one C file.</p>
 <figure class="code short"><figcaption><span class="file">chip/system_esp32c3.c</span><span class="what">includes and a speed check</span><span class="lines">lines 16&ndash;22</span></figcaption><pre><span class="l" data-n="16">#include "board.h"</span><span class="l" data-n="17">#include "cpu.h"</span><span class="l" data-n="18">#include "esp32c3-regs.h"</span><span class="l" data-n="19"></span><span class="l" data-n="20">#if CPU_MHZ != 40</span><span class="l" data-n="21">#error "SystemInit() only knows how to run the CPU at 40 MHz (the crystal, divided by 1)"</span><span class="l" data-n="22">#endif</span></pre></figure>
 <p>The <code>#if</code> is checked by the compiler, not at run time. If someone changes <code>CPU_MHZ</code> in <code>board.h</code>, the build stops with that message instead of producing a program whose timing is silently wrong. <code>drivers/sk6812.S</code> has the same check. Exercise 2 is about running at 160&nbsp;MHz, which means updating those files properly.</p>
 
 <h2 id="watchdogs"><span class="num">7.2</span>Stopping the watchdogs</h2>
-<p>A watchdog resets the chip if the program doesn't feed it in time (section 4.6). The ROM leaves three running. An ESP-IDF program feeds them; C3U-Metal has nothing that would feed them regularly, so it switches off two and tells the chip to feed the third itself.</p>
+<p>A watchdog resets the chip if the program doesn't feed it in time (section 4.6). The ROM leaves three running. An ESP-IDF program feeds them; Lua-Ladders has nothing that would feed them regularly, so it switches off two and tells the chip to feed the third itself.</p>
 <p>Watchdog registers are <strong>write-protected</strong>, so that a program running out of control can't switch them off by accident. Writing a <em>key</em>, a particular magic number, to the write-protect register unlocks them. Writing anything else locks them again.</p>
 <figure class="code short"><figcaption><span class="file">chip/esp32c3-regs.h</span><span class="what">watchdog registers</span><span class="lines">lines 25&ndash;35</span></figcaption><pre><span class="l" data-n="25"><span class="c">/* --- Watchdogs: RTC_CNTL block at 0x60008000, Timer Group 0 at 0x6001F000 --- */</span></span><span class="l" data-n="26">#define RTC_CNTL_WDTCONFIG0         0x60008090      <span class="c">/* RTC watchdog config; bit 31 enable, bit 12 flash-boot mode */</span></span><span class="l" data-n="27">#define RTC_CNTL_WDTWPROTECT        0x600080A8      <span class="c">/* write WDT_WKEY to unlock, anything else to lock */</span></span><span class="l" data-n="28">#define RTC_CNTL_SWD_CONF           0x600080AC      <span class="c">/* super watchdog config */</span></span><span class="l" data-n="29">#define RTC_CNTL_SWD_WPROTECT       0x600080B0      <span class="c">/* write SWD_WKEY to unlock */</span></span><span class="l" data-n="30">#define RTC_CNTL_SWD_AUTO_FEED_EN   0x80000000      <span class="c">/* bit 31: the chip feeds the super watchdog itself */</span></span><span class="l" data-n="31">#define TIMG0_WDTCONFIG0            0x6001F048      <span class="c">/* Timer Group 0 watchdog; bit 31 enable, bit 14 flash-boot mode */</span></span><span class="l" data-n="32">#define TIMG0_WDTWPROTECT           0x6001F064      <span class="c">/* write WDT_WKEY to unlock */</span></span><span class="l" data-n="33">#define TIMG_WDT_CONF_UPDATE_EN     0x00400000      <span class="c">/* bit 22: apply the new watchdog config */</span></span><span class="l" data-n="34">#define WDT_WKEY                    0x50D83AA1      <span class="c">/* unlock key for the RTC and Timer Group watchdogs */</span></span><span class="l" data-n="35">#define SWD_WKEY                    0x8F1D312A      <span class="c">/* unlock key for the super watchdog */</span></span></pre></figure>
 <figure class="code long"><figcaption><span class="file">chip/system_esp32c3.c</span><span class="what">SystemInit(), steps 1 to 3</span><span class="lines">lines 24&ndash;39</span></figcaption><pre><span class="l" data-n="24">void SystemInit(void)</span><span class="l" data-n="25">{</span><span class="l" data-n="26">    <span class="c">/* 1. RTC watchdog: unlock, switch everything off (incl. flash-boot mode), lock */</span></span><span class="l" data-n="27">    REG(RTC_CNTL_WDTWPROTECT) = WDT_WKEY;</span><span class="l" data-n="28">    REG(RTC_CNTL_WDTCONFIG0) = 0;</span><span class="l" data-n="29">    REG(RTC_CNTL_WDTWPROTECT) = 0;</span><span class="l" data-n="30"></span><span class="l" data-n="31">    <span class="c">/* 2. Timer Group 0 watchdog: the same, plus the bit that applies the change */</span></span><span class="l" data-n="32">    REG(TIMG0_WDTWPROTECT) = WDT_WKEY;</span><span class="l" data-n="33">    REG(TIMG0_WDTCONFIG0) = TIMG_WDT_CONF_UPDATE_EN;</span><span class="l" data-n="34">    REG(TIMG0_WDTWPROTECT) = 0;</span><span class="l" data-n="35"></span><span class="l" data-n="36">    <span class="c">/* 3. Super watchdog: let the chip feed it automatically, as ESP-IDF does */</span></span><span class="l" data-n="37">    REG(RTC_CNTL_SWD_WPROTECT) = SWD_WKEY;</span><span class="l" data-n="38">    REG(RTC_CNTL_SWD_CONF) |= RTC_CNTL_SWD_AUTO_FEED_EN;</span><span class="l" data-n="39">    REG(RTC_CNTL_SWD_WPROTECT) = 0;</span></pre></figure>
@@ -1209,7 +1210,7 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 <p><code>0xFFFu</code> has bits 11 to 0 set. <code>~0xFFFu</code> flips every bit, giving <code>0xFFFFF000</code>. <code>&amp;=</code> with that value clears bits 11 to 0 and keeps the rest, which is read-modify-write again. Clearing bits 11:10 selects the 40&nbsp;MHz crystal, and clearing bits 9:0 sets the divider to 1. Before this line the CPU ran at 20&nbsp;MHz; after it, 40&nbsp;MHz.</p>
 
 <h2 id="cycle-counter"><span class="num">7.4</span>The cycle counter</h2>
-<p>Step 5 starts the cycle counter. Espressif added three CSRs to the ESP32-C3's CPU for counting events. They are not part of standard RISC-V. C3U-Metal uses them to count CPU cycles, and so to measure time:</p>
+<p>Step 5 starts the cycle counter. Espressif added three CSRs to the ESP32-C3's CPU for counting events. They are not part of standard RISC-V. Lua-Ladders uses them to count CPU cycles, and so to measure time:</p>
 <figure class="code long"><figcaption><span class="file">chip/cpu.S</span><span class="what">cycle_counter_start() and cycle_count()</span><span class="lines">lines 12&ndash;24</span></figcaption><pre><span class="l" data-n="12"><span class="c">/* void cycle_counter_start(void): make CSR_PCCR count CPU cycles (Espressif-specific CSRs) */</span></span><span class="l" data-n="13">        .global cycle_counter_start</span><span class="l" data-n="14">cycle_counter_start:</span><span class="l" data-n="15">        li   t0, 1</span><span class="l" data-n="16">        csrw CSR_PCER, t0                   <span class="c">/* count CPU cycles */</span></span><span class="l" data-n="17">        csrw CSR_PCMR, t0                   <span class="c">/* start counting   */</span></span><span class="l" data-n="18">        ret</span><span class="l" data-n="19"></span><span class="l" data-n="20"><span class="c">/* uint32_t cycle_count(void): CPU cycles counted so far (wraps about every 107 s at 40 MHz) */</span></span><span class="l" data-n="21">        .global cycle_count</span><span class="l" data-n="22">cycle_count:</span><span class="l" data-n="23">        csrr a0, CSR_PCCR</span><span class="l" data-n="24">        ret</span></pre></figure>
 <ul>
 <li><code>cycle_counter_start</code> loads 1 into <code>t0</code>, writes it to <code>CSR_PCER</code> to choose "count cycles", and to <code>CSR_PCMR</code> to start counting. <code>ret</code> returns.</li>
@@ -1333,7 +1334,7 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 <section class="chapter">
 <h1 id="led" class="ch"><span class="num">Chapter 9</span><span class="title">The SK6812 RGB LED</span></h1>
 <p class="lead">The board's RGB LED is controlled through a single wire, with pulses that must be timed to a few hundred nanoseconds. <code>drivers/sk6812.S</code> does it in assembly, from RAM, using the cycle counter as a stopwatch.</p>
-<p>The first thing it shows is a sign of life. Once Lua has started and the banner is printed, <code>main()</code> sends faint green, <code>LED_READY_GRB</code>, which is green 8 out of 255. A board that glows faint green is running C3U-Metal, which tells you at a glance that a board is programmed. Lua's <code>led()</code> changes the colour, and the next start-up turns it green again. If the program crashes, the crash report turns it red (<a href="#trap-report">section 14.4</a>).</p>
+<p>The first thing it shows is a sign of life. Once Lua has started and the banner is printed, <code>main()</code> sends faint green, <code>LED_READY_GRB</code>, which is green 8 out of 255. A board that glows faint green is running Lua-Ladders, which tells you at a glance that a board is programmed. Lua's <code>led()</code> changes the colour, and the next start-up turns it green again. If the program crashes, the crash report turns it red (<a href="#trap-report">section 14.4</a>).</p>
 
 <h2 id="led-protocol"><span class="num">9.1</span>One wire, 24 bits</h2>
 <p>The SK6812 is an <em>addressable</em> RGB LED: a red, a green and a blue LED and a tiny controller chip in one package. It has a single data input, connected to GPIO2. The controller measures how long the line stays high at the start of each bit: a short pulse is a 0 and a long pulse is a 1. Every bit takes the same total time.</p>
@@ -1514,11 +1515,11 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 
 <section class="chapter">
 <h1 id="newlib" class="ch"><span class="num">Chapter 11</span><span class="title">newlib and syscalls.c</span></h1>
-<p class="lead">C3U-Metal doesn't write its own <code>printf</code> or <code>malloc</code>. It uses newlib, the C library that comes with the compiler, and gives newlib the handful of functions it expects an operating system to provide.</p>
+<p class="lead">Lua-Ladders doesn't write its own <code>printf</code> or <code>malloc</code>. It uses newlib, the C library that comes with the compiler, and gives newlib the handful of functions it expects an operating system to provide.</p>
 
 <h2 id="libc-needs"><span class="num">11.1</span>What a C library needs</h2>
 <p>A <strong>C library</strong> provides the standard functions every C programmer expects: <code>printf</code>, <code>malloc</code>, <code>strlen</code>, <code>sin</code> and so on. <strong>newlib</strong> is a C library designed for small systems, and a copy built for the ESP32-C3 comes with the toolchain.</p>
-<p>Most of newlib is ordinary code that works anywhere: formatting a number as text, comparing strings, doing maths. But a few jobs can't be done without help. To move bytes to a screen or get more memory, newlib calls functions that on a laptop would ask the operating system. These are called <strong>system calls</strong>, and newlib names them with a leading underscore: <code>_write</code>, <code>_read</code>, <code>_sbrk</code> and so on. On C3U-Metal they are all in <code>libc/syscalls.c</code>.</p>
+<p>Most of newlib is ordinary code that works anywhere: formatting a number as text, comparing strings, doing maths. But a few jobs can't be done without help. To move bytes to a screen or get more memory, newlib calls functions that on a laptop would ask the operating system. These are called <strong>system calls</strong>, and newlib names them with a leading underscore: <code>_write</code>, <code>_read</code>, <code>_sbrk</code> and so on. On Lua-Ladders they are all in <code>libc/syscalls.c</code>.</p>
 <p>The link line in <code>CMakeLists.txt</code> (<a href="#cmakelists">section 3.3</a>) adds newlib as <code>c</code>, with <code>m</code> for its maths functions and <code>gcc</code> for compiler helpers. Because the link uses <code>-nostdlib</code>, nothing is added that the build doesn't ask for.</p>
 
 <h2 id="printf-path"><span class="num">11.2</span>How printf reaches the screen</h2>
@@ -1550,7 +1551,7 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 
 <h2 id="getreent"><span class="num">11.5</span>Only one task: __getreent()</h2>
 <figure class="code short"><figcaption><span class="file">libc/syscalls.c</span><span class="what">__getreent()</span><span class="lines">lines 25&ndash;29</span></figcaption><pre><span class="l" data-n="25"><span class="c">/* newlib as built for ESP-IDF finds its per-task state through this. There is only one "task". */</span></span><span class="l" data-n="26">struct _reent *__getreent(void)</span><span class="l" data-n="27">{</span><span class="l" data-n="28">    return _impure_ptr;</span><span class="l" data-n="29">}</span></pre></figure>
-<p>newlib keeps some of its state, such as <code>errno</code>, in a <code>struct _reent</code>. With an operating system there could be one for each task. The build of newlib made for ESP-IDF asks <code>__getreent()</code> for the current task's structure. C3U-Metal has only one "task", so it returns newlib's global one, <code>_impure_ptr</code>.</p>
+<p>newlib keeps some of its state, such as <code>errno</code>, in a <code>struct _reent</code>. With an operating system there could be one for each task. The build of newlib made for ESP-IDF asks <code>__getreent()</code> for the current task's structure. Lua-Ladders has only one "task", so it returns newlib's global one, <code>_impure_ptr</code>.</p>
 
 <h2 id="stubs"><span class="num">11.6</span>Things that don't exist here</h2>
 <p>newlib's code refers to system calls for files and processes. Even if the program never opens a file, the linker needs every function that the parts of newlib it uses refer to. So <code>syscalls.c</code> provides small <em>stubs</em>, functions that do nothing but report a sensible error:</p>
@@ -1577,14 +1578,14 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 
 <section class="chapter">
 <h1 id="lua" class="ch"><span class="num">Chapter 12</span><span class="title">Lua and the REPL</span></h1>
-<p class="lead">Lua turns the board into something you can talk to. This chapter shows how C3U-Metal starts Lua, how C and Lua pass values to each other, and how <code>app/repl.c</code> reads, runs and prints each line you type.</p>
+<p class="lead">Lua turns the board into something you can talk to. This chapter shows how Lua-Ladders starts Lua, how C and Lua pass values to each other, and how <code>app/repl.c</code> reads, runs and prints each line you type.</p>
 
 <h2 id="lua-build"><span class="num">12.1</span>Lua on the board</h2>
-<p><strong>Lua</strong> is a small programming language designed to be built into other programs. It is written in plain C and needs nothing from an operating system beyond what newlib and <code>syscalls.c</code> already provide, so Lua 5.5.1 runs on C3U-Metal unmodified, from <code>third_party/lua</code>. It is <em>interpreted</em>: you type code and it runs at once, with no compiling or flashing. A <strong>REPL</strong> (read, evaluate, print, loop) is the kind of prompt it runs in, and C3U-Metal's follows <code>lua.c</code>, the standard Lua interpreter, closely.</p>
+<p><strong>Lua</strong> is a small programming language designed to be built into other programs. It is written in plain C and needs nothing from an operating system beyond what newlib and <code>syscalls.c</code> already provide, so Lua 5.5.1 runs on Lua-Ladders unmodified, from <code>third_party/lua</code>. It is <em>interpreted</em>: you type code and it runs at once, with no compiling or flashing. A <strong>REPL</strong> (read, evaluate, print, loop) is the kind of prompt it runs in, and Lua-Ladders' follows <code>lua.c</code>, the standard Lua interpreter, closely.</p>
 <p>Lua is compiled with <code>LUA_32BITS</code> (<a href="#cmakelists">section 3.3</a>), which makes its integers and floating-point numbers 32 bits instead of 64. That suits a 32-bit chip with little RAM, and you can see it at the prompt: <code>math.maxinteger</code> is 2147483647, integers wrap round after that, and <code>millis()</code> wraps after about 24 days. The setting is <code>PUBLIC</code> in CMake, so our own C files are compiled with it too; otherwise our code and Lua would disagree about what a Lua number is.</p>
 
 <h2 id="lua-main"><span class="num">12.2</span>Starting Lua: main.c</h2>
-<figure class="code long"><figcaption><span class="file">app/main.c</span><span class="what">main()</span><span class="lines">lines 89&ndash;107</span></figcaption><pre><span class="l" data-n="89">int main(void)</span><span class="l" data-n="90">{</span><span class="l" data-n="91">    lua_State *L = lua_start();</span><span class="l" data-n="92"></span><span class="l" data-n="93">    if (L == NULL) {</span><span class="l" data-n="94">        printf("C3U-Metal: not enough memory to start Lua\n");</span><span class="l" data-n="95">        for (;;) {</span><span class="l" data-n="96">        }</span><span class="l" data-n="97">    }</span><span class="l" data-n="98">    lua_hw_open(L);                         <span class="c">/* led, button, delay, millis, micros, gpio */</span></span><span class="l" data-n="99">    lua_sys_open(L);                        <span class="c">/* help, mem, peek, poke, hex, crash, reset */</span></span><span class="l" data-n="100">    lua_plc_open(L);                        <span class="c">/* plc: ladder logic */</span></span><span class="l" data-n="101"></span><span class="l" data-n="102">    printf("\n%s\nC3U-Metal: %d KB heap. Type help() to see what this board adds to Lua.\n"</span><span class="l" data-n="103">           "Press Enter for a prompt.\n",</span><span class="l" data-n="104">           LUA_COPYRIGHT, (int)((_heap_end - _heap_start) / 1024));</span><span class="l" data-n="105">    sk6812_send_grb(LED_READY_GRB);         <span class="c">/* faint green: programmed, and ready for the console */</span></span><span class="l" data-n="106">    repl_run(L);</span><span class="l" data-n="107">}</span></pre></figure>
+<figure class="code long"><figcaption><span class="file">app/main.c</span><span class="what">main()</span><span class="lines">lines 89&ndash;107</span></figcaption><pre><span class="l" data-n="89">int main(void)</span><span class="l" data-n="90">{</span><span class="l" data-n="91">    lua_State *L = lua_start();</span><span class="l" data-n="92"></span><span class="l" data-n="93">    if (L == NULL) {</span><span class="l" data-n="94">        printf("Lua-Ladders: not enough memory to start Lua\n");</span><span class="l" data-n="95">        for (;;) {</span><span class="l" data-n="96">        }</span><span class="l" data-n="97">    }</span><span class="l" data-n="98">    lua_hw_open(L);                         <span class="c">/* led, button, delay, millis, micros, gpio */</span></span><span class="l" data-n="99">    lua_sys_open(L);                        <span class="c">/* help, mem, peek, poke, hex, crash, reset */</span></span><span class="l" data-n="100">    lua_plc_open(L);                        <span class="c">/* plc: ladder logic */</span></span><span class="l" data-n="101"></span><span class="l" data-n="102">    printf("\n%s\nLua-Ladders: %d KB heap. Type help() to see what this board adds to Lua.\n"</span><span class="l" data-n="103">           "Press Enter for a prompt.\n",</span><span class="l" data-n="104">           LUA_COPYRIGHT, (int)((_heap_end - _heap_start) / 1024));</span><span class="l" data-n="105">    sk6812_send_grb(LED_READY_GRB);         <span class="c">/* faint green: programmed, and ready for the console */</span></span><span class="l" data-n="106">    repl_run(L);</span><span class="l" data-n="107">}</span></pre></figure>
 <p><code>lua_start()</code>, just above <code>main()</code> in the same file, calls <code>luaL_newstate()</code> to create an interpreter. It gets its memory from <code>malloc()</code>, so it returns <code>NULL</code> if the heap is too small. Then it opens six standard libraries with <code>luaL_requiref()</code>: the basic functions, coroutines, tables, strings, maths and UTF-8. <code>io</code>, <code>os</code>, <code>package</code> and <code>debug</code> are left out, so <code>print(os, io)</code> prints <code>nil nil</code>. It also removes <code>dofile()</code> and <code>loadfile()</code> from the basic library: there are no files for them to load, and called without a name they would read Lua from the console instead, leaving no prompt. <code>main()</code> then adds the board's functions (chapter 13), prints a banner with the heap size, and hands over to <code>repl_run()</code>, which never returns.</p>
 
 <h2 id="lua-api"><span class="num">12.3</span>The Lua C API in five ideas</h2>
@@ -1593,7 +1594,7 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 <p><strong>2. The stack.</strong> Values pass between C and Lua on a stack of Lua values, separate from the C stack. Positions count from 1 at the bottom, or from -1 at the top. When Lua calls <code>led(0, 0, 40)</code>, the C function finds <code>0</code> at index 1 (or -3), <code>0</code> at index 2 (or -2) and <code>40</code> at index 3 (or -1, the top).</p>
 <p><strong>3. Push, read and check.</strong> <code>lua_pushinteger()</code>, <code>lua_pushboolean()</code> and <code>lua_pushstring()</code> add a value on top. <code>lua_tostring()</code> reads one without removing it. <code>luaL_checkinteger()</code> reads an argument and raises an error if it isn't an integer. <code>lua_settop(L, 0)</code> empties the stack.</p>
 <p><strong>4. Many API names are macros</strong>, defined in <code>lua.h</code> in terms of other functions:</p>
-<figure class="code short"><figcaption><span class="file">third_party/lua/src/lua.h</span><span class="what">macros used by C3U-Metal</span><span class="lines">lines 396&ndash;402</span></figcaption><pre><span class="l" data-n="396">#define lua_pop(L,n)            lua_settop(L, -(n)-1)</span><span class="l" data-n="397"></span><span class="l" data-n="398">#define lua_newtable(L)         lua_createtable(L, 0, 0)</span><span class="l" data-n="399"></span><span class="l" data-n="400">#define lua_register(L,n,f) (lua_pushcfunction(L, (f)), lua_setglobal(L, (n)))</span><span class="l" data-n="401"></span><span class="l" data-n="402">#define lua_pushcfunction(L,f)  lua_pushcclosure(L, (f), 0)</span></pre></figure>
+<figure class="code short"><figcaption><span class="file">third_party/lua/src/lua.h</span><span class="what">macros used by Lua-Ladders</span><span class="lines">lines 396&ndash;402</span></figcaption><pre><span class="l" data-n="396">#define lua_pop(L,n)            lua_settop(L, -(n)-1)</span><span class="l" data-n="397"></span><span class="l" data-n="398">#define lua_newtable(L)         lua_createtable(L, 0, 0)</span><span class="l" data-n="399"></span><span class="l" data-n="400">#define lua_register(L,n,f) (lua_pushcfunction(L, (f)), lua_setglobal(L, (n)))</span><span class="l" data-n="401"></span><span class="l" data-n="402">#define lua_pushcfunction(L,f)  lua_pushcclosure(L, (f), 0)</span></pre></figure>
 <p>So <code>lua_register(L, "led", l_led)</code> pushes the C function and stores it in the global variable <code>led</code>.</p>
 <p><strong>5. Errors jump.</strong> <code>luaL_error()</code> and <code>luaL_argerror()</code> raise a Lua error, and the C function doesn't carry on after the call. To run Lua code without an error ending everything, call it with <code>lua_pcall()</code>, a <em>protected call</em>: it returns a status, <code>LUA_OK</code> or an error code, and leaves the error message on the stack.</p>
 
@@ -1745,7 +1746,7 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 
 <section class="chapter">
 <h1 id="wrong" class="ch"><span class="num">Chapter 14</span><span class="title">When things go wrong</span></h1>
-<p class="lead">With no operating system, nobody catches a crash for you. C3U-Metal catches its own and prints a report that says what went wrong and where. This chapter explains that report, the tools for looking inside the board, and how to get a stuck board back.</p>
+<p class="lead">With no operating system, nobody catches a crash for you. Lua-Ladders catches its own and prints a report that says what went wrong and where. This chapter explains that report, the tools for looking inside the board, and how to get a stuck board back.</p>
 
 <h2 id="traps"><span class="num">14.1</span>Traps: exceptions and interrupts</h2>
 <p>A <strong>trap</strong> is the CPU abandoning what it was doing and jumping somewhere else. An <strong>exception</strong> is caused by the instruction being run: an illegal instruction, a read from an address with no memory, a breakpoint instruction. An <strong>interrupt</strong> comes from outside, such as a timer or a peripheral asking for attention. When a trap happens, the CPU puts the address of the instruction in the <code>mepc</code> CSR and the reason in <code>mcause</code>; for some exceptions it also puts the bad address or instruction in <code>mtval</code>. Then it jumps to the address in <code>mtvec</code>, set by <code>crt0.S</code> in step 3. The ROM leaves interrupts switched on, but this program connects no interrupt source to the CPU, so every trap is a crash.</p>
@@ -1809,8 +1810,8 @@ riscv32-esp-elf-nm -n build/c3u-metal.elf | more       # every symbol, in addres
 </tbody>
 </table>
 <p>Type <code>crash()</code> to see one; it repeats every 5 seconds. It says <em>illegal instruction</em>, and <code>mepc</code> is 0: the CPU tried to run the zeros at address 0. <code>ra</code> points back into <code>l_crash</code>, the function that made the jump. To turn an address into a function name and source line, or to see the instructions just before <code>ra</code>:</p>
-<figure class="cmd"><figcaption>Run in a terminal, with an address from the report</figcaption><pre>riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf &lt;address&gt;
-riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=&lt;ra minus 16&gt; --stop-address=&lt;ra&gt;</pre></figure>
+<figure class="cmd"><figcaption>Run in a terminal, with an address from the report</figcaption><pre>riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf &lt;address&gt;
+riscv32-esp-elf-objdump -d build/lua-ladders.elf --start-address=&lt;ra minus 16&gt; --stop-address=&lt;ra&gt;</pre></figure>
 <p><code>addr2line</code> uses the debugging information in the <code>.elf</code> file. <code>objdump -d</code> <em>disassembles</em>, turning machine code back into assembly, so you can find the <code>jalr</code> instruction that made the jump. The program has stopped: unplug the board and plug it back in to restart.</p>
 
 <h2 id="read-registers"><span class="num">14.6</span>Looking inside a running board</h2>
@@ -1821,7 +1822,7 @@ riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=&lt;ra minus 16&g
 
 <h2 id="vscode-debug"><span class="num">14.7</span>Debugging in VS Code</h2>
 <p><strong>Run &rsaquo; Start Debugging</strong> (F5) flashes the board, starts OpenOCD, connects GDB and stops at <code>main()</code>. <code>.vscode/launch.json</code> has two configurations, chosen at the top of the Run and Debug view. The first, for the C/C++ extension, is the one the project was tested with. It needs <code>openocd</code> and <code>riscv32-esp-elf-gdb</code> on the PATH, so start VS Code from the ESP-IDF terminal. Its main part:</p>
-<figure class="code long"><figcaption><span class="file">.vscode/launch.json</span><span class="what">the C/C++ configuration</span><span class="lines">lines 23&ndash;40</span></figcaption><pre><span class="l" data-n="23">      "program": "${workspaceFolder}/build/c3u-metal.elf",</span><span class="l" data-n="24">      "cwd": "${workspaceFolder}",</span><span class="l" data-n="25">      "MIMode": "gdb",</span><span class="l" data-n="26">      "miDebuggerPath": "riscv32-esp-elf-gdb",</span><span class="l" data-n="27">      "miDebuggerServerAddress": "localhost:3333",</span><span class="l" data-n="28">      "preLaunchTask": "Flash, then start OpenOCD",</span><span class="l" data-n="29">      "setupCommands": [</span><span class="l" data-n="30">        { "description": "let GDB read hardware registers at any address", "text": "set mem inaccessible-by-default off" },</span><span class="l" data-n="31">        { "description": "flash is read-only, so GDB uses hardware breakpoints there", "text": "mem 0x42000000 0x42400000 ro" },</span><span class="l" data-n="32">        { "description": "the same flash, as read through the data mapping", "text": "mem 0x3c000000 0x3c400000 ro" },</span><span class="l" data-n="33">        { "description": "the ESP32-C3 has 8 hardware triggers, shared by breakpoints and watchpoints", "text": "set remote hardware-watchpoint-limit 8" }</span><span class="l" data-n="34">      ],</span><span class="l" data-n="35">      "postRemoteConnectCommands": [</span><span class="l" data-n="36">        { "description": "restart the chip and stop before the ROM runs", "text": "monitor reset halt" },</span><span class="l" data-n="37">        { "description": "forget register values from before the reset", "text": "maintenance flush register-cache" },</span><span class="l" data-n="38">        { "description": "stop once main() is reached", "text": "thbreak main" }</span><span class="l" data-n="39">      ],</span><span class="l" data-n="40">      "launchCompleteCommand": "exec-continue"</span></pre></figure>
+<figure class="code long"><figcaption><span class="file">.vscode/launch.json</span><span class="what">the C/C++ configuration</span><span class="lines">lines 23&ndash;40</span></figcaption><pre><span class="l" data-n="23">      "program": "${workspaceFolder}/build/lua-ladders.elf",</span><span class="l" data-n="24">      "cwd": "${workspaceFolder}",</span><span class="l" data-n="25">      "MIMode": "gdb",</span><span class="l" data-n="26">      "miDebuggerPath": "riscv32-esp-elf-gdb",</span><span class="l" data-n="27">      "miDebuggerServerAddress": "localhost:3333",</span><span class="l" data-n="28">      "preLaunchTask": "Flash, then start OpenOCD",</span><span class="l" data-n="29">      "setupCommands": [</span><span class="l" data-n="30">        { "description": "let GDB read hardware registers at any address", "text": "set mem inaccessible-by-default off" },</span><span class="l" data-n="31">        { "description": "flash is read-only, so GDB uses hardware breakpoints there", "text": "mem 0x42000000 0x42400000 ro" },</span><span class="l" data-n="32">        { "description": "the same flash, as read through the data mapping", "text": "mem 0x3c000000 0x3c400000 ro" },</span><span class="l" data-n="33">        { "description": "the ESP32-C3 has 8 hardware triggers, shared by breakpoints and watchpoints", "text": "set remote hardware-watchpoint-limit 8" }</span><span class="l" data-n="34">      ],</span><span class="l" data-n="35">      "postRemoteConnectCommands": [</span><span class="l" data-n="36">        { "description": "restart the chip and stop before the ROM runs", "text": "monitor reset halt" },</span><span class="l" data-n="37">        { "description": "forget register values from before the reset", "text": "maintenance flush register-cache" },</span><span class="l" data-n="38">        { "description": "stop once main() is reached", "text": "thbreak main" }</span><span class="l" data-n="39">      ],</span><span class="l" data-n="40">      "launchCompleteCommand": "exec-continue"</span></pre></figure>
 <ul>
 <li><code>preLaunchTask</code> runs the <em>Flash</em> task and then the <em>OpenOCD</em> task from <code>tasks.json</code>. GDB connects to OpenOCD on port 3333.</li>
 <li><code>set mem inaccessible-by-default off</code> lets GDB read hardware registers at any address.</li>
@@ -1845,7 +1846,7 @@ riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=&lt;ra minus 16&g
 
 <section class="chapter">
 <h1 id="lessons" class="ch"><span class="num">Chapter 15</span><span class="title">The lessons in the git history</span></h1>
-<p class="lead">C3U-Metal wasn't written in one go. Its git history builds it up in five steps, each small enough to understand on its own, and each step has a tag. Reading them in order is a gentle way into the finished code, because the ideas arrive one at a time.</p>
+<p class="lead">Lua-Ladders wasn't written in one go. Its git history builds it up in five steps, each small enough to understand on its own, and each step has a tag. Reading them in order is a gentle way into the finished code, because the ideas arrive one at a time.</p>
 
 <h2 id="lessons-how"><span class="num">15.1</span>Exploring the history</h2>
 <p>Git keeps every version of the project that was committed, and a <strong>tag</strong> is a permanent name for one of them. All but the last two of these commands only read the history:</p>
@@ -1890,7 +1891,7 @@ riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=&lt;ra minus 16&g
 <p>This step brings in newlib for <code>printf</code> and <code>malloc</code>, <code>syscalls.c</code> to connect it to the hardware, and the USB console driver. The linker script gains the heap and stack areas, newlib's init arrays and <code>.iram.text</code>. <code>crt0.S</code> learns to copy code into RAM and call <code>__libc_init_array()</code>, and <code>send_grb</code> moves into RAM. <code>string.c</code> is deleted, because newlib has those functions, and the build links <code>-lc -lm -lgcc</code> as a group. The test program in <code>main.c</code> echoes each key you type, and Enter prints a line that uses <code>printf</code> with an integer, a decimal and a pointer from <code>malloc()</code>. Read it with <code>git show step-4-newlib-usb:main.c</code>.</p>
 
 <h2 id="step5"><span class="num">15.6</span>Step 5: Lua</h2>
-<p>The last step adds Lua 5.5.1, unmodified, in <code>lua/</code>, built into <code>liblua.a</code>. <code>repl.c</code> is the console, <code>lua_hw.c</code> adds <code>led</code>, <code>button</code>, <code>delay</code> and <code>millis</code>, and <code>uptime.c</code> keeps the 64-bit time. <code>main.c</code> opens the libraries and starts the console, and <code>syscalls.c</code> gains the <code>_fcntl</code> stub. The program already works much like today's C3U-Metal, with every file in one folder. Try <code>git diff step-4-newlib-usb step-5-lua-repl -- syscalls.c</code>.</p>
+<p>The last step adds Lua 5.5.1, unmodified, in <code>lua/</code>, built into <code>liblua.a</code>. <code>repl.c</code> is the console, <code>lua_hw.c</code> adds <code>led</code>, <code>button</code>, <code>delay</code> and <code>millis</code>, and <code>uptime.c</code> keeps the 64-bit time. <code>main.c</code> opens the libraries and starts the console, and <code>syscalls.c</code> gains the <code>_fcntl</code> stub. The program already works much like today's Lua-Ladders, with every file in one folder. Try <code>git diff step-4-newlib-usb step-5-lua-repl -- syscalls.c</code>.</p>
 
 <h2 id="after-step5"><span class="num">15.7</span>After step 5</h2>
 <p>The commits after the last tag make the project easier to learn from rather than adding new ideas. <code>git log --oneline step-5-lua-repl..main</code> lists them, and each message explains what changed and how it was tested.</p>
@@ -1908,7 +1909,7 @@ riscv32-esp-elf-objdump -d build/c3u-metal.elf --start-address=&lt;ra minus 16&g
 
 <section class="chapter">
 <h1 id="exercises" class="ch"><span class="num">Chapter 16</span><span class="title">Exercises</span></h1>
-<p class="lead">The exercises in <code>docs/exercises</code> change C3U-Metal to do something new. The first ones change a function or two; the later ones set up hardware that nothing in the project has touched yet. Worked solutions are in <code>solutions/</code>.</p>
+<p class="lead">The exercises in <code>docs/exercises</code> change Lua-Ladders to do something new. The first ones change a function or two; the later ones set up hardware that nothing in the project has touched yet. Worked solutions are in <code>solutions/</code>.</p>
 
 <h2 id="exercise-list"><span class="num">16.1</span>The exercises</h2>
 <table>
@@ -1978,7 +1979,7 @@ git diff --no-index drivers/uptime.c solutions/03-systimer-uptime/drivers/uptime
 
 <section class="chapter">
 <h1 id="ladder" class="ch"><span class="num">Chapter 17</span><span class="title">Ladder logic</span></h1>
-<p class="lead">Factories run their machines with PLCs, programmable logic controllers, and program them in ladder logic. C3U-Metal has a small PLC of its own, next to Lua: about 2200 lines of C, comments included, that turn a text program into instruction words, run them a hundred times a second, and draw them as ladder rungs.</p>
+<p class="lead">Factories run their machines with PLCs, programmable logic controllers, and program them in ladder logic. Lua-Ladders has a small PLC of its own, next to Lua: about 2200 lines of C, comments included, that turn a text program into instruction words, run them a hundred times a second, and draw them as ladder rungs.</p>
 
 <h2 id="ladder-intro"><span class="num">17.1</span>A PLC beside Lua</h2>
 <p>A PLC repeats one thing for ever, the <strong>scan</strong>: read every input, work out every output, write every output. A ladder diagram describes that work as electrical circuits. Power flows from a rail on the left to a rail on the right, through <em>contacts</em> that are open or closed, to <em>coils</em> that switch on when power reaches them. Contacts side by side are in series, which is AND; branches stacked one above another are in parallel, which is OR.</p>
@@ -2060,7 +2061,7 @@ OUT  G5      ; fan
 </ul>
 
 <h2 id="ladder-poll"><span class="num">17.6</span>Running beside Lua</h2>
-<p>A PLC must scan whatever else is going on, but C3U-Metal has no interrupts and nothing like an operating system to share the CPU. So the ladder borrows the places that already check something regularly. <code>read_line()</code> calls <code>plc_poll()</code> while it waits for a key, and so does <code>repl_ctrl_c()</code>, which runs every 1000 Lua instructions and all through <code>delay()</code> (<a href="#repl-ctrl-c">section 12.7</a>):</p>
+<p>A PLC must scan whatever else is going on, but Lua-Ladders has no interrupts and nothing like an operating system to share the CPU. So the ladder borrows the places that already check something regularly. <code>read_line()</code> calls <code>plc_poll()</code> while it waits for a key, and so does <code>repl_ctrl_c()</code>, which runs every 1000 Lua instructions and all through <code>delay()</code> (<a href="#repl-ctrl-c">section 12.7</a>):</p>
 <figure class="code short"><figcaption><span class="file">app/plc.c</span><span class="what">plc_poll()</span><span class="lines">lines 482&ndash;500</span></figcaption><pre><span class="l" data-n="482">void plc_poll(void)</span><span class="l" data-n="483">{</span><span class="l" data-n="484">    struct plc_image *p = &amp;plc_image;</span><span class="l" data-n="485"></span><span class="l" data-n="486">    if (p-&gt;command != 0)</span><span class="l" data-n="487">        obey();</span><span class="l" data-n="488">    if (!p-&gt;running)</span><span class="l" data-n="489">        return;</span><span class="l" data-n="490">    uint64_t now = uptime_cycles();</span><span class="l" data-n="491">    if (now &lt; next_scan)</span><span class="l" data-n="492">        return;</span><span class="l" data-n="493">    scan();</span><span class="l" data-n="494">    next_scan += (uint64_t)p-&gt;period_us * CPU_CYCLES_PER_US;</span><span class="l" data-n="495">    if (next_scan &lt;= now) {             <span class="c">/* a whole period was missed: don't try to catch up */</span></span><span class="l" data-n="496">        p-&gt;late++;</span><span class="l" data-n="497">        next_scan = now + (uint64_t)p-&gt;period_us * CPU_CYCLES_PER_US;</span><span class="l" data-n="498">    }</span><span class="l" data-n="499">}</span><span class="l" data-n="500"></span></pre></figure>
 <p>Before anything else, <code>plc_poll()</code> carries out a command from the C3U Viewer, if there is one (<a href="#ladder-image">section 17.9</a>). Most calls find that no scan is due and return straight away. When one is due, it runs and the next is set one period later. If a whole period was missed, the scan counts as <em>late</em> and the next is set from now, so the ladder never catches up with a burst of scans.</p>
 <div class="note"><span class="t">Polling has a price</span>
@@ -2104,7 +2105,7 @@ OUT  G5      ; fan
 <p>Load <code>examples/ladder/numbers.il</code>, which counts presses of the button in D0 and lights G4 from 5. Press the button, and watch <code>plc.list()</code> after each press. Then <code>plc.set("D0", 7)</code>: what happens at the next press, and why?</p></div>
 
 <h2 id="ladder-panel"><span class="num">17.11</span>An operator panel</h2>
-<p>A machine's operator doesn't read ladder diagrams. They press buttons, turn switches and watch lamps and displays on a panel wired to the PLC, called an HMI (human-machine interface). In C3U-Metal the program describes its own panel, in comment lines that begin with <code>@</code>:</p>
+<p>A machine's operator doesn't read ladder diagrams. They press buttons, turn switches and watch lamps and displays on a panel wired to the PLC, called an HMI (human-machine interface). In Lua-Ladders the program describes its own panel, in comment lines that begin with <code>@</code>:</p>
 <figure class="cmd"><figcaption>From examples/ladder/tank.il</figcaption><pre>; @group  Tank
 ; @bar    D0 Level 0 100
 ; @set    D1 Fill to 10 95
@@ -2123,14 +2124,14 @@ OUT  G5      ; fan
 <figure class="code short"><figcaption><span class="file">sim/host/esp32c3-regs.h</span><span class="what">REG() sent to a pretend chip</span><span class="lines">lines 13&ndash;15</span></figcaption><pre><span class="l" data-n="13">#undef REG</span><span class="l" data-n="14">volatile uint32_t *sim_reg(uint32_t address);  <span class="c">/* the simulated register at that address */</span></span><span class="l" data-n="15">#define REG(addr)   (*sim_reg((uint32_t)(addr)))</span></pre></figure>
 <p>The include path puts <code>sim/host</code> first, so <code>app/plc.c</code> and <code>drivers/gpio.c</code> get this header instead of the real one and compile unchanged. <code>sim_reg()</code>, in <code>sim/hw.c</code>, returns a word in an array that stands for the GPIO registers or the IO_MUX. Before each access it carries out the last write to a W1TS or W1TC register, as the chip would, and works out <code>GPIO_IN</code>: an output reads back what it drives, and an input reads its pull resistor, unless the test has "wired" something to it. The clock is a counter that moves only when the test moves it, so a 2-second timer takes no time at all to test.</p>
 <p>On a PC this is a set of tests (<code>sim/test_ladder.c</code>): every example drawn and compared with the expected text, every error message, the examples' behaviour, and thousands of mangled programs. GitHub Actions runs them on every change, under AddressSanitizer, which stops at the first byte read or written out of bounds, the mistake that on bare metal would corrupt RAM quietly. A fuzzer (<code>sim/fuzz_asm.c</code>) then spends two minutes writing programs no person would.</p>
-<p>Compiled to WebAssembly, the same engine runs in a browser as the <strong>C3U Simulator</strong>: the C3U Viewer's own page, with <code>sim.js</code> standing in for the viewer program. It reads and writes <code>plc_image</code> in the WebAssembly memory with the same offsets the viewer uses over JTAG (<a href="#ladder-image">section 17.9</a>), so the Ladder Logic card, the operator panel and the ladder challenges work unchanged. The viewer's <strong>Simulate</strong> button opens it, and it is on the web at <code>bitswizzler.io/M5Stamp-C3U-Metal/</code>.</p>
+<p>Compiled to WebAssembly, the same engine runs in a browser as the <strong>C3U Simulator</strong>: the C3U Viewer's own page, with <code>sim.js</code> standing in for the viewer program. It reads and writes <code>plc_image</code> in the WebAssembly memory with the same offsets the viewer uses over JTAG (<a href="#ladder-image">section 17.9</a>), so the Ladder Logic card, the operator panel and the ladder challenges work unchanged. The viewer's <strong>Simulate</strong> button opens it, and it is on the web at <code>bitswizzler.io/Lua-Ladders/</code>.</p>
 <div class="note try"><span class="t">Try this</span>
 <p>Copy <code>examples/ladder/tank.il</code>, change <code>ADD  D0 1 D0</code> to add 5, and open the copy in the simulator with <strong>Open .il file…</strong>. Switch <strong>Auto</strong> on. Does the high-level alarm still stop the pump before the tank overflows? This is what the simulator is for: trying a change where a mistake costs nothing.</p></div>
 </section>
 
 <section class="chapter">
 <h1 id="regref" class="app"><span class="num">Appendix A</span><span class="title">Register quick reference</span></h1>
-<p class="lead">Only the registers C3U-Metal's code uses, from <code>chip/esp32c3-regs.h</code>. Espressif's ESP32-C3 Technical Reference Manual describes the rest.</p>
+<p class="lead">Only the registers Lua-Ladders' code uses, from <code>chip/esp32c3-regs.h</code>. Espressif's ESP32-C3 Technical Reference Manual describes the rest.</p>
 
 <h2 id="ref-peripheral"><span class="num">A.1</span>Peripheral registers</h2>
 <table>
@@ -2178,23 +2179,23 @@ OUT  G5      ; fan
 <div><dt>Assembly language</dt><dd>A readable form of the CPU's own instructions, one per line.</dd></div>
 <div><dt>Bare metal</dt><dd>Code that runs with no operating system or framework underneath.</dd></div>
 <div><dt>Bit, byte, word</dt><dd>A single 0 or 1; eight bits; on this chip, 32 bits.</dd></div>
-<div><dt>Bootloader</dt><dd>A small program that loads and starts the real program. ESP-IDF uses one; C3U-Metal doesn't.</dd></div>
+<div><dt>Bootloader</dt><dd>A small program that loads and starts the real program. ESP-IDF uses one; Lua-Ladders doesn't.</dd></div>
 <div><dt>Break</dt><dd>The boundary between claimed and unclaimed heap, moved by <code>_sbrk()</code>.</dd></div>
 <div><dt>.bss, .data</dt><dd>The sections for global variables that start at zero, and for those with a starting value.</dd></div>
 <div><dt>Busy wait</dt><dd>Waiting by running a loop until enough time has passed.</dd></div>
 <div><dt>Calling convention</dt><dd>The rules for which registers carry arguments and results, and which a function may change.</dd></div>
 <div><dt>CMake, Ninja</dt><dd>Build tools: CMake works out what to build, Ninja runs the compiler.</dd></div>
-<div><dt>CMSIS</dt><dd>Arm's common layout for start-up code, which C3U-Metal copies with <code>SystemInit()</code>.</dd></div>
+<div><dt>CMSIS</dt><dd>Arm's common layout for start-up code, which Lua-Ladders copies with <code>SystemInit()</code>.</dd></div>
 <div><dt>Cross-compiler</dt><dd>A compiler that runs on one kind of computer and makes programs for another.</dd></div>
 <div><dt>crt0</dt><dd>The C runtime start-up code that runs before <code>main()</code>.</dd></div>
 <div><dt>CSR</dt><dd>Control and status register: a register inside the CPU, read with <code>csrr</code> and written with <code>csrw</code>.</dd></div>
 <div><dt>Direct boot</dt><dd>The ROM starting a program straight from flash when it finds the magic number.</dd></div>
 <div><dt>Download mode</dt><dd>The ROM waiting for esptool, entered by holding GPIO9 low at reset.</dd></div>
 <div><dt>DROM, IROM</dt><dd>The data and code views of flash, at <code>0x3C000000</code> and <code>0x42000000</code>.</dd></div>
-<div><dt>ELF file</dt><dd><code>c3u-metal.elf</code>: the program plus addresses, names and debugging information.</dd></div>
+<div><dt>ELF file</dt><dd><code>lua-ladders.elf</code>: the program plus addresses, names and debugging information.</dd></div>
 <div><dt>Exception, interrupt</dt><dd>A trap caused by the instruction being run; a trap caused by hardware asking for attention.</dd></div>
 <div><dt>Flash, flash cache</dt><dd>Memory that keeps the program without power; the part of the chip that loads flash contents for the CPU.</dd></div>
-<div><dt>FreeRTOS</dt><dd>A small operating system that runs several tasks; used by ESP-IDF, not by C3U-Metal.</dd></div>
+<div><dt>FreeRTOS</dt><dd>A small operating system that runs several tasks; used by ESP-IDF, not by Lua-Ladders.</dd></div>
 <div><dt>GDB, OpenOCD, JTAG</dt><dd>The debugger; the program that controls the chip; the standard way they do it.</dd></div>
 <div><dt>Global pointer (gp)</dt><dd>A register pointing near the small global variables, so one instruction can reach them.</dd></div>
 <div><dt>GPIO</dt><dd>General-purpose input/output: a pin the program can drive or read.</dd></div>
@@ -2231,7 +2232,7 @@ OUT  G5      ; fan
 <table>
 <thead><tr><th style="width: 31%">What you see</th><th style="width: 29%">Why</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td>The RGB LED isn't faint green</td><td>The board isn't running C3U-Metal. Either it has another program, or the chip started in its ROM download mode, which it does when G9 (the button) is low as it powers up: the button held, or a wire from G9 to GND.</td><td>Free G9, then power the board off and on again, disconnecting anything that feeds it 3V3 or 5V; if it still isn't green, flash C3U-Metal again.</td></tr>
+<tr><td>The RGB LED isn't faint green</td><td>The board isn't running Lua-Ladders. Either it has another program, or the chip started in its ROM download mode, which it does when G9 (the button) is low as it powers up: the button held, or a wire from G9 to GND.</td><td>Free G9, then power the board off and on again, disconnecting anything that feeds it 3V3 or 5V; if it still isn't green, flash Lua-Ladders again.</td></tr>
 <tr><td><code>riscv32-esp-elf-gcc</code>, <code>cmake</code> or <code>serial</code> not found</td><td>The terminal doesn't have ESP-IDF's tools loaded.</td><td>Use the ESP-IDF terminal (<a href="#setup">section 1.5</a>); start VS Code from it with <code>code .</code>.</td></tr>
 <tr><td>Build errors after moving the folder or building an old lesson step</td><td>The build folder remembers old paths and files.</td><td>Delete <code>build</code> and run <code>cmake --preset default</code> again.</td></tr>
 <tr><td><code>less than 128 KB left for the heap</code>, or an <code>#error</code> about 40 MHz</td><td>Variables leave too little RAM; or <code>CPU_MHZ</code> in <code>board.h</code> changed.</td><td>Look for large global arrays you added; put <code>CPU_MHZ</code> back, or see exercise 2.</td></tr>

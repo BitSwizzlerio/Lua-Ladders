@@ -24,7 +24,7 @@
 
 #define PLC_MAGIC       0x5244414Cu     /* "LADR" in memory: the viewer looks for it */
 #define PLC_LAYOUT      3               /* changes whenever struct plc_image changes */
-#define PLC_IMAGE_ADDRESS 0x3FCBE000u   /* where plc_image lives: boot/c3u-metal.ld puts it there */
+#define PLC_IMAGE_ADDRESS 0x3FCBE000u   /* where plc_image lives: boot/lua-ladders.ld puts it there */
 
 /*
  * The instructions. Their numbers are stored in programs, so new ones only

@@ -1,4 +1,4 @@
-# How C3U-Metal boots
+# How Lua-Ladders boots
 
 What happens between plugging in the board and the `>` prompt.
 
@@ -22,9 +22,9 @@ flowchart TD
 Every ESP32-C3 has a ROM, a program built into the silicon. After a reset it is the only code the chip knows about. It checks two things:
 
 1. **Is GPIO9 low?** On the C3U that pin is the button. If the button is held, the ROM goes into *download mode* and waits for esptool to send a new program over USB. This is why holding the button while plugging in always lets you flash the board, whatever is on it.
-2. **Does flash start with the direct-boot magic number?** `boot/c3u-metal.ld` puts `0xAEDB041D` twice at flash offset 0. When the ROM sees it, it maps the flash into the CPU's address space and jumps to address `0x42000008`. That address is our `_start`.
+2. **Does flash start with the direct-boot magic number?** `boot/lua-ladders.ld` puts `0xAEDB041D` twice at flash offset 0. When the ROM sees it, it maps the flash into the CPU's address space and jumps to address `0x42000008`. That address is our `_start`.
 
-An ordinary ESP-IDF program is booted differently. The ROM loads a *second-stage bootloader* from flash, and the bootloader loads the application and starts FreeRTOS. C3U-Metal skips all of that.
+An ordinary ESP-IDF program is booted differently. The ROM loads a *second-stage bootloader* from flash, and the bootloader loads the application and starts FreeRTOS. Lua-Ladders skips all of that.
 
 ## What the ROM leaves behind
 

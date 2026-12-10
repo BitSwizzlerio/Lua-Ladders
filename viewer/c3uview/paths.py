@@ -27,9 +27,9 @@ def examples_dir():
 
 
 def firmware_image():
-    """The C3U-Metal image to flash: bundled with the viewer, or the project's own build when run from source."""
-    for path in (resource("firmware", "c3u-metal.bin"),
-                 os.path.join(base(), os.pardir, "build", "c3u-metal.bin")):
+    """The Lua-Ladders image to flash: bundled with the viewer, or the project's own build when run from source."""
+    for path in (resource("firmware", "lua-ladders.bin"),
+                 os.path.join(base(), os.pardir, "build", "lua-ladders.bin")):
         if os.path.isfile(path):
             return os.path.normpath(path)
     return None

@@ -13,7 +13,7 @@
     },
     {
       "label": "Build",
-      "detail": "compile and link build/c3u-metal.elf",
+      "detail": "compile and link build/lua-ladders.elf",
       "type": "process",
       "command": "cmake",
       "args": ["--build", "build"],

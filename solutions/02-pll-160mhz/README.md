@@ -16,7 +16,7 @@ Changed files: `board/board.h`, `chip/esp32c3-regs.h`, `chip/system_esp32c3.c`, 
 
 ## Why the PLL needs no setting up here
 
-ESP-IDF powers up and calibrates the PLL through an internal analog bus before switching to it. C3U-Metal can skip that because the PLL is already running at 480 MHz: the chip's USB Serial/JTAG port needs it. `SYSTEM_CPU_PER_CONF` bit 2, which reads 1, confirms the 480 MHz setting.
+ESP-IDF powers up and calibrates the PLL through an internal analog bus before switching to it. Lua-Ladders can skip that because the PLL is already running at 480 MHz: the chip's USB Serial/JTAG port needs it. `SYSTEM_CPU_PER_CONF` bit 2, which reads 1, confirms the 480 MHz setting.
 
 ## Tested on the board
 

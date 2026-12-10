@@ -42,7 +42,7 @@
 #include "gpio.h"
 #include "plc.h"
 
-/* At PLC_IMAGE_ADDRESS, set in boot/c3u-metal.ld, where the viewer finds it. */
+/* At PLC_IMAGE_ADDRESS, set in boot/lua-ladders.ld, where the viewer finds it. */
 struct plc_image plc_image __attribute__((section(".plc_image")));
 
 static uint32_t ticks_to_scan;          /* timer interrupts until the next scan */

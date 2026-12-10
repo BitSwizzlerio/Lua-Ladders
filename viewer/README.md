@@ -11,14 +11,14 @@ Watch an M5Stamp C3U's pins change while your Lua program runs, and type Lua to 
 - **Run a .lua file** types a program you wrote in an editor into the board, line by line. Sixteen [example scripts](../examples/README.md) to start with come with every release, as `c3u-viewer-examples.zip`.
 - **Ladder Logic** opens a card for the board's built-in PLC, when you're ready for it: see [Ladder Logic](#ladder-logic) below.
 - **Challenges** opens a card of tasks, such as "Blink G4 at 2 Hz" or "A 3-second timer". The viewer watches the pins and ticks each one off when it sees it done, with a hint for each and a line saying what it sees so far. Ladder challenges appear when Ladder Logic is open. [docs/challenges.md](../docs/challenges.md) lists them, and shows how a teacher can add more.
-- **Flash** puts C3U-Metal back on a board, or writes any other `.bin` file.
+- **Flash** puts Lua-Ladders back on a board, or writes any other `.bin` file.
 - **Simulate** opens a simulated board in a new tab, for ladder logic without a board: see [The simulator](#the-simulator) below.
 
 The viewer reads the pins without stopping your program. It was measured: a Lua loop does exactly the same amount of work with the viewer reading 1200 registers a second as with nothing reading at all.
 
 ## Ladder Logic
 
-C3U-Metal has a small PLC built in, programmed in ladder logic beside Lua ([docs/ladder.md](../docs/ladder.md)). The viewer keeps it out of the way until you click **Ladder Logic**, which opens a card under the console:
+Lua-Ladders has a small PLC built in, programmed in ladder logic beside Lua ([docs/ladder.md](../docs/ladder.md)). The viewer keeps it out of the way until you click **Ladder Logic**, which opens a card under the console:
 
 ![The Ladder Logic card: two rungs, with the wires that have power drawn in green](docs/ladder.png)
 
@@ -43,7 +43,7 @@ Below the drawing is the **Operator panel**: buttons, switches, lamps, number di
 
 The card shows snapshots. The board scans the ladder every 10 ms, but the viewer reads it over JTAG about 10 times a second, and each read shows the latest scan. So a quick tap of the button can be counted by the ladder without the G9 contact ever lighting up in the drawing, and two quick taps on [toggle.il](../examples/ladder/toggle.il) can turn G4 on and off again between two reads. Nothing is lost on the board: to see what the ladder saw, count it, as `toggle.il` does with `C0`, and type `print(plc.get("C0"))`. [docs/ladder.md](../docs/ladder.md#how-short-a-press-can-be) has the numbers.
 
-The card remembers being open; the address `http://127.0.0.1:8723/#ladder` opens it too. A board flashed with an older C3U-Metal has no ladder engine, and the card says so: **Flash…** updates it.
+The card remembers being open; the address `http://127.0.0.1:8723/#ladder` opens it too. A board flashed with an older Lua-Ladders has no ladder engine, and the card says so: **Flash…** updates it.
 
 ## The simulator
 
@@ -54,11 +54,11 @@ The **Simulate** button opens the **C3U Simulator** in a new tab: this same page
 - **Examples** opens one of the example ladder programs; **Open .il file…** opens your own.
 - The console takes `plc.run()`, `plc.stop()`, `plc.step()` and `plc.status()`. Lua, and anything else that needs the chip, needs a real board.
 
-The simulator is also on the web, at **[https://bitswizzler.io/M5Stamp-C3U-Metal/](https://bitswizzler.io/M5Stamp-C3U-Metal/)**, for anyone without a board or the viewer. [sim/README.md](../sim/README.md) says how it is built.
+The simulator is also on the web, at **[https://bitswizzler.io/Lua-Ladders/](https://bitswizzler.io/Lua-Ladders/)**, for anyone without a board or the viewer. [sim/README.md](../sim/README.md) says how it is built.
 
 ## Starting it
 
-Download the program from the [Releases page](https://github.com/BitSwizzlerio/M5Stamp-C3U-Metal/releases): `c3u-viewer-windows-x64.exe` for Windows, `c3u-viewer-linux-x64` for Linux.
+Download the program from the [Releases page](https://github.com/BitSwizzlerio/Lua-Ladders/releases): `c3u-viewer-windows-x64.exe` for Windows, `c3u-viewer-linux-x64` for Linux.
 
 **Windows:** double-click `c3u-viewer-windows-x64.exe`. A small window opens (keep it open; closing it stops the viewer), then your browser opens the viewer. The first time, Windows SmartScreen may say it "protected your PC", because the program isn't signed: choose **More info**, then **Run anyway**.
 
@@ -85,8 +85,8 @@ The viewer downloads the driver package from Espressif (`idf-driver-esp32-usb-jt
 
 ## For teachers
 
-- A board flashed with C3U-Metal is all a student needs, together with this program. They don't need ESP-IDF, Python or any other tools.
-- A board that has been broken, or reflashed with something else, can be put back with **Flash…**, which carries C3U-Metal inside it. A board running C3U-Metal glows faint green; if it doesn't, see [If something goes wrong](../README.md#if-something-goes-wrong). If a board doesn't answer at all, hold its button while plugging it in (download mode), then flash.
+- A board flashed with Lua-Ladders is all a student needs, together with this program. They don't need ESP-IDF, Python or any other tools.
+- A board that has been broken, or reflashed with something else, can be put back with **Flash…**, which carries Lua-Ladders inside it. A board running Lua-Ladders glows faint green; if it doesn't, see [If something goes wrong](../README.md#if-something-goes-wrong). If a board doesn't answer at all, hold its button while plugging it in (download mode), then flash.
 - **Erase the whole flash first** in the Flash dialog also removes a Lua script saved with `save()` from exercise 7. That's useful if a saved script crashes the board every time it starts.
 - For a classroom without internet, copy the driver zip (see above) next to the program on each computer, or install the driver once from an administrator account.
 
@@ -123,16 +123,16 @@ python -m venv .venv
 .venv/Scripts/python c3u_viewer.py
 ```
 
-Run from source, it uses OpenOCD from an ESP-IDF installation, or the one named by the `C3U_OPENOCD` environment variable. It flashes `build/c3u-metal.bin` from the project.
+Run from source, it uses OpenOCD from an ESP-IDF installation, or the one named by the `C3U_OPENOCD` environment variable. It flashes `build/lua-ladders.bin` from the project.
 
-To make the single-file program, build C3U-Metal first (`cmake --build build`), then:
+To make the single-file program, build Lua-Ladders first (`cmake --build build`), then:
 
 ```
 .venv/Scripts/python -m pip install pyinstaller
 .venv/Scripts/python build.py
 ```
 
-This makes `dist/c3u-viewer.exe` on Windows and `dist/c3u-viewer` on Linux; WSL works for the Linux one. `build.py` downloads Espressif's OpenOCD for that system, checks it against the release's published checksums, and puts it inside the program, together with C3U-Metal and the licences of everything it carries (also copied to `dist/licenses`).
+This makes `dist/c3u-viewer.exe` on Windows and `dist/c3u-viewer` on Linux; WSL works for the Linux one. `build.py` downloads Espressif's OpenOCD for that system, checks it against the release's published checksums, and puts it inside the program, together with Lua-Ladders and the licences of everything it carries (also copied to `dist/licenses`).
 
 ### Making a release
 
@@ -143,7 +143,7 @@ git tag viewer-v0.1.0
 git push origin viewer-v0.1.0
 ```
 
-The workflow builds C3U-Metal's firmware with Espressif's RISC-V toolchain, then the viewer on Windows and on Ubuntu 22.04, then publishes a release with `c3u-viewer-windows-x64.exe`, `c3u-viewer-linux-x64`, `c3u-viewer-examples.zip` (the `examples/` folder) and `c3u-viewer-licenses.zip`. It stops if the tag doesn't match the version. **Run workflow** on the Actions page builds the programs without publishing anything.
+The workflow builds Lua-Ladders' firmware with Espressif's RISC-V toolchain, then the viewer on Windows and on Ubuntu 22.04, then publishes a release with `c3u-viewer-windows-x64.exe`, `c3u-viewer-linux-x64`, `c3u-viewer-examples.zip` (the `examples/` folder) and `c3u-viewer-licenses.zip`. It stops if the tag doesn't match the version. **Run workflow** on the Actions page builds the programs without publishing anything.
 
 | File | What it does |
 |---|---|
@@ -159,4 +159,4 @@ The workflow builds C3U-Metal's firmware with Espressif's RISC-V toolchain, then
 
 ## Licences
 
-C3U Viewer is part of C3U-Metal (MIT licence). The program also carries OpenOCD (GPL-2.0-or-later) unchanged, as a separate program, plus esptool (GPL-2.0-or-later), pyserial (BSD) and xterm.js (MIT). Their licences and where to get their source are in `licenses/` next to the program.
+C3U Viewer is part of Lua-Ladders (MIT licence). The program also carries OpenOCD (GPL-2.0-or-later) unchanged, as a separate program, plus esptool (GPL-2.0-or-later), pyserial (BSD) and xterm.js (MIT). Their licences and where to get their source are in `licenses/` next to the program.

@@ -1,6 +1,6 @@
 # Exercise 4: A timer interrupt
 
-So far C3U-Metal does one thing at a time and never gets interrupted. An **interrupt** lets hardware stop the program for a moment, run a function called the *handler*, and then carry on exactly where it left off, as if nothing had happened.
+So far Lua-Ladders does one thing at a time and never gets interrupted. An **interrupt** lets hardware stop the program for a moment, run a function called the *handler*, and then carry on exactly where it left off, as if nothing had happened.
 
 **Goal:** make the SYSTIMER interrupt the CPU 1000 times a second. The handler counts, and a new Lua function `ticks()` returns the count.
 

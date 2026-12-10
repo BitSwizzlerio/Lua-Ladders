@@ -15,7 +15,7 @@
  * LD in the middle of a rung starts a new block: the rung so far is pushed onto
  * a stack, and ANB or ORB later pops it and joins the two.
  *
- * There are no interrupts in C3U-Metal, so nothing interrupts Lua to run a
+ * There are no interrupts in Lua-Ladders, so nothing interrupts Lua to run a
  * scan. Instead plc_poll() is called from the places that already check
  * something regularly: the prompt while it waits for a key, and the Ctrl-C
  * check, which runs every 1000 Lua instructions and all through delay(). Each
@@ -47,7 +47,7 @@
 #include "plc.h"
 #include "uptime.h"
 
-/* At PLC_IMAGE_ADDRESS, set in boot/c3u-metal.ld, where the viewer finds it. */
+/* At PLC_IMAGE_ADDRESS, set in boot/lua-ladders.ld, where the viewer finds it. */
 struct plc_image plc_image __attribute__((section(".plc_image")));
 
 static uint64_t next_scan;              /* uptime_cycles() at which the next scan is due */

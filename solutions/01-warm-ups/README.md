@@ -52,7 +52,7 @@ end
 ## 1c. Reading the crash report
 
 1. **How did the CPU get to address 0?** `crash()` calls a function through a pointer that holds 0 (`NULL`). The CPU jumps to address 0. The four bytes there are all zero, and RISC-V defines an all-zero instruction as illegal. So the trap is "illegal instruction", and `mepc` is 0.
-2. **Who jumped there?** `jalr` saves the address of the following instruction in `ra` before it jumps. So `riscv32-esp-elf-addr2line -f -e build/c3u-metal.elf <ra>` names `l_crash` in `app/lua_sys.c`.
+2. **Who jumped there?** `jalr` saves the address of the following instruction in `ra` before it jumps. So `riscv32-esp-elf-addr2line -f -e build/lua-ladders.elf <ra>` names `l_crash` in `app/lua_sys.c`.
 3. **Which register?** The disassembly around `ra`, from one build (your addresses will differ):
 
    ```

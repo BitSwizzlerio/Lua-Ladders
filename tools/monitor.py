@@ -141,7 +141,7 @@ def enable_ansi():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="A terminal for the C3U-Metal Lua console.")
+    parser = argparse.ArgumentParser(description="A terminal for the Lua-Ladders Lua console.")
     parser.add_argument("--port", help="the board's serial port, if it isn't found automatically")
     args = parser.parse_args()
 
@@ -162,7 +162,7 @@ def main():
         link.running = False
         return
 
-    print("--- C3U-Metal monitor. Ctrl-] quits; Ctrl-C stops a running Lua program. ---")
+    print("--- Lua-Ladders monitor. Ctrl-] quits; Ctrl-C stops a running Lua program. ---")
     with Keyboard() as keyboard:
         while True:
             key = keyboard.read()

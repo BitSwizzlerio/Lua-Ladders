@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-flash.py - write C3U-Metal to the M5Stamp C3U.
+flash.py - write Lua-Ladders to the M5Stamp C3U.
 
-    python tools/flash.py                   writes build/c3u-metal.bin
+    python tools/flash.py                   writes build/lua-ladders.bin
     python tools/flash.py other.bin         writes another image
     python tools/flash.py --port COM5       if the board isn't found by itself
     python tools/flash.py --erase           erase the whole flash first: this also removes a
@@ -31,8 +31,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def main():
     parser = argparse.ArgumentParser(description="Write a program image to the M5Stamp C3U.")
-    parser.add_argument("image", nargs="?", default=os.path.join(ROOT, "build", "c3u-metal.bin"),
-                        help="the raw image to write (default: build/c3u-metal.bin)")
+    parser.add_argument("image", nargs="?", default=os.path.join(ROOT, "build", "lua-ladders.bin"),
+                        help="the raw image to write (default: build/lua-ladders.bin)")
     parser.add_argument("--port", help="the board's serial port, if it isn't found automatically")
     parser.add_argument("--erase", action="store_true",
                         help="erase the whole flash first; this also removes anything else kept there, "

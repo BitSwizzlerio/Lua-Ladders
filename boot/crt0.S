@@ -1,5 +1,5 @@
 /*
- * crt0.S - the C runtime startup for C3U-Metal.
+ * crt0.S - the C runtime startup for Lua-Ladders.
  *
  * The ESP32-C3 ROM jumps here (0x42000008) in direct boot mode. Following the
  * Arm CMSIS pattern, this file only does C-runtime work and calls SystemInit()
@@ -13,7 +13,7 @@
  *   6. __libc_init_array()     newlib runs any start-up functions (constructors)
  *   7. main()
  *
- * Read first: c3u-metal.ld, which defines _stack_top, _data_lma and the other
+ * Read first: lua-ladders.ld, which defines _stack_top, _data_lma and the other
  *             symbols used here. docs/how-it-boots.md shows the whole start-up.
  * Try this:   during a debug session, type these into the Debug Console:
  *             -exec monitor reset halt, -exec thbreak _start, -exec continue.

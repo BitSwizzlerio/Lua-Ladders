@@ -1,6 +1,6 @@
 # Exercise 2: Run the CPU at 160 MHz
 
-C3U-Metal runs the CPU straight from the board's 40 MHz crystal. The ESP32-C3 can run four times as fast by taking its clock from the PLL instead.
+Lua-Ladders runs the CPU straight from the board's 40 MHz crystal. The ESP32-C3 can run four times as fast by taking its clock from the PLL instead.
 
 ## Where the CPU's clock comes from
 

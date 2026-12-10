@@ -5,7 +5,7 @@ loads to the board. Each says why, and roughly what the fix is.
 
 ## A scan watchdog in the main firmware
 
-C3U-Metal turns every hardware watchdog off at start-up
+Lua-Ladders turns every hardware watchdog off at start-up
 (`chip/system_esp32c3.c`), and nothing else notices when the ladder stops
 scanning. If something holds the CPU (a long C function, a stuck `printf`, a
 loop with interrupts off), the ladder's outputs stay frozen as they were,

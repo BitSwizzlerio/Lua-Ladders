@@ -277,7 +277,7 @@ function showStatus(s) {
   else pill("pill-jtag", "warn", "Pins: connecting…");
   $("btn-run").disabled = !!s.busy || !s.serial.connected;
   $("btn-flash").disabled = !!s.busy;
-  $("bundled-name").textContent = s.firmware || "C3U-Metal (not bundled)";
+  $("bundled-name").textContent = s.firmware || "Lua-Ladders (not bundled)";
   showSetup(s.setup, s.busy);
 }
 

@@ -17,10 +17,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug C3U-Metal (C/C++ extension, tools on PATH)",
+      "name": "Debug Lua-Ladders (C/C++ extension, tools on PATH)",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/build/c3u-metal.elf",
+      "program": "${workspaceFolder}/build/lua-ladders.elf",
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "riscv32-esp-elf-gdb",
@@ -40,10 +40,10 @@
       "launchCompleteCommand": "exec-continue"
     },
     {
-      "name": "Debug C3U-Metal (ESP-IDF extension)",
+      "name": "Debug Lua-Ladders (ESP-IDF extension)",
       "type": "gdbtarget",
       "request": "attach",
-      "program": "${workspaceFolder}/build/c3u-metal.elf",
+      "program": "${workspaceFolder}/build/lua-ladders.elf",
       "preLaunchTask": "Flash",
       "initCommands": [
         // let GDB read hardware registers at any address

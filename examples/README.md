@@ -1,6 +1,6 @@
 # Example Lua scripts
 
-Sixteen short Lua programs to run on a C3U-Metal board with the
+Sixteen short Lua programs to run on a Lua-Ladders board with the
 [C3U Viewer](../viewer/README.md). Each one does something you can watch in the
 viewer's pin map and History while it runs. They go roughly from easiest to hardest.
 The last three use ladder logic: see [Ladder logic](#ladder-logic) below.

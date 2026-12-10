@@ -1,5 +1,5 @@
 /*
- * linker_symbols.h - addresses defined by c3u-metal.ld, for C code.
+ * linker_symbols.h - addresses defined by lua-ladders.ld, for C code.
  *
  * A linker symbol is just an address: there is no variable stored there.
  * Declaring one as an array (char name[]) lets C use it as an address
